@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator &amp; Seller Profit / Fee Calculator — Gumroad, Stripe, PayPal Fees | HYJ Studio Tools</title>
+  <meta name="description" content="Free profit and fee calculator for digital creators and freelancers. See your net profit after Gumroad, Stripe, PayPal or custom platform fees and VAT/GST, and find the recommended price for a target net profit.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/margin-calculator.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="Creator &amp; Seller Profit / Fee Calculator">
+  <meta property="og:description" content="See your true net profit per sale after platform fees and tax — and the price you need to hit a target profit.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/margin-calculator.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <!--
+    [AdSense] After approval, uncomment the two lines below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Creator & Seller Profit / Fee Calculator",
+    "url": "https://hyjkim00.github.io/global/margin-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "description": "Profit calculator for creators and online sellers with Gumroad, Stripe, PayPal and custom fee presets, tax set-aside, and a reverse-calculated recommended price for a target net profit."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does Gumroad take per sale?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Gumroad charges a flat 10% fee per sale, which includes payment processing. Always confirm the current pricing on Gumroad's official pricing page, because plans and fees can change." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I price a digital product for a target profit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide the target profit plus fixed fees and per-sale costs by what remains of each sale after percentage fees and tax: Price = (Target profit + fixed fee + product cost) ÷ (1 − fee % − tax share of the price). The calculator does this automatically." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="index.html">VAT Calculator</a>
+      <a href="margin-calculator.html" aria-current="page">Profit Calculator</a>
+      <a href="guides/vat-vs-gst-vs-sales-tax.html">Guides</a>
+      <a class="lang" href="../index.html">🇰🇷 한국어</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="g-hero">
+    <div class="g-wrap">
+      <span class="g-eyebrow">Creator &amp; seller profit calculator · Free</span>
+      <h1>Know your <em>true profit</em> after fees and tax.</h1>
+      <p class="lede">Digital products, templates, ebooks and freelance services all lose a slice to platform fees, payment processing and tax. Enter your price to see what you actually keep — and the price that hits your target profit.</p>
+      <div class="g-pill-row">
+        <span class="g-pill">Gumroad · Stripe · PayPal · Etsy presets</span>
+        <span class="g-pill">VAT / GST set-aside</span>
+        <span class="g-pill">Target-profit price reverse calculator</span>
+        <span class="g-pill">Runs in your browser</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-calc" aria-label="Creator and seller profit calculator">
+    <div class="g-wrap">
+      <div class="g-shell" id="margin-calc">
+        <div class="g-grid">
+          <div class="g-form">
+            <div class="g-form-head">
+              <h2>Creator &amp; Seller Profit / Fee Calculator</h2>
+            </div>
+            <div class="g-preset-row">
+              <button class="g-chip" id="mg-example" type="button">Load example ($50 sale)</button>
+            </div>
+
+            <div class="g-field">
+              <label for="mg-platform">Platform / payment processor</label>
+              <div class="g-input-wrap">
+                <select id="mg-platform">
+                  <option value="gumroad" selected>Gumroad — 10% flat fee</option>
+                  <option value="stripe">Stripe — 2.9% + $0.30</option>
+                  <option value="paypal">PayPal — 3.49% + $0.49</option>
+                  <option value="lemonsqueezy">Lemon Squeezy — 5% + $0.50</option>
+                  <option value="payhip">Payhip — 5% fee</option>
+                  <option value="etsy">Etsy — 6.5% + 3% processing + $0.45</option>
+                  <option value="shopify">Shopify Payments — 2.9% + $0.30</option>
+                  <option value="kdp">Amazon KDP (70% royalty → 30% fee)</option>
+                  <option value="custom">Custom — enter your own fees</option>
+                </select>
+              </div>
+              <p class="g-hint" id="mg-platform-note">Gumroad charges a flat 10% fee per sale, which includes payment processing. Edit the fields if your plan differs.</p>
+            </div>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="mg-fee-pct">Fee rate (%)</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="mg-fee-pct" type="text" inputmode="decimal" autocomplete="off" value="10">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="mg-fee-fixed">Fixed fee per sale</label>
+                <div class="g-input-wrap">
+                  <input id="mg-fee-fixed" type="text" inputmode="decimal" autocomplete="off" value="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="mg-currency">Currency</label>
+                <div class="g-input-wrap">
+                  <select id="mg-currency">
+                    <option value="USD" selected>USD $</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="AUD">AUD A$</option>
+                    <option value="CAD">CAD C$</option>
+                    <option value="JPY">JPY ¥</option>
+                    <option value="KRW">KRW ₩</option>
+                  </select>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="mg-price">Sale price <span class="opt">customer pays</span></label>
+                <div class="g-input-wrap has-unit">
+                  <input id="mg-price" type="text" inputmode="decimal" autocomplete="off" placeholder="50" value="50">
+                  <span class="unit" id="mg-currency-tag">USD</span>
+                </div>
+              </div>
+            </div>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Tax &amp; costs</p>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="mg-tax-pct">Tax rate (%) <span class="opt">VAT / GST / sales tax</span></label>
+                <div class="g-input-wrap has-unit">
+                  <input id="mg-tax-pct" type="text" inputmode="decimal" autocomplete="off" value="20">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="mg-cost">Product cost per sale <span class="opt">optional</span></label>
+                <div class="g-input-wrap">
+                  <input id="mg-cost" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0">
+                </div>
+              </div>
+            </div>
+            <label class="g-check" for="mg-tax-included">
+              <input type="checkbox" id="mg-tax-included" checked>
+              <span>The listed price already includes tax (set aside the VAT/GST portion from each sale)</span>
+            </label>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">Uncheck this if the tax is added on top of your price at checkout and you remit only the extra amount.</p>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Target profit &amp; monthly sales (optional)</p>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="mg-target">Target net profit per sale</label>
+                <div class="g-input-wrap">
+                  <input id="mg-target" type="text" inputmode="decimal" autocomplete="off" placeholder="25" value="25">
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="mg-units">Sales per month <span class="opt">optional</span></label>
+                <div class="g-input-wrap">
+                  <input id="mg-units" type="text" inputmode="numeric" autocomplete="off" placeholder="10" value="10">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-result">
+            <div id="mg-result" aria-live="polite"></div>
+            <div class="g-actions">
+              <button class="g-btn g-btn-primary" id="mg-copy" type="button">Copy result</button>
+              <button class="g-btn g-btn-ghost" id="mg-reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="g-note">Fee presets are typical published rates as of December 2026 and are editable — platform pricing changes, and card rates vary by country and payment method. Always confirm with your platform’s official pricing page.</p>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="g-section" id="how">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>How the profit calculator works</h2>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer invoice &amp; tax checklist →</a>
+      </div>
+      <div class="g-cols-3">
+        <div class="g-mini-card">
+          <span class="num">1</span>
+          <h3>Subtract the fees</h3>
+          <p>Platform and payment fees usually combine a percentage of the sale with a small fixed fee.</p>
+          <span class="g-formula">Fee = Price × rate + fixed</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">2</span>
+          <h3>Set aside the tax inside the price</h3>
+          <p>When a price includes 20% VAT, the tax portion is 20/120 of the price — not 20% of it.</p>
+          <span class="g-formula">Tax = Price × rate ÷ (100 + rate)</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">3</span>
+          <h3>Reverse the math for a target</h3>
+          <p>To net a chosen profit after fees, tax and costs, divide by what actually remains of each sale.</p>
+          <span class="g-formula">Price = (Target + fixed + cost) ÷ (1 − fee% − tax%)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Fee comparison ============ -->
+  <section class="g-section" id="fees">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>What you keep on a $50 sale, by platform</h2>
+      </div>
+      <div class="g-box">
+        <div class="g-table-wrap">
+          <table>
+            <caption>Fees only — before VAT/GST set-aside and product costs · typical rates, December 2026</caption>
+            <thead>
+              <tr><th scope="col">Platform</th><th scope="col">Typical fee</th><th scope="col" class="num">Fee on $50</th><th scope="col" class="num">You keep</th><th scope="col" class="num">Keep rate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gumroad</td><td>10% flat</td><td class="num">$5.00</td><td class="num">$45.00</td><td class="num">90.0%</td></tr>
+              <tr><td>Stripe</td><td>2.9% + $0.30</td><td class="num">$1.75</td><td class="num">$48.25</td><td class="num">96.5%</td></tr>
+              <tr><td>PayPal</td><td>3.49% + $0.49</td><td class="num">$2.24</td><td class="num">$47.76</td><td class="num">95.5%</td></tr>
+              <tr><td>Lemon Squeezy</td><td>5% + $0.50</td><td class="num">$3.00</td><td class="num">$47.00</td><td class="num">94.0%</td></tr>
+              <tr><td>Payhip (Free plan)</td><td>5%</td><td class="num">$2.50</td><td class="num">$47.50</td><td class="num">95.0%</td></tr>
+              <tr><td>Etsy</td><td>6.5% + 3% + $0.45</td><td class="num">$5.20</td><td class="num">$44.80</td><td class="num">89.6%</td></tr>
+              <tr><td>Shopify Payments</td><td>2.9% + $0.30</td><td class="num">$1.75</td><td class="num">$48.25</td><td class="num">96.5%</td></tr>
+              <tr><td>Amazon KDP (70% royalty)</td><td>30%</td><td class="num">$15.00</td><td class="num">$35.00</td><td class="num">70.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g-source-note">Fixed fees hurt cheap products most: on a $5 item, a $0.30 fixed fee is 6% on top of the percentage rate. Higher prices improve your margin even when the percentage fee stays the same. Note that Lemon Squeezy and similar “merchant of record” platforms also handle sales tax/VAT collection for you, which can be worth the extra fee if you sell worldwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Explainer ============ -->
+  <section class="g-section" id="explained">
+    <div class="g-narrow">
+      <h2>Why net profit beats revenue</h2>
+      <p>“I sold $500 this month” sounds good until you subtract the platform fee, the VAT you collected on behalf of the tax authority and your payment processor. A creator selling $50 digital products through a 10% platform with a 20% VAT rate does not keep $50 — the real number is closer to $36.67 per sale, or 73% of the sticker price. Costs that scale per sale (affiliate commissions, ads, printed materials, shipping) pull it down further.</p>
+      <p>Running that math once per product tells you three things: whether a price is actually profitable, how much room you have for a discount, and which platform gives you the best take-home. It also makes your quarterly tax set-aside painless, because you already know how much of each payment is not yours.</p>
+
+      <h3>Worked example: a $50 Gumroad sale with 20% VAT included</h3>
+      <ol>
+        <li><strong>Sale price:</strong> $50.00 (what the customer pays).</li>
+        <li><strong>Gumroad fee (10%):</strong> $5.00.</li>
+        <li><strong>VAT inside the price (20%):</strong> $50 × 20 ÷ 120 = $8.33. That portion belongs to the tax authority, not to you.</li>
+        <li><strong>Net profit:</strong> $50.00 − $5.00 − $8.33 = <strong>$36.67</strong> per sale, a 73.3% margin.</li>
+      </ol>
+      <p>To keep a clean $25 per sale under the same fee and tax rates, you would need a price of ($25 + $0) ÷ (1 − 10% − 16.67%) = $34.09. The calculator rounds that up to the cent for you.</p>
+
+      <h3>Are you a merchant of record or a seller?</h3>
+      <p>When you sell through a merchant-of-record platform, the platform is the legal seller to the customer and remits the sales tax or VAT itself. In that case, leave the tax set-aside field at 0% (or uncheck “tax included”) because the tax never becomes your responsibility — the platform’s higher fee covers that service. If you sell directly through your own checkout, tax registration and collection are your job, and the set-aside matters.</p>
+
+      <h3>What counts as a “product cost” here?</h3>
+      <ul>
+        <li>Affiliate commission you pay on the sale, if it is not already in the fee rate.</li>
+        <li>Print-on-demand, materials or shipping for physical goods.</li>
+        <li>Ad spend you can attribute to each sale (for example, $10 of ads for every 2 sales = $5 per sale).</li>
+        <li>Any per-sale stock asset or third-party licence fee.</li>
+      </ul>
+
+      <div class="g-cta-inline">
+        <p><strong>Need the tax math too?</strong> Use the free global VAT/GST/sales tax calculator to add or remove tax from any price.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="index.html">Open the VAT Calculator →</a>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="g-faq">
+        <details>
+          <summary>How much does Gumroad take per sale?</summary>
+          <div class="faq-body"><p>Gumroad’s standard fee is a flat 10% per sale, which includes payment processing. Fees and plans change — check Gumroad’s official pricing page before you finalize a price, and edit the fee fields above to match your account.</p></div>
+        </details>
+        <details>
+          <summary>How do I find the price for a target net profit?</summary>
+          <div class="faq-body"><p>Enter your target in “Target net profit per sale.” The calculator divides (target + fixed fee + product cost) by (1 − fee rate − tax share of the price). If fees and tax add up to 100% or more, no price can work and it will warn you.</p></div>
+        </details>
+        <details>
+          <summary>Should I include VAT or sales tax in my sale price?</summary>
+          <div class="faq-body"><p>In the EU, UK, Australia and many other places, business-to-consumer prices are usually shown tax-inclusive. In the US, sales tax is normally added at checkout on top of the listed price. Tick or untick “price includes tax” to match how you actually sell.</p></div>
+        </details>
+        <details>
+          <summary>Does this calculator include income tax?</summary>
+          <div class="faq-body"><p>No. It shows profit before income tax, which is calculated on your total annual profit rather than per sale. A common habit is to set aside 20–35% of net profit for income tax and social contributions, depending on your country and tax bracket.</p></div>
+        </details>
+        <details>
+          <summary>Is my data saved anywhere?</summary>
+          <div class="faq-body"><p>No. All calculations run in your browser, and your numbers are only stored in this browser’s local storage so they are still there when you come back. Nothing is sent to a server.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Gumroad promo ============ -->
+  <section class="g-section" aria-label="HYJ Studio digital products">
+    <div class="g-wrap">
+      <div class="g-promo">
+        <div>
+          <h2>Run your solopreneur numbers in one workbook</h2>
+          <p><strong>Solopreneur Money OS</strong> is an English Excel system for creators and freelancers: cash-flow tracking, quarterly tax planning and invoice templates in one file. Pair it with this calculator to price products with confidence. There is also a complete 4-in-1 bundle and a free starter kit.</p>
+          <a class="g-btn g-btn-amber" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=money-os" target="_blank" rel="noopener">Solopreneur Money OS — $15 →</a>
+          <a class="g-btn g-btn-ghost" href="https://hyjkim.gumroad.com/l/2027-complete-solopreneur-bundle?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=bundle" target="_blank" rel="noopener">Complete Bundle — $24 →</a>
+        </div>
+        <div>
+          <ul>
+            <li>7-sheet Excel + 19-page guide</li>
+            <li>Cash flow · quarterly tax · invoices</li>
+            <li>Deduction checklist included</li>
+            <li><a href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=free-kit" target="_blank" rel="noopener">Free Starter Kit ($0+) →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee and pricing calculators for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="margin-calculator.html">Creator Profit Calculator</a>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../index.html">🇰🇷 한국어 부가세 계산기</a>
+        <a href="mailto:hyj.kim00@gmail.com">hyj.kim00@gmail.com</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free calculators only. Nothing on this site is tax, legal or financial advice, and fees and rates may change. Confirm your obligations with your platform and local tax authority. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/global.js"></script>
+</body>
+</html>

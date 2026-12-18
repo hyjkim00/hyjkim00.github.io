@@ -1,0 +1,762 @@
+/* HYJ Studio Global — /global/ shared script
+   - Theme toggle (light / dark)
+   - Global VAT / GST / Sales Tax calculator
+   - Creator & Seller Profit / Fee calculator
+   Pure calculation functions are exposed on window.HYJGlobal for testing. */
+(function (root) {
+  'use strict';
+
+  /* ============================================================
+     Shared helpers
+     ============================================================ */
+
+  function toNumber(v) {
+    if (typeof v === 'number') { return isFinite(v) && v > 0 ? v : 0; }
+    if (v === null || v === undefined) { return 0; }
+    var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
+    if (!isFinite(n) || n < 0) { return 0; }
+    return n;
+  }
+
+  function clampPct(v) {
+    var n = toNumber(v);
+    if (n > 100) { return 100; }
+    return n;
+  }
+
+  function roundTo(n, decimals) {
+    var f = Math.pow(10, decimals);
+    return Math.round((n + Number.EPSILON) * f) / f;
+  }
+
+  function decimalsFor(currency) {
+    return (currency === 'JPY' || currency === 'KRW') ? 0 : 2;
+  }
+
+  var FALLBACK_SYMBOLS = { USD: '$', GBP: '£', EUR: '€', AUD: 'A$', CAD: 'C$', SGD: 'S$', JPY: '¥', KRW: '₩', AED: 'AED ', CHF: 'CHF ', INR: '₹' };
+
+  function money(n, currency) {
+    var code = currency || 'USD';
+    var d = decimalsFor(code);
+    var num = Number(n) || 0;
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: code,
+        minimumFractionDigits: d, maximumFractionDigits: d
+      }).format(num);
+    } catch (err) {
+      var neg = num < 0;
+      var fixed = Math.abs(num).toFixed(d);
+      var parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      var sym = FALLBACK_SYMBOLS[code] || (code + ' ');
+      return (neg ? '-' : '') + sym + parts.join('.');
+    }
+  }
+
+  function pctLabel(r) {
+    var p = Math.round((Number(r) || 0) * 100) / 100;
+    return String(p) + '%';
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ============================================================
+     VAT / GST / Sales tax — pure functions
+     ============================================================ */
+
+  function addTax(amount, ratePct, decimals) {
+    var d = (decimals === 0) ? 0 : 2;
+    var net = roundTo(toNumber(amount), d);
+    var rate = clampPct(ratePct);
+    var tax = roundTo(net * rate / 100, d);
+    var gross = roundTo(net + tax, d);
+    return { mode: 'add', amount: net, net: net, tax: tax, gross: gross, rate: rate };
+  }
+
+  function removeTax(amount, ratePct, decimals) {
+    var d = (decimals === 0) ? 0 : 2;
+    var gross = roundTo(toNumber(amount), d);
+    var rate = clampPct(ratePct);
+    var net = roundTo(gross / (1 + rate / 100), d);
+    var tax = roundTo(gross - net, d);
+    return { mode: 'remove', amount: gross, net: net, tax: tax, gross: gross, rate: rate };
+  }
+
+  var VAT_PRESETS = [
+    { id: 'custom', name: 'Custom rate (enter below)', rate: null, currency: 'USD' },
+    { id: 'uk', name: 'United Kingdom — VAT 20%', rate: 20, currency: 'GBP' },
+    { id: 'de', name: 'Germany — VAT 19%', rate: 19, currency: 'EUR' },
+    { id: 'fr', name: 'France — VAT 20%', rate: 20, currency: 'EUR' },
+    { id: 'es', name: 'Spain — VAT 21%', rate: 21, currency: 'EUR' },
+    { id: 'it', name: 'Italy — VAT 22%', rate: 22, currency: 'EUR' },
+    { id: 'au', name: 'Australia — GST 10%', rate: 10, currency: 'AUD' },
+    { id: 'ca-gst', name: 'Canada — GST 5%', rate: 5, currency: 'CAD' },
+    { id: 'ca-hst', name: 'Canada (Ontario) — HST 13%', rate: 13, currency: 'CAD' },
+    { id: 'sg', name: 'Singapore — GST 9%', rate: 9, currency: 'SGD' },
+    { id: 'jp', name: 'Japan — Consumption Tax 10%', rate: 10, currency: 'JPY' },
+    { id: 'kr', name: 'South Korea — VAT 10%', rate: 10, currency: 'KRW' },
+    { id: 'ae', name: 'United Arab Emirates — VAT 5%', rate: 5, currency: 'AED' },
+    { id: 'ch', name: 'Switzerland — VAT 8.1%', rate: 8.1, currency: 'CHF' },
+    { id: 'in', name: 'India — GST 18% (common services rate)', rate: 18, currency: 'INR' },
+    { id: 'us', name: 'United States — Custom sales tax (enter your rate)', rate: null, currency: 'USD' }
+  ];
+
+  var CURRENCIES = ['USD', 'GBP', 'EUR', 'AUD', 'CAD', 'SGD', 'JPY', 'KRW', 'AED', 'CHF', 'INR'];
+
+  /* ============================================================
+     Margin / profit — pure functions
+     ============================================================ */
+
+  function effectiveTaxRate(taxPct, taxIncluded) {
+    var r = clampPct(taxPct);
+    if (!taxIncluded) { return 0; }
+    return r / (100 + r); // VAT portion inside a tax-inclusive price
+  }
+
+  function calcMargin(input) {
+    var i = input || {};
+    var price = toNumber(i.price);
+    var feePct = clampPct(i.feePct);
+    var feeFixed = toNumber(i.feeFixed);
+    var taxPct = clampPct(i.taxPct);
+    var taxIncluded = i.taxIncluded !== false && i.taxIncluded !== 'false' && i.taxIncluded !== 'no';
+    var cost = toNumber(i.cost);
+
+    var fee = price > 0 ? roundTo(price * feePct / 100 + feeFixed, 2) : 0;
+    var taxRate = effectiveTaxRate(taxPct, taxIncluded);
+    var tax = roundTo(price * taxRate, 2);
+    var netRevenue = roundTo(price - fee - tax, 2);
+    var profit = roundTo(netRevenue - cost, 2);
+    var marginPct = price > 0 ? (profit / price) * 100 : 0;
+
+    var denom = 1 - feePct / 100 - taxRate;
+    var breakEven = null;
+    if (denom > 0) {
+      breakEven = roundTo((feeFixed + cost) / denom, 2);
+    }
+
+    return {
+      price: price, feePct: feePct, feeFixed: feeFixed, fee: fee,
+      taxPct: taxPct, taxIncluded: taxIncluded, taxRate: taxRate, tax: tax,
+      cost: cost, netRevenue: netRevenue, profit: profit, marginPct: marginPct,
+      breakEven: breakEven, feasible: denom > 0, denom: denom,
+      isEmpty: price === 0 && cost === 0
+    };
+  }
+
+  function recommendPrice(input) {
+    var i = input || {};
+    var target = toNumber(i.targetNet);
+    var feePct = clampPct(i.feePct);
+    var feeFixed = toNumber(i.feeFixed);
+    var taxPct = clampPct(i.taxPct);
+    var taxIncluded = i.taxIncluded !== false && i.taxIncluded !== 'false' && i.taxIncluded !== 'no';
+    var cost = toNumber(i.cost);
+    var d = (i.decimals === 0) ? 0 : 2;
+
+    var taxRate = effectiveTaxRate(taxPct, taxIncluded);
+    var denom = 1 - feePct / 100 - taxRate;
+    if (denom <= 0) { return null; }
+    var raw = (target + feeFixed + cost) / denom;
+    var f = Math.pow(10, d);
+    var price = Math.ceil(raw * f - 1e-9) / f;
+    return {
+      price: price, targetNet: target, feePct: feePct, feeFixed: feeFixed,
+      taxRate: taxRate, cost: cost, feasible: true
+    };
+  }
+
+  var PLATFORM_PRESETS = [
+    { id: 'gumroad', name: 'Gumroad — 10% flat fee', feePct: 10, feeFixed: 0,
+      note: 'Gumroad charges a flat 10% fee per sale, which includes payment processing. Edit the fields if your plan differs.' },
+    { id: 'stripe', name: 'Stripe — 2.9% + $0.30', feePct: 2.9, feeFixed: 0.30,
+      note: 'Typical US card rate for Stripe. International cards add ~1.5% and currency conversion adds ~1% — raise the fee if needed.' },
+    { id: 'paypal', name: 'PayPal — 3.49% + $0.49', feePct: 3.49, feeFixed: 0.49,
+      note: 'Typical US commercial rate for PayPal goods & services. Fees vary by country.' },
+    { id: 'lemonsqueezy', name: 'Lemon Squeezy — 5% + $0.50', feePct: 5, feeFixed: 0.50,
+      note: 'Lemon Squeezy is merchant of record: it handles sales tax/VAT for you, so you can leave tax set-aside at 0% here.' },
+    { id: 'payhip', name: 'Payhip — 5% fee', feePct: 5, feeFixed: 0,
+      note: 'Payhip Free plan takes 5% per sale. Paid plans lower this — enter your plan rate.' },
+    { id: 'etsy', name: 'Etsy — 6.5% + 3% processing + $0.45', feePct: 9.5, feeFixed: 0.45,
+      note: 'Combines the 6.5% transaction fee, 3% + $0.25 payment processing and $0.20 listing fee. Offsite ads add 12–15% when they apply.' },
+    { id: 'shopify', name: 'Shopify Payments — 2.9% + $0.30', feePct: 2.9, feeFixed: 0.30,
+      note: 'Typical US Shopify Payments online card rate on the Basic plan. Use Shopify Payments to avoid the extra third-party gateway fee.' },
+    { id: 'kdp', name: 'Amazon KDP (70% royalty → 30% fee)', feePct: 30, feeFixed: 0,
+      note: 'Kindle Direct Publishing keeps 30% on ebook sales in the 70% royalty tier. Delivery costs and the 35% tier change the math — edit the rate.' },
+    { id: 'custom', name: 'Custom — enter your own fees', feePct: 0, feeFixed: 0,
+      note: 'Enter the exact fee percentage and fixed fee from your platform or payment processor.' }
+  ];
+
+  /* ============================================================
+     Exported API (pure functions)
+     ============================================================ */
+
+  var API = {
+    toNumber: toNumber, roundTo: roundTo, money: money, pctLabel: pctLabel,
+    addTax: addTax, removeTax: removeTax,
+    VAT_PRESETS: VAT_PRESETS, CURRENCIES: CURRENCIES,
+    calcMargin: calcMargin, recommendPrice: recommendPrice,
+    PLATFORM_PRESETS: PLATFORM_PRESETS
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = API; }
+  if (root) { root.HYJGlobal = API; }
+
+  if (typeof document === 'undefined') { return; }
+
+  /* ============================================================
+     Theme toggle (all /global/ pages)
+     ============================================================ */
+
+  function initTheme() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) { return; }
+    function sync() {
+      var mode = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      btn.textContent = mode === 'dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('title', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('hyjstudio.theme', next); } catch (err) { /* ignore */ }
+      sync();
+    });
+    sync();
+  }
+
+  /* ============================================================
+     Copy helper
+     ============================================================ */
+
+  function copyText(text, btn) {
+    function done(ok) {
+      if (!btn) { return; }
+      var old = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', old);
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    } catch (err) { fallback(); }
+
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (err2) { done(false); }
+    }
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  function parseAmountInput(el) {
+    if (!el) { return 0; }
+    var digits = String(el.value || '').replace(/[^0-9.]/g, '');
+    var parts = digits.split('.');
+    if (parts.length > 2) { digits = parts[0] + '.' + parts.slice(1).join(''); }
+    if (el.value !== digits) { el.value = digits; }
+    return toNumber(digits);
+  }
+
+  /* ============================================================
+     VAT calculator UI
+     ============================================================ */
+
+  var VAT_STORAGE = 'hyjstudio.global.vatcalc.v1';
+
+  function initVatCalc() {
+    var rootEl = $('vat-calc');
+    if (!rootEl) { return; }
+
+    var state = { mode: 'add', country: 'uk', rate: 20, currency: 'GBP', amount: '' };
+
+    function setMode(mode) {
+      state.mode = mode === 'remove' ? 'remove' : 'add';
+      var addBtn = $('vat-mode-add');
+      var remBtn = $('vat-mode-remove');
+      if (addBtn) { addBtn.setAttribute('aria-selected', state.mode === 'add' ? 'true' : 'false'); }
+      if (remBtn) { remBtn.setAttribute('aria-selected', state.mode === 'remove' ? 'true' : 'false'); }
+      var lbl = $('vat-amount-label');
+      var hint = $('vat-amount-hint');
+      if (state.mode === 'add') {
+        if (lbl) { lbl.innerHTML = 'Amount <span class="opt">tax-exclusive (net)</span>'; }
+        if (hint) { hint.textContent = 'Enter the net price before tax. The calculator adds VAT, GST or sales tax to get the gross total.'; }
+      } else {
+        if (lbl) { lbl.innerHTML = 'Amount <span class="opt">tax-inclusive (gross)</span>'; }
+        if (hint) { hint.textContent = 'Enter the total price the customer pays. The calculator backs out the tax to get the net amount.'; }
+      }
+      render();
+    }
+
+    function render() {
+      var currency = state.currency || 'USD';
+      var dec = decimalsFor(currency);
+      var rate = clampPct(state.rate);
+      var amount = toNumber(state.amount);
+      var r = state.mode === 'remove'
+        ? removeTax(amount, rate, dec)
+        : addTax(amount, rate, dec);
+
+      var box = $('vat-result');
+      if (!box) { return r; }
+
+      var badge = state.mode === 'add' ? 'Add tax · Net → Gross' : 'Remove tax · Gross → Net';
+      var mainLabel = state.mode === 'add' ? 'Gross total (tax included)' : 'Net amount (tax excluded)';
+      var mainValue = state.mode === 'add' ? r.gross : r.net;
+
+      var html = '';
+      html += '<span class="g-result-badge">' + badge + '</span>';
+      html += '<p class="g-result-label">' + mainLabel + '</p>';
+      html += '<p class="g-result-amount">' + esc(money(mainValue, currency)) + '</p>';
+      html += '<p class="g-result-sub">' +
+        (state.mode === 'add'
+          ? esc(money(r.net, currency)) + ' + ' + pctLabel(rate) + ' tax = ' + esc(money(r.gross, currency))
+          : esc(money(r.gross, currency)) + ' includes ' + pctLabel(rate) + ' tax → ' + esc(money(r.net, currency)) + ' net') +
+        '</p>';
+
+      html += '<ul class="g-breakdown">';
+      html += rowHtml('Net amount', 'Tax-exclusive (before tax)', r.net, currency, '');
+      html += rowHtml('Tax (' + pctLabel(rate) + ')', state.mode === 'add' ? 'Net × ' + pctLabel(rate) : 'Gross × ' + pctLabel(rate) + ' ÷ (1 + ' + pctLabel(rate) + ')', r.tax, currency, 'plus');
+      html += rowHtml('Gross amount', 'Tax-inclusive total', r.gross, currency, '');
+      html += '<li class="total"><span class="k">' + (state.mode === 'add' ? 'Total to charge (gross)' : 'Net before tax') +
+        '</span><span class="v">' + esc(money(mainValue, currency)) + '</span></li>';
+      html += '</ul>';
+
+      if (state.mode === 'add') {
+        html += '<div class="g-callout"><strong>Formula</strong> — <code>Gross = Net × (1 + ' + pctLabel(rate) + ')</code> = ' +
+          esc(money(r.net, currency)) + ' × ' + (1 + rate / 100).toFixed(4).replace(/0+$/, '').replace(/\.$/, '') +
+          ' = <strong>' + esc(money(r.gross, currency)) + '</strong></div>';
+      } else {
+        html += '<div class="g-callout"><strong>Formula</strong> — <code>Net = Gross ÷ (1 + ' + pctLabel(rate) + ')</code> = ' +
+          esc(money(r.gross, currency)) + ' ÷ ' + (1 + rate / 100).toFixed(4).replace(/0+$/, '').replace(/\.$/, '') +
+          ' = <strong>' + esc(money(r.net, currency)) + '</strong></div>';
+      }
+      html += '<div class="g-callout">Rounded to the nearest ' + (dec === 0 ? 'whole unit' : 'cent') +
+        '. Values are calculated in your browser only and never sent to a server.</div>';
+
+      box.innerHTML = html;
+      return r;
+    }
+
+    function rowHtml(k, small, value, currency, cls) {
+      return '<li><span class="k">' + esc(k) + (small ? '<small>' + esc(small) + '</small>' : '') +
+        '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + esc(money(value, currency)) + '</span></li>';
+    }
+
+    function save() {
+      try {
+        state.rate = toNumber($('vat-rate') ? $('vat-rate').value : state.rate);
+        state.amount = $('vat-amount') ? $('vat-amount').value : '';
+        localStorage.setItem(VAT_STORAGE, JSON.stringify(state));
+      } catch (err) { /* ignore */ }
+    }
+
+    function syncCurrencyUnit() {
+      var unit = $('vat-currency-tag');
+      if (unit) { unit.textContent = state.currency; }
+    }
+
+    function applyPreset(id) {
+      var p = null;
+      for (var i = 0; i < VAT_PRESETS.length; i++) { if (VAT_PRESETS[i].id === id) { p = VAT_PRESETS[i]; } }
+      if (!p) { return; }
+      if (p.rate !== null) {
+        state.rate = p.rate;
+        if ($('vat-rate')) { $('vat-rate').value = String(p.rate); }
+      }
+      state.currency = p.currency;
+      if ($('vat-currency')) { $('vat-currency').value = p.currency; }
+      syncCurrencyUnit();
+      var hint = $('vat-rate-hint');
+      if (hint) {
+        hint.textContent = (p.id === 'us')
+          ? 'The US has no national VAT. Enter your combined state, county and city sales tax rate (for example 7.25 for California, 8.875 for New York City).'
+          : (p.rate === null ? 'Enter any tax rate as a percentage, for example 15 or 7.5.' : 'Preset applied — you can still edit the rate above.');
+      }
+      render();
+      save();
+    }
+
+    // Mode buttons
+    var addBtn = $('vat-mode-add');
+    var remBtn = $('vat-mode-remove');
+    if (addBtn) { addBtn.addEventListener('click', function () { setMode('add'); save(); }); }
+    if (remBtn) { remBtn.addEventListener('click', function () { setMode('remove'); save(); }); }
+
+    // Country preset
+    var countryEl = $('vat-country');
+    if (countryEl) {
+      countryEl.addEventListener('change', function () { state.country = countryEl.value; applyPreset(countryEl.value); });
+    }
+
+    // Rate
+    var rateEl = $('vat-rate');
+    if (rateEl) {
+      rateEl.addEventListener('input', function () {
+        parseAmountInput(rateEl);
+        state.rate = clampPct(rateEl.value);
+        render(); save();
+      });
+    }
+
+    // Currency
+    var curEl = $('vat-currency');
+    if (curEl) {
+      curEl.addEventListener('change', function () {
+        state.currency = curEl.value;
+        syncCurrencyUnit();
+        render(); save();
+      });
+    }
+
+    // Amount
+    var amountEl = $('vat-amount');
+    if (amountEl) {
+      amountEl.addEventListener('input', function () {
+        parseAmountInput(amountEl);
+        state.amount = amountEl.value;
+        render(); save();
+      });
+    }
+
+    // Buttons
+    var exBtn = $('vat-example');
+    if (exBtn) {
+      exBtn.addEventListener('click', function () {
+        if (amountEl) { amountEl.value = '1000'; }
+        state.amount = '1000';
+        render(); save();
+      });
+    }
+    var copyBtn = $('vat-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var currency = state.currency || 'USD';
+        var dec = decimalsFor(currency);
+        var rate = clampPct(state.rate);
+        var r = state.mode === 'remove' ? removeTax(state.amount, rate, dec) : addTax(state.amount, rate, dec);
+        var lines = [
+          '[HYJ Studio] Global tax calculation (' + (state.mode === 'add' ? 'Add tax' : 'Remove tax') + ')',
+          '- Rate: ' + pctLabel(rate) + ' (' + currency + ')',
+          '- Net amount: ' + money(r.net, currency),
+          '- Tax: ' + money(r.tax, currency),
+          '- Gross amount: ' + money(r.gross, currency),
+          'Reference only — verify with official tax guidance.'
+        ];
+        copyText(lines.join('\n'), copyBtn);
+      });
+    }
+    var resetBtn = $('vat-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state.amount = '';
+        if (amountEl) { amountEl.value = ''; }
+        state.mode = 'add';
+        setMode('add');
+        save();
+      });
+    }
+
+    // Restore state
+    try {
+      var raw = localStorage.getItem(VAT_STORAGE);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          state.mode = saved.mode === 'remove' ? 'remove' : 'add';
+          state.country = saved.country || 'uk';
+          state.currency = CURRENCIES.indexOf(saved.currency) >= 0 ? saved.currency : 'GBP';
+          state.rate = toNumber(saved.rate);
+          state.amount = saved.amount || '';
+          if (countryEl && saved.country) { countryEl.value = saved.country; }
+          if (curEl) { curEl.value = state.currency; }
+          if (rateEl) { rateEl.value = String(state.rate); }
+          if (amountEl) { amountEl.value = state.amount; }
+        }
+      }
+    } catch (err) { /* ignore */ }
+
+    syncCurrencyUnit();
+    setMode(state.mode);
+    save();
+  }
+
+  /* ============================================================
+     Margin / profit calculator UI
+     ============================================================ */
+
+  var MG_STORAGE = 'hyjstudio.global.margin.v1';
+
+  function initMarginCalc() {
+    var rootEl = $('margin-calc');
+    if (!rootEl) { return; }
+
+    var state = {
+      platform: 'gumroad', feePct: 10, feeFixed: 0,
+      currency: 'USD', price: '50', taxPct: 20, taxIncluded: true,
+      cost: '0', target: '25', units: '10'
+    };
+
+    function readInputs() {
+      state.platform = $('mg-platform') ? $('mg-platform').value : state.platform;
+      state.feePct = $('mg-fee-pct') ? toNumber($('mg-fee-pct').value) : state.feePct;
+      state.feeFixed = $('mg-fee-fixed') ? toNumber($('mg-fee-fixed').value) : state.feeFixed;
+      state.currency = $('mg-currency') ? $('mg-currency').value : state.currency;
+      state.price = $('mg-price') ? $('mg-price').value : state.price;
+      state.taxPct = $('mg-tax-pct') ? toNumber($('mg-tax-pct').value) : state.taxPct;
+      state.taxIncluded = $('mg-tax-included') ? !!$('mg-tax-included').checked : state.taxIncluded;
+      state.cost = $('mg-cost') ? $('mg-cost').value : state.cost;
+      state.target = $('mg-target') ? $('mg-target').value : state.target;
+      state.units = $('mg-units') ? $('mg-units').value : state.units;
+    }
+
+    function render() {
+      readInputs();
+      var currency = state.currency || 'USD';
+      var currencyTag = $('mg-currency-tag');
+      if (currencyTag) { currencyTag.textContent = currency; }
+      var dec = decimalsFor(currency);
+      var r = calcMargin({
+        price: state.price, feePct: state.feePct, feeFixed: state.feeFixed,
+        taxPct: state.taxPct, taxIncluded: state.taxIncluded, cost: state.cost
+      });
+      var rec = recommendPrice({
+        targetNet: state.target, feePct: state.feePct, feeFixed: state.feeFixed,
+        taxPct: state.taxPct, taxIncluded: state.taxIncluded, cost: state.cost, decimals: dec
+      });
+
+      var box = $('mg-result');
+      if (!box) { return; }
+      var units = toNumber(state.units);
+
+      var isLoss = r.profit < 0;
+      var badgeClass = isLoss ? 'g-result-badge is-red' : (r.price > 0 ? 'g-result-badge is-green' : 'g-result-badge');
+      var amountClass = isLoss ? 'g-result-amount is-red' : (r.price > 0 ? 'g-result-amount is-green' : 'g-result-amount');
+
+      var html = '';
+      html += '<span class="' + badgeClass + '">' + (isLoss ? 'Loss per sale' : 'Net profit per sale') + '</span>';
+      html += '<p class="g-result-label">Your take-home profit per sale</p>';
+      html += '<p class="' + amountClass + '">' + esc(money(r.profit, currency)) + '</p>';
+      html += '<p class="g-result-sub">' +
+        (r.price > 0
+          ? esc(pctLabel(r.marginPct)) + ' profit margin on a ' + esc(money(r.price, currency)) + ' sale price'
+          : 'Enter a sale price to see your profit per sale.') +
+        '</p>';
+
+      html += '<ul class="g-breakdown">';
+      html += '<li><span class="k">Sale price <small>What the customer pays</small></span><span class="v">' + esc(money(r.price, currency)) + '</span></li>';
+      html += '<li><span class="k">Platform &amp; processing fee <small>' + esc(pctLabel(r.feePct)) + ' + ' + esc(money(r.feeFixed, currency)) + ' per sale</small></span><span class="v minus">− ' + esc(money(r.fee, currency)) + '</span></li>';
+      html += '<li><span class="k">Tax set-aside <small>' +
+        (r.taxIncluded && r.taxPct > 0
+          ? esc(pctLabel(r.taxPct)) + ' included in price = ' + esc(pctLabel(r.taxRate * 100)) + ' of the sale price'
+          : 'Not included in price — add it on top at checkout') +
+        '</small></span><span class="v minus">− ' + esc(money(r.tax, currency)) + '</span></li>';
+      html += '<li><span class="k">Product cost <small>Delivery cost, ads, materials per sale</small></span><span class="v minus">− ' + esc(money(r.cost, currency)) + '</span></li>';
+      html += '<li class="total"><span class="k">Net profit per sale</span><span class="v">' + esc(money(r.profit, currency)) + '</span></li>';
+      html += '</ul>';
+
+      // Recommended price
+      html += '<div class="g-callout' + (rec ? ' is-green' : ' is-red') + '">';
+      if (rec) {
+        html += '<strong>Suggested price for a ' + esc(money(toNumber(state.target), currency)) + ' net profit:</strong> ' +
+          esc(money(rec.price, currency)) + ' <span class="g-muted">(target net + fees + costs, divided by what remains after fee ' + esc(pctLabel(r.feePct)) + ' and tax ' + esc(pctLabel(r.taxRate * 100)) + ')</span>';
+      } else {
+        html += '<strong>No price can reach that target</strong> — fees and tax together take 100% or more of each sale. Lower the fee or tax rate.';
+      }
+      html += '</div>';
+
+      if (isLoss && r.breakEven !== null) {
+        html += '<div class="g-callout is-amber"><strong>You would lose money at this price.</strong> Break-even price is ' +
+          esc(money(r.breakEven, currency)) + '. Raise your price or cut fees to start making a profit.</div>';
+      }
+
+      if (units > 0) {
+        var monthlyRevenue = roundTo(r.price * units, 2);
+        var monthlyProfit = roundTo(r.profit * units, 2);
+        html += '<div class="g-callout"><strong>At ' + units + ' sales per month:</strong> revenue ' +
+          esc(money(monthlyRevenue, currency)) + ' → net profit <strong>' + esc(money(monthlyProfit, currency)) + '</strong> per month.</div>';
+      }
+
+      html += '<div class="g-callout">Estimates use the fee and tax rates you entered. Platform fees, tax rules and currency conversion change over time — confirm the current rates in your seller dashboard. Nothing is sent to a server.</div>';
+
+      box.innerHTML = html;
+      save();
+    }
+
+    function save() {
+      try { localStorage.setItem(MG_STORAGE, JSON.stringify(state)); } catch (err) { /* ignore */ }
+    }
+
+    function applyPlatform(id) {
+      var p = null;
+      for (var i = 0; i < PLATFORM_PRESETS.length; i++) { if (PLATFORM_PRESETS[i].id === id) { p = PLATFORM_PRESETS[i]; } }
+      if (!p) { return; }
+      if ($('mg-fee-pct')) { $('mg-fee-pct').value = String(p.feePct); }
+      if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = String(p.feeFixed); }
+      var note = $('mg-platform-note');
+      if (note) { note.textContent = p.note; }
+      render();
+    }
+
+    var platformEl = $('mg-platform');
+    if (platformEl) {
+      platformEl.addEventListener('change', function () { applyPlatform(platformEl.value); });
+    }
+    var note = $('mg-platform-note');
+    if (note) {
+      for (var i = 0; i < PLATFORM_PRESETS.length; i++) {
+        if (PLATFORM_PRESETS[i].id === state.platform) { note.textContent = PLATFORM_PRESETS[i].note; }
+      }
+    }
+
+    ['mg-fee-pct', 'mg-fee-fixed', 'mg-price', 'mg-tax-pct', 'mg-cost', 'mg-target', 'mg-units'].forEach(function (id) {
+      var el = $(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          if (el.type === 'text' || el.inputMode === 'decimal' || el.inputMode === 'numeric') {
+            var v = String(el.value).replace(/[^0-9.]/g, '');
+            if (v !== el.value) { el.value = v; }
+          }
+          render();
+        });
+      }
+    });
+    var taxChk = $('mg-tax-included');
+    if (taxChk) { taxChk.addEventListener('change', render); }
+    var curEl = $('mg-currency');
+    if (curEl) { curEl.addEventListener('change', render); }
+
+    var exBtn = $('mg-example');
+    if (exBtn) {
+      exBtn.addEventListener('click', function () {
+        if (platformEl) { platformEl.value = 'gumroad'; }
+        if ($('mg-fee-pct')) { $('mg-fee-pct').value = '10'; }
+        if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = '0'; }
+        if ($('mg-price')) { $('mg-price').value = '50'; }
+        if ($('mg-tax-pct')) { $('mg-tax-pct').value = '20'; }
+        if (taxChk) { taxChk.checked = true; }
+        if ($('mg-cost')) { $('mg-cost').value = '0'; }
+        if ($('mg-target')) { $('mg-target').value = '25'; }
+        if ($('mg-units')) { $('mg-units').value = '10'; }
+        if (curEl) { curEl.value = 'USD'; }
+        applyPlatform('gumroad');
+      });
+    }
+
+    var copyBtn = $('mg-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        readInputs();
+        var currency = state.currency || 'USD';
+        var dec = decimalsFor(currency);
+        var r = calcMargin({
+          price: state.price, feePct: state.feePct, feeFixed: state.feeFixed,
+          taxPct: state.taxPct, taxIncluded: state.taxIncluded, cost: state.cost
+        });
+        var rec = recommendPrice({
+          targetNet: state.target, feePct: state.feePct, feeFixed: state.feeFixed,
+          taxPct: state.taxPct, taxIncluded: state.taxIncluded, cost: state.cost, decimals: dec
+        });
+        var lines = [
+          '[HYJ Studio] Creator profit calculation',
+          '- Sale price: ' + money(r.price, currency),
+          '- Platform & processing fee: ' + money(r.fee, currency) + ' (' + pctLabel(r.feePct) + ' + ' + money(r.feeFixed, currency) + ')',
+          '- Tax set-aside: ' + money(r.tax, currency) + (r.taxIncluded ? ' (included in price)' : ' (not included)'),
+          '- Product cost: ' + money(r.cost, currency),
+          '=> Net profit per sale: ' + money(r.profit, currency) + ' (' + pctLabel(r.marginPct) + ' margin)',
+          rec ? '=> Suggested price for ' + money(toNumber(state.target), currency) + ' net: ' + money(rec.price, currency) : '=> Target cannot be reached with these rates',
+          'Estimates only — confirm current platform fees and tax rules.'
+        ];
+        copyText(lines.join('\n'), copyBtn);
+      });
+    }
+
+    var resetBtn = $('mg-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state = {
+          platform: 'gumroad', feePct: 10, feeFixed: 0,
+          currency: 'USD', price: '', taxPct: 0, taxIncluded: true,
+          cost: '', target: '', units: ''
+        };
+        if (platformEl) { platformEl.value = 'gumroad'; }
+        if ($('mg-fee-pct')) { $('mg-fee-pct').value = '10'; }
+        if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = '0'; }
+        if ($('mg-price')) { $('mg-price').value = ''; }
+        if ($('mg-tax-pct')) { $('mg-tax-pct').value = '0'; }
+        if (taxChk) { taxChk.checked = true; }
+        if ($('mg-cost')) { $('mg-cost').value = ''; }
+        if ($('mg-target')) { $('mg-target').value = ''; }
+        if ($('mg-units')) { $('mg-units').value = ''; }
+        if (curEl) { curEl.value = 'USD'; }
+        applyPlatform('gumroad');
+      });
+    }
+
+    // Restore state
+    try {
+      var raw = localStorage.getItem(MG_STORAGE);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          state = {
+            platform: saved.platform || 'gumroad',
+            feePct: toNumber(saved.feePct),
+            feeFixed: toNumber(saved.feeFixed),
+            currency: CURRENCIES.indexOf(saved.currency) >= 0 ? saved.currency : 'USD',
+            price: saved.price || '',
+            taxPct: toNumber(saved.taxPct),
+            taxIncluded: saved.taxIncluded !== false,
+            cost: saved.cost || '',
+            target: saved.target || '',
+            units: saved.units || ''
+          };
+          if (platformEl) { platformEl.value = state.platform; }
+          if ($('mg-fee-pct')) { $('mg-fee-pct').value = String(state.feePct); }
+          if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = String(state.feeFixed); }
+          if (curEl) { curEl.value = state.currency; }
+          if ($('mg-price')) { $('mg-price').value = state.price; }
+          if ($('mg-tax-pct')) { $('mg-tax-pct').value = String(state.taxPct); }
+          if (taxChk) { taxChk.checked = state.taxIncluded; }
+          if ($('mg-cost')) { $('mg-cost').value = state.cost; }
+          if ($('mg-target')) { $('mg-target').value = state.target; }
+          if ($('mg-units')) { $('mg-units').value = state.units; }
+          for (var k = 0; k < PLATFORM_PRESETS.length; k++) {
+            if (PLATFORM_PRESETS[k].id === state.platform && note) { note.textContent = PLATFORM_PRESETS[k].note; }
+          }
+        }
+      }
+    } catch (err) { /* ignore */ }
+
+    render();
+  }
+
+  function init() {
+    initTheme();
+    initVatCalc();
+    initMarginCalc();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})(typeof globalThis !== 'undefined' ? globalThis : this);

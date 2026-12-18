@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global VAT / GST / Sales Tax Calculator — Add or Remove Tax | HYJ Studio Tools</title>
+  <meta name="description" content="Free global VAT, GST and sales tax calculator. Pick a country preset (UK 20%, Germany 19%, Australia GST 10%, Singapore GST 9%, Japan 10% and more) or enter your own rate to add tax (net → gross) or remove tax (gross → net) instantly.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="Global VAT / GST / Sales Tax Calculator — Add or Remove Tax">
+  <meta property="og:description" content="Add or remove VAT, GST and sales tax in seconds with country presets and any custom rate. Free, no sign-up, runs in your browser.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <!--
+    [AdSense] After approval, uncomment the two lines below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Global VAT / GST / Sales Tax Calculator",
+    "url": "https://hyjkim00.github.io/global/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "description": "Free calculator that adds or removes VAT, GST and sales tax using country presets or a custom rate."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I remove VAT from a gross price?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide the gross price by 1 plus the VAT rate as a decimal. At 20% VAT, divide by 1.20: a gross price of 120 has 20 of VAT and a net price of 100. Dividing 120 by 0.20 would be wrong because VAT is charged on the net amount, not on the gross." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is VAT the same as GST and sales tax?",
+        "acceptedAnswer": { "@type": "Answer", "text": "They are similar consumption taxes but work differently. VAT and GST are collected at each stage of the supply chain with input tax credits for registered businesses. US sales tax is charged once at the final sale and the rate depends on the state, county and city." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a B2B reverse charge?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For many cross-border business-to-business services, the supplier does not charge VAT. Instead, the business customer accounts for the tax on its own return using the reverse charge mechanism, which is common across the EU, the UK and other VAT systems." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the US have VAT?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The United States has no national VAT. Instead, state and local governments charge sales tax, and combined rates vary by location, from 0% in some states to over 9% in some cities." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">VAT Calculator</a>
+      <a href="margin-calculator.html">Profit Calculator</a>
+      <a href="guides/vat-vs-gst-vs-sales-tax.html">Guides</a>
+      <a class="lang" href="../index.html">🇰🇷 한국어</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="g-hero">
+    <div class="g-wrap">
+      <span class="g-eyebrow">Free global tax calculator · No sign-up</span>
+      <h1>Add or remove <em>VAT, GST and sales tax</em> in seconds.</h1>
+      <p class="lede">Choose a country preset or type any rate to switch between tax-exclusive (net) and tax-inclusive (gross) prices. Built for freelancers, online sellers and small businesses billing across borders.</p>
+      <div class="g-pill-row">
+        <span class="g-pill">14 country presets + custom</span>
+        <span class="g-pill">Add &amp; remove tax</span>
+        <span class="g-pill">9 currencies</span>
+        <span class="g-pill">Runs in your browser</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-calc" aria-label="Global VAT, GST and sales tax calculator">
+    <div class="g-wrap">
+      <div class="g-shell" id="vat-calc">
+        <div class="g-mode-tabs" role="tablist" aria-label="Calculation mode">
+          <button class="g-mode-btn" role="tab" id="vat-mode-add" aria-selected="true" type="button">Add tax <small>Net → Gross</small></button>
+          <button class="g-mode-btn" role="tab" id="vat-mode-remove" aria-selected="false" type="button">Remove tax <small>Gross → Net</small></button>
+        </div>
+
+        <div class="g-grid">
+          <div class="g-form">
+            <div class="g-form-head">
+              <h2>Global VAT / GST / Sales Tax Calculator</h2>
+            </div>
+            <div class="g-preset-row">
+              <button class="g-chip" id="vat-example" type="button">Load example (1,000)</button>
+            </div>
+
+            <div class="g-field">
+              <label for="vat-country">Country / region preset</label>
+              <div class="g-input-wrap">
+                <select id="vat-country">
+                  <option value="uk" selected>United Kingdom — VAT 20%</option>
+                  <option value="de">Germany — VAT 19%</option>
+                  <option value="fr">France — VAT 20%</option>
+                  <option value="es">Spain — VAT 21%</option>
+                  <option value="it">Italy — VAT 22%</option>
+                  <option value="au">Australia — GST 10%</option>
+                  <option value="ca-gst">Canada — GST 5%</option>
+                  <option value="ca-hst">Canada (Ontario) — HST 13%</option>
+                  <option value="sg">Singapore — GST 9%</option>
+                  <option value="jp">Japan — Consumption Tax 10%</option>
+                  <option value="kr">South Korea — VAT 10%</option>
+                  <option value="ae">United Arab Emirates — VAT 5%</option>
+                  <option value="ch">Switzerland — VAT 8.1%</option>
+                  <option value="in">India — GST 18% (common services rate)</option>
+                  <option value="us">United States — Custom sales tax (enter your rate)</option>
+                  <option value="custom">Custom rate (enter below)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="vat-rate">Tax rate (%)</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="vat-rate" type="text" inputmode="decimal" autocomplete="off" value="20">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="vat-currency">Currency</label>
+                <div class="g-input-wrap">
+                  <select id="vat-currency">
+                    <option value="GBP" selected>GBP £</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="USD">USD $</option>
+                    <option value="AUD">AUD A$</option>
+                    <option value="CAD">CAD C$</option>
+                    <option value="SGD">SGD S$</option>
+                    <option value="JPY">JPY ¥</option>
+                    <option value="KRW">KRW ₩</option>
+                    <option value="AED">AED د.إ</option>
+                    <option value="CHF">CHF</option>
+                    <option value="INR">INR ₹</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" id="vat-rate-hint" style="margin-top:-8px;margin-bottom:16px;">Preset applied — you can still edit the rate above.</p>
+
+            <div class="g-field">
+              <label for="vat-amount" id="vat-amount-label">Amount <span class="opt">tax-exclusive (net)</span></label>
+              <div class="g-input-wrap has-unit">
+                <input id="vat-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="">
+                <span class="unit" id="vat-currency-tag">GBP</span>
+              </div>
+              <p class="g-hint" id="vat-amount-hint">Enter the net price before tax. The calculator adds VAT, GST or sales tax to get the gross total.</p>
+            </div>
+          </div>
+
+          <div class="g-result">
+            <div id="vat-result" aria-live="polite"></div>
+            <div class="g-actions">
+              <button class="g-btn g-btn-primary" id="vat-copy" type="button">Copy result</button>
+              <button class="g-btn g-btn-ghost" id="vat-reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="g-note">Standard rates checked December 2026 and shown for quick estimates only. Reduced rates, exemptions and local surcharges differ by product and location — confirm the exact rate with the official tax authority before invoicing or filing.</p>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="g-section" id="how">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>How adding and removing tax works</h2>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">Full guide: VAT vs GST vs sales tax →</a>
+      </div>
+      <div class="g-cols-3">
+        <div class="g-mini-card">
+          <span class="num">1</span>
+          <h3>Add tax (net → gross)</h3>
+          <p>Multiply the net price by 1 plus the tax rate to get the tax-inclusive price a customer pays.</p>
+          <span class="g-formula">Gross = Net × (1 + rate)</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">2</span>
+          <h3>Remove tax (gross → net)</h3>
+          <p>Divide the tax-inclusive total by 1 plus the rate. Never subtract the rate from the gross price itself.</p>
+          <span class="g-formula">Net = Gross ÷ (1 + rate)</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">3</span>
+          <h3>Check the tax amount</h3>
+          <p>The tax is always a share of the net price, even when it is shown inside a gross price.</p>
+          <span class="g-formula">Tax = Gross − Net</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Rates table ============ -->
+  <section class="g-section" id="rates">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>VAT, GST and sales tax rates around the world</h2>
+      </div>
+      <div class="g-box">
+        <div class="g-table-wrap">
+          <table>
+            <caption>Standard rates as of December 2026 · quick reference for the calculator presets</caption>
+            <thead>
+              <tr><th scope="col">Country / region</th><th scope="col">Tax name</th><th scope="col" class="num">Standard rate</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>United Kingdom</td><td>VAT</td><td class="num">20%</td><td>5% reduced / 0% zero-rated for many food, books and children's clothes</td></tr>
+              <tr><td>Germany</td><td>VAT (Umsatzsteuer)</td><td class="num">19%</td><td>7% reduced rate for food, books and more</td></tr>
+              <tr><td>France</td><td>TVA</td><td class="num">20%</td><td>Reduced rates of 10%, 5.5% and 2.1% apply to some goods</td></tr>
+              <tr><td>Spain</td><td>IVA</td><td class="num">21%</td><td>Reduced 10% and super-reduced 4% rates</td></tr>
+              <tr><td>Italy</td><td>IVA</td><td class="num">22%</td><td>Reduced 10% and 4% rates</td></tr>
+              <tr><td>Australia</td><td>GST</td><td class="num">10%</td><td>No reduced rates; some supplies are GST-free</td></tr>
+              <tr><td>Canada</td><td>GST / HST</td><td class="num">5% GST · 13% HST (Ontario)</td><td>HST differs by province (13%–15%); some provinces use GST + PST</td></tr>
+              <tr><td>Singapore</td><td>GST</td><td class="num">9%</td><td>Rose from 8% to 9% on 1 January 2024</td></tr>
+              <tr><td>Japan</td><td>Consumption tax (JCT)</td><td class="num">10%</td><td>8% reduced rate for food and newspapers</td></tr>
+              <tr><td>South Korea</td><td>VAT</td><td class="num">10%</td><td>Flat national rate</td></tr>
+              <tr><td>United Arab Emirates</td><td>VAT</td><td class="num">5%</td><td>Zero-rated exports and some services</td></tr>
+              <tr><td>Switzerland</td><td>VAT (MWST)</td><td class="num">8.1%</td><td>Reduced 2.6% rate for everyday goods</td></tr>
+              <tr><td>United States</td><td>Sales tax</td><td class="num">0%–9%+ combined</td><td>No national VAT; state, county and city rates stack, and five states have no statewide sales tax</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g-source-note">Rates can change. Several countries raised or reviewed standard rates recently, and reduced rates differ by product category. Always confirm the current rate with the official authority (HMRC, EU tax portals, ATO, CRA, IRAS, NTA, KATI and others) before you charge tax.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Explainer content ============ -->
+  <section class="g-section" id="explained">
+    <div class="g-narrow">
+      <h2>VAT vs GST vs sales tax: what is the difference?</h2>
+      <p>VAT (value-added tax) and GST (goods and services tax) are the dominant consumption taxes in most of the world, charged on the sale of goods and services. They are designed to be collected in stages across the supply chain: each registered business charges tax on its sales and claims a credit for the tax it paid on its business purchases. The US sales tax works differently — it is charged once, at the final sale to the consumer, and the rate is set by state and local governments rather than a national tax agency.</p>
+      <p>For a one-person business selling digital products, courses or services, the practical questions are the same everywhere: <strong>Is my customer a consumer or a business? Where are they located? Is the price I display tax-inclusive or tax-exclusive?</strong> Getting those three answers right is most of tax compliance in a nutshell.</p>
+
+      <h2 style="margin-top:1.6em;">Add tax vs. remove tax — with worked examples</h2>
+      <p>Suppose you sell a template for $100 plus tax at a 20% VAT rate. The tax is $100 × 20% = $20, so the customer pays a gross total of $120. That is the <strong>add tax</strong> direction.</p>
+      <p>Now suppose a marketplace pays you a gross amount of $120 and the 20% VAT must be set aside from it. The net price is not $120 − 20% ($96); the tax is a share of the net price, so you divide instead: $120 ÷ 1.20 = $100 net, and $20 is tax. This <strong>remove tax</strong> calculation is the one freelancers use most often when their invoice tool or bank statement shows a tax-inclusive total.</p>
+      <blockquote>
+        <p><strong>Quick check:</strong> a 20% VAT rate means the tax is 1/6 of a tax-inclusive price, not 1/5. That is why removing tax by multiplying the gross amount by 20% always overstates the tax.</p>
+      </blockquote>
+
+      <h2 style="margin-top:1.6em;">B2B reverse charge, explained simply</h2>
+      <p>When a VAT-registered business buys services from a supplier in another country, the supplier often does not charge VAT at all. Instead, the customer accounts for the tax on its own tax return and, if entitled, deducts it at the same time. This is called the <strong>reverse charge mechanism</strong> and it is common for cross-border B2B services across the EU and the UK, as well as for many transactions involving digital services.</p>
+      <p>The practical effect for a freelancer is that a business-to-business invoice may state “reverse charge applies” and show 0% tax, while the business customer handles the tax. If you are selling to consumers (B2C) abroad, different place-of-supply rules usually apply, and for digital products and services many jurisdictions expect you to register there once you pass a small sales threshold.</p>
+
+      <h2 style="margin-top:1.6em;">Freelancer and creator tax basics</h2>
+      <ul>
+        <li><strong>Keep the tax you collect separate.</strong> A tax-inclusive price includes money that belongs to the tax authority, not to you. Set it aside as soon as a sale lands.</li>
+        <li><strong>Know your threshold.</strong> The UK VAT registration threshold is £90,000 in rolling 12-month sales (check GOV.UK for updates). Australia’s GST threshold is A$75,000, Singapore’s is S$1 million, and the EU has a small-business scheme up to €100,000. The US has no federal VAT threshold, but state registration rules differ.</li>
+        <li><strong>Quote net or gross — and say which.</strong> A line on an invoice such as “$100 + 20% VAT = $120” avoids the most common client confusion.</li>
+        <li><strong>Use a merchant of record if you don’t want to register everywhere.</strong> Platforms such as Gumroad, Lemon Squeezy or Paddle can take on the sales tax calculation and remittance for you, in exchange for a fee. Run the numbers with our <a href="margin-calculator.html">Creator &amp; Seller Profit Calculator</a>.</li>
+      </ul>
+
+      <h2 style="margin-top:1.6em;">Frequently asked questions</h2>
+      <div class="g-faq">
+        <details>
+          <summary>How do I remove VAT from a gross price?</summary>
+          <div class="faq-body"><p>Divide the gross price by 1 plus the VAT rate as a decimal. At 20%, divide by 1.20: $120 ÷ 1.20 = $100 net and $20 tax. Do not multiply by 0.20 — that would be the tax on the net amount, not the tax inside the gross amount.</p></div>
+        </details>
+        <details>
+          <summary>Is VAT the same as GST and sales tax?</summary>
+          <div class="faq-body"><p>They are all consumption taxes, but they are not identical. VAT and GST are collected in stages with credits for registered businesses. US sales tax is collected once at the final sale at a rate set by state and local governments.</p></div>
+        </details>
+        <details>
+          <summary>What is a B2B reverse charge?</summary>
+          <div class="faq-body"><p>For many cross-border B2B services, the supplier bills 0% tax and the business customer self-accounts for the VAT on its own return. The invoice usually notes that the reverse charge applies.</p></div>
+        </details>
+        <details>
+          <summary>Which rate should I use for US sales tax?</summary>
+          <div class="faq-body"><p>There is no single US rate. Choose the “United States — Custom sales tax” preset and enter the combined state, county and city rate for the buyer’s location, or check your sales tax platform’s rate table.</p></div>
+        </details>
+        <details>
+          <summary>Do I charge tax on digital products sold worldwide?</summary>
+          <div class="faq-body"><p>It depends on the customer’s location and whether you sell directly or through a merchant of record. Many countries (the EU, UK, Australia, Singapore, Japan and others) tax digital services to consumers in their jurisdiction. Check the place-of-supply rules or let a merchant of record handle it.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Guides ============ -->
+  <section class="g-section" id="guides">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Practical guides for borderless freelancers</h2>
+      </div>
+      <div class="g-cards">
+        <a class="g-card" href="guides/vat-vs-gst-vs-sales-tax.html">
+          <span class="tag">Tax basics · 9 min read</span>
+          <h3>VAT vs GST vs Sales Tax: A Practical Guide for Global Sellers</h3>
+          <p>How the three consumption taxes work, who charges them, how digital products and cross-border sales are treated, and the mistakes freelancers make most.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/freelancer-invoice-tax-checklist.html">
+          <span class="tag">Freelancing · Checklist</span>
+          <h3>Freelancer Invoice &amp; Tax Checklist: What to Put on Every Invoice</h3>
+          <p>The fields a compliant invoice needs in the EU, UK and US, numbering and record-keeping habits, and a simple quarterly tax set-aside routine.</p>
+          <span class="go">Read the checklist →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Promo ============ -->
+  <section class="g-section" aria-label="More creator tools">
+    <div class="g-wrap">
+      <div class="g-promo">
+        <div>
+          <h2>Keep more of every sale</h2>
+          <p>Platform fees and tax can quietly eat half your income. Use the free <strong>Creator &amp; Seller Profit Calculator</strong> to see your true take-home profit per sale and the price you need for a target profit. And if you want your cash flow, quarterly tax and invoices in one place, grab <strong>Solopreneur Money OS</strong> on Gumroad.</p>
+          <a class="g-btn g-btn-amber" href="margin-calculator.html">Open the Profit Calculator →</a>
+          <a class="g-btn g-btn-ghost" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=money-os" target="_blank" rel="noopener">Solopreneur Money OS ($15) →</a>
+        </div>
+        <div>
+          <ul>
+            <li>7-sheet Excel system: cash flow, quarterly tax, invoices</li>
+            <li>19-page guide + deduction checklist</li>
+            <li>Bundle of all 4 digital products for $24</li>
+            <li><a href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=free-kit" target="_blank" rel="noopener">Free Starter Kit ($0+) →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee and pricing calculators for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="margin-calculator.html">Creator Profit Calculator</a>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../index.html">🇰🇷 한국어 부가세 계산기</a>
+        <a href="mailto:hyj.kim00@gmail.com">hyj.kim00@gmail.com</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free calculators only. Nothing on this site is tax, legal or financial advice, and rates may change. Confirm your obligations with your local tax authority or a qualified adviser. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/global.js"></script>
+</body>
+</html>
