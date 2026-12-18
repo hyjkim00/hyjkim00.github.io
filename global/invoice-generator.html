@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Freelancer Invoice Generator — Print or Save as PDF | HYJ Studio Tools</title>
+  <meta name="description" content="Free online invoice generator for freelancers and small businesses. Add your business details, line items and VAT/GST/sales tax, see a live invoice preview, then print or save as PDF in one click. No sign-up, nothing uploaded.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/invoice-generator.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="Free Freelancer Invoice Generator — Print or Save as PDF">
+  <meta property="og:description" content="Create a professional invoice in your browser: line items, automatic totals, VAT/GST/sales tax and a clean printable PDF. Free, no sign-up.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/invoice-generator.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <!--
+    [AdSense] After approval, uncomment the two lines below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Freelancer Invoice Generator",
+    "url": "https://hyjkim00.github.io/global/invoice-generator.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "description": "Browser-based invoice generator for freelancers: sender and client details, line items with automatic totals, VAT/GST/sales tax, live preview and print or save as PDF."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I make a PDF invoice for free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Fill in the invoice generator above, then press Print / Save as PDF. In the browser's print dialog choose Save as PDF as the destination and save the file. Only the invoice sheet is printed — the form, menus and buttons are left out." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the invoice generator add VAT, GST or sales tax?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose the tax label (VAT, GST, Sales tax or Tax) and enter your rate. The tax is calculated on the subtotal of all line items, shown on its own line, and added to the total due. Enter 0 if you do not charge tax, for example under a reverse-charge arrangement." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my invoice data private?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everything runs in your browser and nothing is sent to a server. Your entries are only stored in this browser's local storage so the invoice is still there when you come back — the Reset button clears them." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which currencies can I use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The generator supports USD, EUR, GBP, AUD, CAD, JPY and KRW. JPY and KRW are shown without decimals; the other currencies are rounded to two decimals." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="index.html">VAT Calculator</a>
+      <a href="margin-calculator.html">Profit Calculator</a>
+      <a href="invoice-generator.html" aria-current="page">Invoice Generator</a>
+      <a href="guides/vat-vs-gst-vs-sales-tax.html">Guides</a>
+      <a class="lang" href="../index.html">🇰🇷 한국어</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="g-hero">
+    <div class="g-wrap">
+      <span class="g-eyebrow">Free invoice generator · Print / Save as PDF</span>
+      <h1>Make a clean <em>freelance invoice</em> in your browser.</h1>
+      <p class="lede">Add your business details, line items and tax — the invoice preview updates as you type. Then print it or save it as a PDF. No account, no watermark, and nothing leaves your browser.</p>
+      <div class="g-pill-row">
+        <span class="g-pill">Live invoice preview</span>
+        <span class="g-pill">VAT / GST / sales tax</span>
+        <span class="g-pill">7 currencies</span>
+        <span class="g-pill">Print-ready A4 sheet</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-calc" aria-label="Free freelancer invoice generator">
+    <div class="g-wrap">
+      <div class="g-shell" id="inv-generator">
+        <div class="g-grid">
+          <div class="g-form">
+            <div class="g-form-head">
+              <h2>Free Freelancer Invoice Generator</h2>
+            </div>
+            <div class="g-preset-row">
+              <button class="g-chip" id="inv-example" type="button">Load example invoice</button>
+            </div>
+
+            <p class="g-subhead">Your business (from)</p>
+            <div class="g-field">
+              <label for="inv-from-name">Business or your name</label>
+              <div class="g-input-wrap">
+                <input id="inv-from-name" type="text" autocomplete="organization" placeholder="Alex Morgan Studio">
+              </div>
+            </div>
+            <div class="g-field">
+              <label for="inv-from-email">Email</label>
+              <div class="g-input-wrap">
+                <input id="inv-from-email" type="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="g-field">
+              <label for="inv-from-address">Address <span class="opt">optional</span></label>
+              <div class="g-input-wrap">
+                <input id="inv-from-address" type="text" autocomplete="street-address" placeholder="Street, City, Country">
+              </div>
+            </div>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Bill to (client)</p>
+            <div class="g-field">
+              <label for="inv-to-name">Client or company name</label>
+              <div class="g-input-wrap">
+                <input id="inv-to-name" type="text" autocomplete="off" placeholder="Northwind Coffee Co.">
+              </div>
+            </div>
+            <div class="g-field">
+              <label for="inv-to-email">Client email</label>
+              <div class="g-input-wrap">
+                <input id="inv-to-email" type="email" autocomplete="off" placeholder="accounts@client.com">
+              </div>
+            </div>
+            <div class="g-field">
+              <label for="inv-to-address">Client address <span class="opt">optional</span></label>
+              <div class="g-input-wrap">
+                <input id="inv-to-address" type="text" autocomplete="off" placeholder="Street, City, Country">
+              </div>
+            </div>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Invoice details</p>
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="inv-number">Invoice number</label>
+                <div class="g-input-wrap">
+                  <input id="inv-number" type="text" autocomplete="off" placeholder="INV-2026-001">
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="inv-currency">Currency</label>
+                <div class="g-input-wrap">
+                  <select id="inv-currency">
+                    <option value="USD" selected>USD $</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="AUD">AUD A$</option>
+                    <option value="CAD">CAD C$</option>
+                    <option value="JPY">JPY ¥</option>
+                    <option value="KRW">KRW ₩</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="inv-issue">Issue date</label>
+                <div class="g-input-wrap">
+                  <input id="inv-issue" type="date">
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="inv-due">Due date</label>
+                <div class="g-input-wrap">
+                  <input id="inv-due" type="date">
+                </div>
+              </div>
+            </div>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Line items</p>
+            <div class="inv-items" id="inv-items"></div>
+            <button class="g-btn g-btn-ghost" id="inv-add-item" type="button">＋ Add line item</button>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Tax</p>
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="inv-tax-label">Tax label</label>
+                <div class="g-input-wrap">
+                  <select id="inv-tax-label">
+                    <option value="VAT" selected>VAT</option>
+                    <option value="GST">GST</option>
+                    <option value="Sales tax">Sales tax</option>
+                    <option value="Tax">Tax</option>
+                  </select>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="inv-tax-rate">Tax rate (%)</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="inv-tax-rate" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">Enter 0 if you do not charge tax (for example, not VAT-registered or reverse charge). The tax is calculated on the subtotal.</p>
+
+            <div class="g-field">
+              <label for="inv-notes">Notes &amp; payment instructions <span class="opt">optional</span></label>
+              <div class="g-input-wrap">
+                <textarea id="inv-notes" rows="4" style="width:100%;font:inherit;font-size:.95rem;color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;resize:vertical;" placeholder="Payment is due within 14 days. Bank transfer: ..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-result">
+            <div class="inv-result-head">
+              <span class="g-result-badge">Live preview</span>
+              <span class="g-small g-muted">Updates as you type</span>
+            </div>
+            <div id="inv-paper" aria-live="polite"></div>
+            <div class="g-actions">
+              <button class="g-btn g-btn-primary" id="inv-print" type="button">🖨 Print / Save as PDF</button>
+              <button class="g-btn g-btn-ghost" id="inv-reset" type="button">Reset</button>
+            </div>
+            <p class="g-note">In the print dialog, choose <strong>Save as PDF</strong> as the destination. Only the invoice sheet is printed — the form, menus and buttons are left out.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="g-note">Your invoice details stay in this browser only. Use the Reset button before sharing a computer, and always keep a copy of the saved PDF for your records. This tool is a formatting aid, not tax advice.</p>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="g-section" id="how">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>How the invoice generator works</h2>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Full guide: freelancer invoice &amp; tax checklist →</a>
+      </div>
+      <div class="g-cols-3">
+        <div class="g-mini-card">
+          <span class="num">1</span>
+          <h3>Add line items</h3>
+          <p>Describe each service or product with a quantity and unit price. Each line total and the subtotal update automatically.</p>
+          <span class="g-formula">Line total = Qty × Unit price</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">2</span>
+          <h3>Tax is calculated for you</h3>
+          <p>Pick VAT, GST or sales tax and enter the rate. The tax is applied to the subtotal and added to the total due.</p>
+          <span class="g-formula">Tax = Subtotal × rate ÷ 100</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">3</span>
+          <h3>Print or save as PDF</h3>
+          <p>The print stylesheet strips the page down to the invoice sheet, ready for A4 paper or PDF.</p>
+          <span class="g-formula">Total due = Subtotal + Tax</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Explainer ============ -->
+  <section class="g-section" id="explained">
+    <div class="g-narrow">
+      <h2>What to put on a freelance invoice</h2>
+      <p>An invoice is more than a request for payment. It proves the work was delivered, shows the tax treatment clearly, and gives your client’s bookkeeper everything needed to pay you without back-and-forth emails. The fields below cover the essentials that tax authorities in the EU, UK, US, Australia and elsewhere generally expect.</p>
+      <ul>
+        <li><strong>A unique invoice number</strong> — keep one sequence per year, such as <code>INV-2026-001</code>, and never reuse a number.</li>
+        <li><strong>Issue date and due date</strong> — state the actual due date rather than only “Net 30.”</li>
+        <li><strong>Your details</strong> — trading name, email, address and, if you are registered, your VAT or GST number.</li>
+        <li><strong>Client details</strong> — the legal or trading name and billing email or address.</li>
+        <li><strong>A clear description of each line</strong> — what you delivered, the quantity or hours, and the price.</li>
+        <li><strong>Tax lines</strong> — the tax rate and amount, or a note explaining why no tax was charged (for example reverse charge or zero-rated).</li>
+        <li><strong>Payment terms</strong> — payment methods, bank details or a payment link, and any late-payment terms.</li>
+      </ul>
+      <blockquote>
+        <p><strong>One template, one numbering series:</strong> using the same layout every time makes your invoices look professional and your own bookkeeping much simpler at tax time.</p>
+      </blockquote>
+
+      <h3>Should the tax be added on top or included in the price?</h3>
+      <p>This generator adds tax on top of the subtotal, which is the most common format for business-to-business invoices in the EU, UK and Australia: the line items show net prices, then the VAT or GST appears as a separate line, then the gross total. If you quote tax-inclusive prices to consumers, enter the net price per line and keep the tax rate the same — the invoice will show the same breakdown. To pull the net amount out of a tax-inclusive price, divide by 1 plus the rate instead of subtracting the rate: our <a href="index.html">VAT / GST / sales tax calculator</a> does this for you.</p>
+
+      <h3>How do I save the invoice as a PDF?</h3>
+      <p>Press <strong>Print / Save as PDF</strong> and choose <strong>Save as PDF</strong> (or “Microsoft Print to PDF” on Windows) as the printer. The preview is formatted for A4 with 12&nbsp;mm margins, and the form, navigation and buttons are hidden in the print output. The resulting PDF can be emailed to the client or filed in your records folder.</p>
+
+      <div class="g-cta-inline">
+        <p><strong>Charging VAT or GST?</strong> Check the right rate for your country with the free global tax calculator.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="index.html">Open the VAT Calculator →</a>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="g-faq">
+        <details>
+          <summary>How do I make a PDF invoice for free?</summary>
+          <div class="faq-body"><p>Fill in the invoice generator above and press Print / Save as PDF. In the browser’s print dialog, set the destination to Save as PDF and save the file. Only the invoice sheet is printed — menus, the form and buttons are left out.</p></div>
+        </details>
+        <details>
+          <summary>Does the invoice generator add VAT, GST or sales tax?</summary>
+          <div class="faq-body"><p>Yes. Choose the tax label and enter your rate. Tax is calculated on the subtotal, shown on its own line and added to the total due. Enter 0 if you do not charge tax, such as under a reverse-charge arrangement or if you are not registered.</p></div>
+        </details>
+        <details>
+          <summary>Is my invoice data private?</summary>
+          <div class="faq-body"><p>Everything runs in your browser and nothing is sent to a server. Your entries are only saved in this browser’s local storage so the invoice is still there when you return. Press Reset to clear them.</p></div>
+        </details>
+        <details>
+          <summary>Which currencies can I use?</summary>
+          <div class="faq-body"><p>USD, EUR, GBP, AUD, CAD, JPY and KRW. JPY and KRW are formatted without decimals; the other currencies are rounded to two decimals.</p></div>
+        </details>
+        <details>
+          <summary>Can I use this invoice for international clients?</summary>
+          <div class="faq-body"><p>Yes. Write the currency clearly (it is shown in the invoice header), state the tax treatment on the invoice, and add a note such as “Reverse charge — VAT accounted for by the recipient” in the notes field when it applies. Rules differ by country, so check the requirements for your client’s location.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Guides ============ -->
+  <section class="g-section" id="guides">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>More guides for freelancers and creators</h2>
+      </div>
+      <div class="g-cards">
+        <a class="g-card" href="guides/freelancer-invoice-tax-checklist.html">
+          <span class="tag">Freelancing · Checklist</span>
+          <h3>Freelancer Invoice &amp; Tax Checklist: What to Put on Every Invoice</h3>
+          <p>Invoice fields, VAT/GST lines, numbering and record-keeping rules, plus a quarterly tax set-aside routine.</p>
+          <span class="go">Read the checklist →</span>
+        </a>
+        <a class="g-card" href="guides/self-employed-quarterly-tax-guide.html">
+          <span class="tag">Tax planning · 10 min read</span>
+          <h3>Self-Employed Quarterly Tax Guide: Estimated Taxes, Due Dates &amp; Cash Flow</h3>
+          <p>Who pays quarterly, how to estimate the amount safely, a month-by-month cash-flow rhythm and a quarterly close checklist.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/digital-product-pricing-strategy.html">
+          <span class="tag">Pricing · 10 min read</span>
+          <h3>Digital Product Pricing Strategy: Fees, Tax &amp; Profit for Creators</h3>
+          <p>How to set prices that survive platform fees and VAT, tiering and launch pricing, and a step-by-step pricing checklist.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/vat-vs-gst-vs-sales-tax.html">
+          <span class="tag">Tax basics · 9 min read</span>
+          <h3>VAT vs GST vs Sales Tax: A Practical Guide for Global Sellers</h3>
+          <p>How the three consumption taxes work and what cross-border freelancers and digital sellers need to know.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Promo ============ -->
+  <section class="g-section" aria-label="More creator tools">
+    <div class="g-wrap">
+      <div class="g-promo">
+        <div>
+          <h2>Invoices are only half the paperwork</h2>
+          <p>Track what comes in, set aside quarterly tax and keep every invoice in one workbook with <strong>Solopreneur Money OS</strong> — an English Excel system built for freelancers and solo sellers. Or check your real take-home profit per sale with the free Profit Calculator first.</p>
+          <a class="g-btn g-btn-amber" href="margin-calculator.html">Open the Profit Calculator →</a>
+          <a class="g-btn g-btn-ghost" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=money-os" target="_blank" rel="noopener">Solopreneur Money OS ($15) →</a>
+        </div>
+        <div>
+          <ul>
+            <li>7-sheet Excel system: cash flow, quarterly tax, invoices</li>
+            <li>19-page guide + deduction checklist</li>
+            <li>Bundle of all 4 digital products for $24</li>
+            <li><a href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=free-kit" target="_blank" rel="noopener">Free Starter Kit ($0+) →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee, pricing and invoicing tools for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="margin-calculator.html">Creator Profit Calculator</a>
+        <a href="invoice-generator.html">Free Invoice Generator</a>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+        <a href="guides/self-employed-quarterly-tax-guide.html">Self-Employed Quarterly Tax Guide</a>
+        <a href="guides/digital-product-pricing-strategy.html">Digital Product Pricing Strategy</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../index.html">🇰🇷 한국어 부가세 계산기</a>
+        <a href="mailto:hyj.kim00@gmail.com">hyj.kim00@gmail.com</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free tools only. Nothing on this site is tax, legal or financial advice, and rates may change. Confirm your obligations with your local tax authority or a qualified adviser. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/global.js"></script>
+</body>
+</html>

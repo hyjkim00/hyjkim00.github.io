@@ -2,6 +2,7 @@
    - Theme toggle (light / dark)
    - Global VAT / GST / Sales Tax calculator
    - Creator & Seller Profit / Fee calculator
+   - Free Freelancer Invoice Generator (live preview + print)
    Pure calculation functions are exposed on window.HYJGlobal for testing. */
 (function (root) {
   'use strict';
@@ -191,6 +192,55 @@
   ];
 
   /* ============================================================
+     Invoice generator — pure functions
+     ============================================================ */
+
+  var INVOICE_CURRENCIES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'JPY', 'KRW'];
+  var TAX_LABELS = ['VAT', 'GST', 'Sales tax', 'Tax'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function calcInvoice(input) {
+    var i = input || {};
+    var currency = INVOICE_CURRENCIES.indexOf(i.currency) >= 0 ? i.currency : 'USD';
+    var d = decimalsFor(currency);
+    var rate = clampPct(i.taxRate);
+    var items = Array.isArray(i.items) ? i.items : [];
+    var lines = [];
+    var subtotal = 0;
+    for (var k = 0; k < items.length; k++) {
+      var it = items[k] || {};
+      var qty = toNumber(it.qty);
+      var price = toNumber(it.rate);
+      var amount = roundTo(qty * price, d);
+      subtotal = roundTo(subtotal + amount, d);
+      lines.push({
+        description: it.description === undefined || it.description === null ? '' : String(it.description),
+        qty: qty, rate: price, amount: amount
+      });
+    }
+    var tax = roundTo(subtotal * rate / 100, d);
+    var total = roundTo(subtotal + tax, d);
+    return {
+      currency: currency, decimals: d, lines: lines,
+      subtotal: subtotal, taxRate: rate, tax: tax, total: total,
+      isEmpty: subtotal === 0
+    };
+  }
+
+  function formatDateDisplay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) { return ''; }
+    var monthIdx = Number(m[2]) - 1;
+    if (monthIdx < 0 || monthIdx > 11) { return ''; }
+    return MONTHS[monthIdx] + ' ' + Number(m[3]) + ', ' + m[1];
+  }
+
+  function formatQty(n) {
+    var num = toNumber(n);
+    return String(Math.round(num * 1000) / 1000);
+  }
+
+  /* ============================================================
      Exported API (pure functions)
      ============================================================ */
 
@@ -199,7 +249,9 @@
     addTax: addTax, removeTax: removeTax,
     VAT_PRESETS: VAT_PRESETS, CURRENCIES: CURRENCIES,
     calcMargin: calcMargin, recommendPrice: recommendPrice,
-    PLATFORM_PRESETS: PLATFORM_PRESETS
+    PLATFORM_PRESETS: PLATFORM_PRESETS,
+    calcInvoice: calcInvoice, formatDateDisplay: formatDateDisplay, formatQty: formatQty,
+    INVOICE_CURRENCIES: INVOICE_CURRENCIES, TAX_LABELS: TAX_LABELS
   };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; }
@@ -747,10 +799,343 @@
     render();
   }
 
+  /* ============================================================
+     Invoice generator UI
+     ============================================================ */
+
+  var INV_STORAGE = 'hyjstudio.global.invoice.v1';
+
+  function isoDate(d) {
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return y + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+  }
+
+  function escAttr(s) {
+    return esc(s === undefined || s === null ? '' : String(s)).replace(/\n/g, ' ');
+  }
+
+  function initInvoiceGenerator() {
+    var rootEl = $('inv-generator');
+    if (!rootEl) { return; }
+
+    var today = new Date();
+    var plus14 = new Date(today.getTime() + 14 * 86400000);
+
+    function blankItem() { return { description: '', qty: '1', rate: '' }; }
+
+    function defaultState() {
+      return {
+        fromName: '', fromEmail: '', fromAddress: '',
+        toName: '', toEmail: '', toAddress: '',
+        number: '', currency: 'USD',
+        issue: isoDate(today), due: isoDate(plus14),
+        items: [blankItem()],
+        taxLabel: 'VAT', taxRate: '0',
+        notes: ''
+      };
+    }
+
+    function exampleState() {
+      return {
+        fromName: 'Alex Morgan Studio',
+        fromEmail: 'hello@alexmorgan.studio',
+        fromAddress: '12 Harbour Lane, Bristol BS1 4AA, United Kingdom',
+        toName: 'Northwind Coffee Co.',
+        toEmail: 'accounts@northwindcoffee.example',
+        toAddress: '48 Market Street, Austin, TX 78701, USA',
+        number: 'INV-2026-001',
+        currency: 'USD',
+        issue: isoDate(today), due: isoDate(plus14),
+        items: [
+          { description: 'Brand identity design — logo, colour palette and typography', qty: '1', rate: '1200' },
+          { description: 'Landing page copywriting', qty: '2', rate: '350' },
+          { description: 'Social media template set (10 posts)', qty: '1', rate: '250' }
+        ],
+        taxLabel: 'Sales tax', taxRate: '8.25',
+        notes: 'Payment is due within 14 days of the issue date.\nBank transfer: IBAN GB00 AIXM 0000 0000 0000 00 (reference: invoice number)\nOr pay online with the card link sent with this invoice.'
+      };
+    }
+
+    var state = defaultState();
+
+    var TEXT_BINDINGS = [
+      ['inv-from-name', 'fromName'], ['inv-from-email', 'fromEmail'], ['inv-from-address', 'fromAddress'],
+      ['inv-to-name', 'toName'], ['inv-to-email', 'toEmail'], ['inv-to-address', 'toAddress'],
+      ['inv-number', 'number'], ['inv-issue', 'issue'], ['inv-due', 'due'],
+      ['inv-tax-label', 'taxLabel'], ['inv-tax-rate', 'taxRate'], ['inv-notes', 'notes']
+    ];
+
+    function syncFields() {
+      for (var i = 0; i < TEXT_BINDINGS.length; i++) {
+        var el = $(TEXT_BINDINGS[i][0]);
+        if (el) { el.value = state[TEXT_BINDINGS[i][1]] === undefined ? '' : state[TEXT_BINDINGS[i][1]]; }
+      }
+      var curEl = $('inv-currency');
+      if (curEl) { curEl.value = state.currency; }
+    }
+
+    function save() {
+      try { localStorage.setItem(INV_STORAGE, JSON.stringify(state)); } catch (err) { /* ignore */ }
+    }
+
+    function renderRows() {
+      var box = $('inv-items');
+      if (!box) { return; }
+      var html = '';
+      html += '<div class="inv-row inv-row-head" aria-hidden="true"><span>Description</span><span>Qty</span><span>Unit price</span><span>Amount</span><span></span></div>';
+      for (var k = 0; k < state.items.length; k++) {
+        var it = state.items[k];
+        var c = calcInvoice({ items: [it], currency: state.currency, taxRate: 0 });
+        html += '<div class="inv-row" data-row="' + k + '">' +
+          '<input class="inv-desc" type="text" data-field="description" autocomplete="off" aria-label="Line item ' + (k + 1) + ' description" placeholder="Item or service description" value="' + escAttr(it.description) + '">' +
+          '<input type="text" inputmode="decimal" data-field="qty" autocomplete="off" aria-label="Line item ' + (k + 1) + ' quantity" placeholder="Qty" value="' + escAttr(it.qty) + '">' +
+          '<input type="text" inputmode="decimal" data-field="rate" autocomplete="off" aria-label="Line item ' + (k + 1) + ' unit price" placeholder="Unit price" value="' + escAttr(it.rate) + '">' +
+          '<span class="inv-amt" data-amt="' + k + '">' + esc(money(c.lines[0].amount, state.currency)) + '</span>' +
+          '<button class="inv-remove" type="button" data-remove="' + k + '" aria-label="Remove line item ' + (k + 1) + '" title="Remove line item">×</button>' +
+          '</div>';
+      }
+      box.innerHTML = html;
+    }
+
+    function updateAmount(idx) {
+      var box = $('inv-items');
+      if (!box || !state.items[idx]) { return; }
+      var el = box.querySelector('[data-amt="' + idx + '"]');
+      if (!el) { return; }
+      var c = calcInvoice({ items: [state.items[idx]], currency: state.currency, taxRate: 0 });
+      el.textContent = money(c.lines[0].amount, state.currency);
+    }
+
+    function multiline(s) {
+      var v = String(s || '').trim();
+      if (!v) { return ''; }
+      return esc(v).replace(/\n/g, '<br>');
+    }
+
+    function partyHtml(name, email, address, placeholder) {
+      var out = '';
+      var n = String(name || '').trim();
+      out += '<div class="inv-party-name' + (n ? '' : ' is-empty') + '">' + (n ? esc(n) : esc(placeholder)) + '</div>';
+      if (String(email || '').trim()) { out += '<div class="inv-party-line">' + esc(String(email).trim()) + '</div>'; }
+      if (String(address || '').trim()) { out += '<div class="inv-party-line">' + multiline(address) + '</div>'; }
+      return out;
+    }
+
+    function renderPreview() {
+      var paper = $('inv-paper');
+      if (!paper) { return; }
+      var c = calcInvoice({ items: state.items, taxRate: state.taxRate, currency: state.currency });
+      var cur = c.currency;
+      var label = TAX_LABELS.indexOf(state.taxLabel) >= 0 ? state.taxLabel : 'Tax';
+      var num = String(state.number || '').trim();
+      var issueTxt = formatDateDisplay(state.issue);
+      var dueTxt = formatDateDisplay(state.due);
+      var html = '';
+
+      html += '<div class="inv-top">';
+      html += '<div><div class="inv-title">INVOICE</div>';
+      html += '<div class="inv-num">' + (num ? '#' + esc(num) : '<span class="is-empty">Invoice number</span>') + '</div></div>';
+      html += '<div class="inv-meta">';
+      html += '<div><span>Issue date</span><strong>' + (issueTxt ? esc(issueTxt) : '—') + '</strong></div>';
+      html += '<div><span>Due date</span><strong>' + (dueTxt ? esc(dueTxt) : '—') + '</strong></div>';
+      html += '<div><span>Currency</span><strong>' + esc(cur) + '</strong></div>';
+      html += '</div></div>';
+
+      html += '<div class="inv-parties">';
+      html += '<div><div class="inv-label">From</div>' + partyHtml(state.fromName, state.fromEmail, state.fromAddress, 'Your business name') + '</div>';
+      html += '<div><div class="inv-label">Bill to</div>' + partyHtml(state.toName, state.toEmail, state.toAddress, 'Client name') + '</div>';
+      html += '</div>';
+
+      html += '<table class="inv-table"><thead><tr><th scope="col">Description</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit price</th><th scope="col" class="num">Amount</th></tr></thead><tbody>';
+      for (var k = 0; k < c.lines.length; k++) {
+        var ln = c.lines[k];
+        var hasDesc = String(ln.description).trim() !== '';
+        html += '<tr>' +
+          '<td>' + (hasDesc ? multiline(ln.description) : '<span class="is-empty">Item description</span>') + '</td>' +
+          '<td class="num">' + esc(formatQty(ln.qty)) + '</td>' +
+          '<td class="num">' + esc(money(ln.rate, cur)) + '</td>' +
+          '<td class="num">' + esc(money(ln.amount, cur)) + '</td></tr>';
+      }
+      html += '</tbody></table>';
+
+      html += '<div class="inv-totals">';
+      html += '<div class="inv-sum"><span>Subtotal</span><span>' + esc(money(c.subtotal, cur)) + '</span></div>';
+      html += '<div class="inv-sum"><span>' + esc(label) + ' (' + esc(pctLabel(c.taxRate)) + ')</span><span>' + esc(money(c.tax, cur)) + '</span></div>';
+      html += '<div class="inv-sum inv-grand"><span>Total due</span><span>' + esc(money(c.total, cur)) + '</span></div>';
+      html += '</div>';
+
+      var notes = String(state.notes || '').trim();
+      if (notes) {
+        html += '<div class="inv-notes"><div class="inv-label">Notes &amp; payment instructions</div><div>' + multiline(notes) + '</div></div>';
+      }
+      html += '<div class="inv-foot">Generated with HYJ Studio Tools — free freelance invoice generator</div>';
+
+      paper.innerHTML = html;
+      save();
+    }
+
+    function applyState() {
+      syncFields();
+      renderRows();
+      renderPreview();
+      save();
+    }
+
+    // Top-level text / date / select fields
+    for (var b = 0; b < TEXT_BINDINGS.length; b++) {
+      (function (id, key) {
+        var el = $(id);
+        if (!el) { return; }
+        var evt = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
+        el.addEventListener(evt, function () {
+          if (key === 'taxRate') {
+            var clean = String(el.value || '').replace(/[^0-9.]/g, '');
+            var parts = clean.split('.');
+            if (parts.length > 2) { clean = parts[0] + '.' + parts.slice(1).join(''); }
+            if (clean !== el.value) { el.value = clean; }
+            state.taxRate = clean;
+          } else {
+            state[key] = el.value;
+          }
+          renderPreview();
+          save();
+        });
+      })(TEXT_BINDINGS[b][0], TEXT_BINDINGS[b][1]);
+    }
+
+    var curEl = $('inv-currency');
+    if (curEl) {
+      curEl.addEventListener('change', function () {
+        state.currency = INVOICE_CURRENCIES.indexOf(curEl.value) >= 0 ? curEl.value : 'USD';
+        renderRows();
+        renderPreview();
+        save();
+      });
+    }
+
+    // Line item rows (delegated)
+    var itemsBox = $('inv-items');
+    if (itemsBox) {
+      itemsBox.addEventListener('input', function (e) {
+        var t = e.target;
+        var field = t && t.getAttribute ? t.getAttribute('data-field') : null;
+        if (!field) { return; }
+        var rowEl = t.closest ? t.closest('[data-row]') : null;
+        if (!rowEl) { return; }
+        var idx = Number(rowEl.getAttribute('data-row'));
+        if (!state.items[idx]) { return; }
+        if (field === 'qty' || field === 'rate') {
+          var clean = String(t.value || '').replace(/[^0-9.]/g, '');
+          var parts = clean.split('.');
+          if (parts.length > 2) { clean = parts[0] + '.' + parts.slice(1).join(''); }
+          if (clean !== t.value) { t.value = clean; }
+        }
+        state.items[idx][field] = t.value;
+        if (field === 'qty' || field === 'rate') { updateAmount(idx); }
+        renderPreview();
+        save();
+      });
+
+      itemsBox.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-remove]') : null;
+        if (!btn) { return; }
+        var idx = Number(btn.getAttribute('data-remove'));
+        if (state.items.length <= 1) {
+          state.items[0] = blankItem();
+        } else {
+          state.items.splice(idx, 1);
+        }
+        renderRows();
+        renderPreview();
+        save();
+      });
+    }
+
+    var addBtn = $('inv-add-item');
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        if (state.items.length >= 60) { return; }
+        state.items.push(blankItem());
+        renderRows();
+        renderPreview();
+        save();
+        if (itemsBox) {
+          var rows = itemsBox.querySelectorAll('[data-row]');
+          var last = rows[rows.length - 1];
+          var inp = last ? last.querySelector('[data-field="description"]') : null;
+          if (inp) { inp.focus(); }
+        }
+      });
+    }
+
+    var printBtn = $('inv-print');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        renderPreview();
+        window.print();
+      });
+    }
+
+    if (window.addEventListener) {
+      window.addEventListener('beforeprint', function () { renderPreview(); });
+    }
+
+    var exBtn = $('inv-example');
+    if (exBtn) {
+      exBtn.addEventListener('click', function () {
+        state = exampleState();
+        applyState();
+      });
+    }
+
+    var resetBtn = $('inv-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state = defaultState();
+        applyState();
+      });
+    }
+
+    // Restore saved state
+    try {
+      var raw = localStorage.getItem(INV_STORAGE);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          var restored = defaultState();
+          for (var key in restored) {
+            if (!Object.prototype.hasOwnProperty.call(restored, key) || key === 'items') { continue; }
+            if (saved[key] !== undefined && saved[key] !== null) { restored[key] = String(saved[key]); }
+          }
+          if (INVOICE_CURRENCIES.indexOf(restored.currency) < 0) { restored.currency = 'USD'; }
+          if (TAX_LABELS.indexOf(restored.taxLabel) < 0) { restored.taxLabel = 'VAT'; }
+          if (Array.isArray(saved.items) && saved.items.length) {
+            restored.items = [];
+            for (var j = 0; j < saved.items.length && j < 60; j++) {
+              var si = saved.items[j] || {};
+              restored.items.push({
+                description: si.description === undefined || si.description === null ? '' : String(si.description),
+                qty: si.qty === undefined || si.qty === null ? '' : String(si.qty),
+                rate: si.rate === undefined || si.rate === null ? '' : String(si.rate)
+              });
+            }
+          }
+          if (!restored.items.length) { restored.items = [blankItem()]; }
+          state = restored;
+        }
+      }
+    } catch (err) { /* ignore */ }
+
+    applyState();
+  }
+
   function init() {
     initTheme();
     initVatCalc();
     initMarginCalc();
+    initInvoiceGenerator();
   }
 
   if (document.readyState === 'loading') {

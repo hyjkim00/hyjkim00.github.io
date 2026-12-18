@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Product Pricing Strategy: Fees, Tax &amp; Profit for Creators (2027) | HYJ Studio Tools</title>
+  <meta name="description" content="How to price digital products so the price survives platform fees, payment processing and VAT/GST: the reverse pricing formula, worked examples for Gumroad and Stripe, tiering, bundle and launch pricing, and a step-by-step checklist.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/guides/digital-product-pricing-strategy.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="Digital Product Pricing Strategy: Fees, Tax &amp; Profit for Creators (2027)">
+  <meta property="og:description" content="Set prices that actually pay you: fees and VAT deducted, target profit reverse-calculated, with tiering, bundle and launch pricing tips.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/guides/digital-product-pricing-strategy.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="../assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Digital Product Pricing Strategy: Fees, Tax & Profit for Creators (2027)",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "HYJ Studio" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "mainEntityOfPage": "https://hyjkim00.github.io/global/guides/digital-product-pricing-strategy.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I price a digital product for a target profit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide your target profit plus fixed fees and per-sale costs by what remains of each sale after percentage fees and the tax share of the price: Price = (Target + fixed fee + cost) ÷ (1 − fee % − tax share). With a 10% platform fee and 20% VAT included in the price, the tax share is 20/120 = 16.67%, so the divisor is 73.33%." }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I charge for a digital template or ebook?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Start from the outcome the buyer gets and what alternatives cost, then check the price against your floor: the minimum price that pays fees, tax and your costs and leaves your target profit. For most creator products, 19 to 49 dollars is a practical range for a single template or short guide, with bundles and premium tiers above that — but the right number depends on your audience and the value delivered." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I charge VAT or GST on digital products?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In the EU, UK, Australia, Singapore, Japan and many other countries, digital products sold to consumers are taxed where the customer lives, regardless of where you are. Selling through a merchant-of-record platform such as Gumroad or Lemon Squeezy shifts the collection and remittance to the platform; selling through your own checkout means you may need to register and charge tax once you pass local thresholds." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should digital products be priced tax-inclusive or tax-exclusive?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Consumer-facing prices in the EU, UK, Australia and most VAT/GST countries are usually shown tax-inclusive. US sales tax is normally added at checkout. Use the format your buyers expect, and remember that when tax is included in the price, the tax portion is rate ÷ (100 + rate) of the price — not the rate itself." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="../index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="../index.html">VAT Calculator</a>
+      <a href="../margin-calculator.html">Profit Calculator</a>
+      <a href="../invoice-generator.html">Invoice Generator</a>
+      <a href="vat-vs-gst-vs-sales-tax.html" aria-current="page">Guides</a>
+      <a class="lang" href="../../index.html">🇰🇷 한국어</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="g-article">
+  <div class="g-narrow">
+    <header class="g-article-header">
+      <p class="g-kicker">Pricing · Creators &amp; sellers</p>
+      <h1>Digital Product Pricing Strategy: Fees, Tax &amp; Profit for Creators</h1>
+      <div class="g-article-meta">
+        <span>HYJ Studio Editorial</span>
+        <span>Updated December 18, 2026</span>
+        <span>About 10 min read</span>
+      </div>
+    </header>
+
+    <nav class="g-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#sticker">Sticker price is not income</a></li>
+        <li><a href="#formula">The formula for a price that hits your target</a></li>
+        <li><a href="#examples">Worked examples: Gumroad and Stripe</a></li>
+        <li><a href="#fees">What each platform really takes</a></li>
+        <li><a href="#models">Pricing models that work for digital products</a></li>
+        <li><a href="#launch">Launch pricing without training buyers to wait</a></li>
+        <li><a href="#psychology">Charm pricing, round numbers and raising prices</a></li>
+        <li><a href="#tax">Tax on digital products: VAT, GST and merchant of record</a></li>
+        <li><a href="#checklist">A step-by-step pricing checklist</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <div class="g-article-body">
+      <p>Pricing a template, ebook, course or spreadsheet feels like guessing. Pick too low and you earn less for the same work; pick too high and the checkout page sits empty. The creators who get it right do not have better instincts — they do the same short arithmetic on every product: what fees and tax take, what the buyer gets, and what the price needs to be for the sale to be worth making.</p>
+      <p>This guide walks through that arithmetic, shows worked examples on common platforms, then covers the strategy questions: tiers, bundles, launch discounts, and how tax changes what you should charge.</p>
+
+      <h2 id="sticker">1. Sticker price is not income</h2>
+      <p>A $29 digital product does not put $29 in your account. Three things come off the top before the money is yours:</p>
+      <ul>
+        <li><strong>Platform and payment fees.</strong> A percentage of every sale, often plus a small fixed fee. Gumroad charges a flat 10%; card processors charge around 2.9% + $0.30.</li>
+        <li><strong>Tax inside or on top of the price.</strong> If the price includes 20% VAT, roughly one-sixth of the sticker belongs to the tax authority — 20/120, not 20%.</li>
+        <li><strong>Per-sale costs.</strong> Affiliate commissions, ad spend per sale, stock licences, or printed materials for a hybrid product.</li>
+      </ul>
+      <p>Only after those three do you reach <strong>net profit per sale</strong>. This is the number that decides whether a price is worth it — and it is usually a third smaller than the price tag.</p>
+
+      <h2 id="formula">2. The formula for a price that hits your target</h2>
+      <p>Most people price forward: pick $29 and see what is left. Better is to price backward from the profit you want per sale.</p>
+      <div class="g-box">
+        <p><strong>The reverse pricing formula</strong></p>
+        <span class="g-formula">Price = (Target profit + fixed fee + product cost) ÷ (1 − fee % − tax share)</span>
+        <p style="margin-top:10px;">Where the <strong>tax share</strong> is the part of a tax-inclusive price that is tax: <code>rate ÷ (100 + rate)</code>. At 20% VAT that is 16.67%; at 10% GST, 9.09%; at 8.25% sales tax, 7.62%.</p>
+      </div>
+      <p>The divisor is the fraction of the sticker that actually comes to you. With a 10% fee and 20% VAT included, you keep 73.33 cents of every dollar before costs. To clear $20 per sale you need $20 ÷ 0.7333 ≈ $27.28. Price at $25 and you keep $18.33 — the difference between a product that feels worth the effort and one that does not.</p>
+      <p>The free <a href="../margin-calculator.html">Creator &amp; Seller Profit Calculator</a> does this automatically for nine platform presets and any custom fee.</p>
+
+      <h2 id="examples">3. Worked examples: Gumroad and Stripe</h2>
+      <h3>A $29 template on Gumroad, 20% VAT included</h3>
+      <div class="g-table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sale price (what the buyer pays)</td><td class="num">$29.00</td></tr>
+            <tr><td>Gumroad fee (10% flat)</td><td class="num">− $2.90</td></tr>
+            <tr><td>VAT inside the price (20% → 20/120)</td><td class="num">− $4.83</td></tr>
+            <tr><td><strong>Net profit per sale</strong></td><td class="num"><strong>$21.27</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>That is a 73.3% margin — healthy for a digital product. To land at $20 net, the reverse formula gives $27.27, rounded up to $27.28 in the calculator. To land at $25 net, $34.09, rounded up to $34.10.</p>
+      <h3>The same $29 through Stripe on your own site</h3>
+      <div class="g-table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sale price</td><td class="num">$29.00</td></tr>
+            <tr><td>Stripe fee (2.9% + $0.30)</td><td class="num">− $1.14</td></tr>
+            <tr><td>VAT inside the price (20%)</td><td class="num">− $4.83</td></tr>
+            <tr><td><strong>Net profit per sale</strong></td><td class="num"><strong>$23.03</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Lower fees, but you take on checkout, tax registration and refunds yourself. The gap — $1.76 per sale here — is the price of convenience and compliance handled for you.</p>
+      <p>Notice what fixed fees do to cheap products. On a $5 item, a $0.30 fixed fee is another 6% on top of the percentage rate. On a $49 item it is 0.6%. This is why very cheap digital products rarely pay off unless the platform has no fixed fee.</p>
+
+      <h2 id="fees">4. What each platform really takes</h2>
+      <div class="g-table-wrap">
+        <table>
+          <caption>Typical published rates, December 2026 — confirm current pricing with each platform</caption>
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">Typical fee</th><th scope="col" class="num">Fee on a $29 sale</th><th scope="col" class="num">You keep (before tax)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gumroad</td><td>10% flat</td><td class="num">$2.90</td><td class="num">$26.10</td></tr>
+            <tr><td>Stripe</td><td>2.9% + $0.30</td><td class="num">$1.14</td><td class="num">$27.86</td></tr>
+            <tr><td>PayPal</td><td>3.49% + $0.49</td><td class="num">$1.50</td><td class="num">$27.50</td></tr>
+            <tr><td>Lemon Squeezy</td><td>5% + $0.50</td><td class="num">$1.95</td><td class="num">$27.05</td></tr>
+            <tr><td>Payhip (Free plan)</td><td>5%</td><td class="num">$1.45</td><td class="num">$27.55</td></tr>
+            <tr><td>Etsy</td><td>6.5% + 3% + $0.45</td><td class="num">$3.21</td><td class="num">$25.79</td></tr>
+            <tr><td>Shopify Payments</td><td>2.9% + $0.30</td><td class="num">$1.14</td><td class="num">$27.86</td></tr>
+            <tr><td>Amazon KDP (70% royalty)</td><td>30%</td><td class="num">$8.70</td><td class="num">$20.30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="g-small g-muted">PayPal: 3.49% of $29 = $1.01 + $0.49 = $1.50. Etsy: 9.5% + $0.45 = $3.21. Rates vary by country, card type and plan.</p>
+      <p>Platform choice is not only about the lowest fee. Merchant-of-record platforms handle sales tax and VAT for you, get you discoverability, and take care of file delivery and refunds. If selling worldwide on your own checkout would mean registering for VAT in several countries, paying a slightly higher fee is often far cheaper than the admin.</p>
+
+      <h2 id="models">5. Pricing models that work for digital products</h2>
+      <h3>Cost-plus (the floor, not the strategy)</h3>
+      <p>Add up your time and costs per expected sale, add a margin. Useful as a sanity check and for setting a minimum price. Weak as a strategy: buyers do not pay for your hours, they pay for the result.</p>
+      <h3>Value-based pricing (the anchor)</h3>
+      <p>What is the product worth to the buyer? A spreadsheet that saves a freelancer two hours a month is worth multiples of $15. A template that makes a client look professional supports a $49 price. Look at what buyers would otherwise pay: an hour of a consultant, a design tool subscription, the time to build it themselves.</p>
+      <h3>Tiered pricing (raise the average order)</h3>
+      <p>Offer three versions so buyers self-select. A simple, effective ladder:</p>
+      <ul>
+        <li><strong>Basic — $19:</strong> the template or core file.</li>
+        <li><strong>Pro — $29:</strong> core file + written guide or a second format (most buyers choose the middle).</li>
+        <li><strong>Complete — $49:</strong> everything plus a bonus checklist, examples or a short walkthrough video.</li>
+      </ul>
+      <p>Do not make the cheap tier useless — make the upgrade obviously worth the gap.</p>
+      <h3>Bundles</h3>
+      <p>Four products at $19 each would total $76 separately. A $24–$29 bundle sells more units to buyers who were only going to buy one, and turns a small catalogue into a higher-value offer. Price the bundle at roughly 2.5–3.5× the single-product price, not at the sum.</p>
+      <h3>Pay-what-you-want with a minimum</h3>
+      <p>Good for lead magnets and audience trust-building. Set the minimum at a level that covers fixed fees and still filters out bots; most buyers pay above the minimum if the product page shows a suggested price.</p>
+
+      <h2 id="launch">6. Launch pricing without training buyers to wait</h2>
+      <p>Discounts work — once. A permanent discount is just your real price with a crossed-out number, and it erodes trust.</p>
+      <ul>
+        <li><strong>Beta price:</strong> sell a small first batch at a clearly stated lower price in exchange for feedback. Say when it will rise: “Early-access price $12 until January 31, then $19.”</li>
+        <li><strong>Launch window:</strong> 48–72 hours at 20%–30% off to an email list or audience, then the regular price. Short and predictable.</li>
+        <li><strong>Version-based price rises:</strong> raising the price when you add a module or update the product is fair and easy to explain. Grandfather early buyers with the new version free — they become your best reviews.</li>
+        <li><strong>Bundle instead of discounting the bestseller:</strong> if you want to run a promotion, add a related product rather than cutting the price of a product people already value.</li>
+      </ul>
+
+      <h2 id="psychology">7. Charm pricing, round numbers and raising prices</h2>
+      <p>$29 feels noticeably cheaper than $30; $49 pulls slightly better than $50. The effect is real but small. Round numbers ($20, $40) can signal a premium, no-fuss product. The bigger lever is matching the price to the value story on the product page: a clear outcome, a specific audience and proof the thing works.</p>
+      <p>Test one variable at a time on your own traffic. Change $19 to $24, run it for four to six weeks, and compare revenue rather than units sold. A higher price that sells 15% fewer units but earns 30% more is a win. Watch the net profit per sale, not the number of sales badges.</p>
+
+      <h2 id="tax">8. Tax on digital products: VAT, GST and merchant of record</h2>
+      <p>Digital products and services are taxed where the consumer lives. Most countries — the EU, the UK, Australia, Singapore, Japan, South Korea and others — require a direct seller to register and charge local VAT/GST once cross-border sales pass a small threshold (often around €10,000 in the EU, A$75,000 in Australia, or similar). The US is different: sales tax is state-level, and whether digital goods are taxable depends on the state.</p>
+      <p>There are two practical ways to stay compliant:</p>
+      <ol>
+        <li><strong>Sell through a merchant-of-record (MoR) platform.</strong> Gumroad, Lemon Squeezy and Paddle are the legal seller to the customer and remit the tax themselves. You receive your payout without tax registration in every country.</li>
+        <li><strong>Sell on your own checkout.</strong> Use a payment processor plus a tax service or your own registration. More control, lower fees, more compliance work.</li>
+      </ol>
+      <p>When the price is displayed tax-inclusive, remember that tax is a share of the price, not the rate on top of it. The <a href="../index.html">global VAT / GST / sales tax calculator</a> converts between net and gross in either direction, and the <a href="vat-vs-gst-vs-sales-tax.html">VAT vs GST vs sales tax guide</a> covers cross-border rules in more detail.</p>
+
+      <h2 id="checklist">9. A step-by-step pricing checklist</h2>
+      <div class="g-box">
+        <ol>
+          <li>Write the outcome the buyer gets in one sentence.</li>
+          <li>Find the alternative: what would a buyer pay elsewhere to get the same result?</li>
+          <li>Choose the platform and note its fee: percentage + fixed.</li>
+          <li>Decide whether the displayed price includes VAT/GST, and calculate the tax share: <code>rate ÷ (100 + rate)</code>.</li>
+          <li>Estimate per-sale costs: affiliate, ads, licences, materials.</li>
+          <li>Set your target net profit per sale.</li>
+          <li>Run the reverse formula to find the minimum price: <code>(Target + fixed + cost) ÷ (1 − fee% − tax share)</code>.</li>
+          <li>Round the result to a natural price point ($19, $29, $49) that is at or above the minimum.</li>
+          <li>Check the margin: net profit ÷ price. Aim for 65% or more on a digital product.</li>
+          <li>Add a middle tier or a bundle so the average order is higher than the entry price.</li>
+          <li>Write the price, the tax status and what is included on the product page — no hidden fees for the buyer.</li>
+          <li>Review after 30 days: revenue, conversion rate, refunds; change one variable at a time.</li>
+        </ol>
+      </div>
+
+      <div class="g-cta-inline">
+        <p><strong>Run your numbers before you publish.</strong> The free Creator &amp; Seller Profit Calculator shows your net profit per sale and the exact price for your target — for Gumroad, Stripe, PayPal, Etsy, KDP and more.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="../margin-calculator.html">Open the Profit Calculator →</a>
+      </div>
+
+      <h2 id="faq">10. FAQ</h2>
+      <div class="g-faq">
+        <details>
+          <summary>How do I price a digital product for a target profit?</summary>
+          <div class="faq-body"><p>Divide your target profit plus fixed fees and per-sale costs by what remains of each sale after percentage fees and the tax share of the price: Price = (Target + fixed fee + cost) ÷ (1 − fee % − tax share). With a 10% platform fee and 20% VAT included, the tax share is 20/120 = 16.67%, so the divisor is 73.33%.</p></div>
+        </details>
+        <details>
+          <summary>What should I charge for a digital template or ebook?</summary>
+          <div class="faq-body"><p>Start from the outcome the buyer gets and what alternatives cost, then check the price against your floor: the minimum price that covers fees, tax and costs and leaves your target profit. For most creator products, $19–$49 is a practical range for a single template or short guide, with bundles and premium tiers above that — but the right number depends on your audience and the value delivered.</p></div>
+        </details>
+        <details>
+          <summary>Should digital products be priced tax-inclusive or tax-exclusive?</summary>
+          <div class="faq-body"><p>Consumer-facing prices in the EU, UK, Australia and most VAT/GST countries are usually shown tax-inclusive. US sales tax is normally added at checkout. Use the format your buyers expect, and remember that when tax is included in the price, the tax portion is rate ÷ (100 + rate) of the price — not the rate itself.</p></div>
+        </details>
+        <details>
+          <summary>Do I charge VAT or GST on digital products?</summary>
+          <div class="faq-body"><p>In the EU, UK, Australia, Singapore, Japan and many other countries, digital products sold to consumers are taxed where the customer lives. Selling through a merchant-of-record platform such as Gumroad or Lemon Squeezy shifts collection and remittance to the platform; selling through your own checkout means you may need to register and charge tax once you pass local thresholds.</p></div>
+        </details>
+        <details>
+          <summary>How often should I change my prices?</summary>
+          <div class="faq-body"><p>Review prices when the product changes, when you learn more about your buyers, or quarterly against your revenue numbers. Frequent small changes make it hard to know what worked; one thoughtful review every few months, with a clear reason for any rise, is usually enough.</p></div>
+        </details>
+      </div>
+
+      <div class="g-cta-inline">
+        <p><strong>Need an invoice for a custom project?</strong> Create a clean invoice in your browser and save it as a PDF — free, no sign-up.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="../invoice-generator.html">Open the Invoice Generator →</a>
+      </div>
+      <div class="g-cta-inline">
+        <p><strong>Want the full money system?</strong> Solopreneur Money OS brings cash flow, quarterly tax planning and invoice templates into one Excel workbook.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=money-os" target="_blank" rel="noopener">View on Gumroad ($15) →</a>
+      </div>
+
+      <p class="g-disclaimer">This article was prepared on December 18, 2026. Platform fees, tax thresholds and rates change over time and vary by country, account type and payment method. The worked examples are illustrative. It is general information, not tax, legal or financial advice — confirm your obligations with your platform and local tax authority or a qualified adviser.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="../index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee, pricing and invoicing tools for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="../index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="../margin-calculator.html">Creator Profit Calculator</a>
+        <a href="../invoice-generator.html">Free Invoice Generator</a>
+        <a href="vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+        <a href="self-employed-quarterly-tax-guide.html">Self-Employed Quarterly Tax Guide</a>
+        <a href="digital-product-pricing-strategy.html">Digital Product Pricing Strategy</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../../about.html">About</a>
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms of Use</a>
+        <a href="../../index.html">🇰🇷 한국어 부가세 계산기</a>
+        <a href="mailto:hyj.kim00@gmail.com">hyj.kim00@gmail.com</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free tools only. Nothing on this site is tax, legal or financial advice, and rates may change. Confirm your obligations with your local tax authority or a qualified accountant. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../assets/global.js"></script>
+</body>
+</html>
