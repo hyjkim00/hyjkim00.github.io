@@ -1,0 +1,6 @@
+# Google AdSense 승인 후 사용법
+# 1) 아래 XXXXXXXXXXXXXXXX 를 실제 게시자 ID(숫자)로 바꿉니다.
+# 2) 파일 이름을 ads.txt 로 바꿔 사이트 루트(이 폴더)에 올립니다.
+# 3) https://hyjkim00.github.io/ads.txt 가 200으로 열리는지 확인합니다.
+# 주의: github.io 루트 사이트(저장소 이름 hyjkim00.github.io)일 때만 이 경로가 루트가 됩니다.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

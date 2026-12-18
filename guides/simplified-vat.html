@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>간이과세자 기준 1억 400만 원 — 부가가치율·세액 계산·납부면제 총정리 | HYJ Studio Tools</title>
+  <meta name="description" content="간이과세자 기준(직전 연도 공급대가 1억 400만 원 미만), 업종별 부가가치율 15~40%, 매입 공제 0.5%, 카드 매출 세액공제, 납부의무 면제 4,800만 원, 그리고 심사 중인 2억 원 상향 개정안까지 2026년 12월 기준으로 정리했습니다.">
+  <link rel="canonical" href="https://hyjkim00.github.io/guides/simplified-vat.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="간이과세자 기준 1억 400만 원 — 부가가치율·세액 계산·납부면제 총정리">
+  <meta property="og:description" content="업종별 부가가치율 표와 계산 예시, 매입 공제 0.5%, 납부의무 면제, 2억 원 상향 개정안(심사 중)까지 한 번에.">
+  <meta property="og:url" content="https://hyjkim00.github.io/guides/simplified-vat.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "간이과세자 기준 1억 400만 원 — 부가가치율·세액 계산·납부면제 총정리",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Organization", "name": "HYJ Studio" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "mainEntityOfPage": "https://hyjkim00.github.io/guides/simplified-vat.html"
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="../index.html" aria-label="HYJ Studio Tools 홈">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Tools for small business</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html">부가세 계산기</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../index.html#schedule">신고 일정</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="article">
+  <div class="narrow">
+    <header class="article-header">
+      <p class="kicker">간이과세</p>
+      <h1>간이과세자 기준 1억 400만 원 — 부가가치율·세액 계산·납부면제 총정리</h1>
+      <div class="article-meta">
+        <span>HYJ Studio 편집</span>
+        <span>기준일 2026년 12월 18일</span>
+        <span>읽는 시간 약 8분</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#who">간이과세자란 — 기준은 공급대가 1억 400만 원 미만</a></li>
+        <li><a href="#period">적용 기간과 신규 사업자 환산</a></li>
+        <li><a href="#exclude">매출이 적어도 간이과세가 안 되는 경우</a></li>
+        <li><a href="#bill">2억 원으로 올리는 개정안 — 아직 확정 아님</a></li>
+        <li><a href="#rate">업종별 부가가치율과 실효세율</a></li>
+        <li><a href="#calc">세액 계산 공식과 예시</a></li>
+        <li><a href="#exempt">납부의무 면제와 환급 불가</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ol>
+    </nav>
+
+    <div class="article-body">
+      <p>간이과세자는 매출에 부가세 10%를 그대로 매기지 않고, 업종마다 정해진 <strong>부가가치율</strong>을 한 번 더 곱해 세금을 계산하는 제도입니다. 매출이 크지 않은 개인사업자가 장부·신고 부담을 덜 수 있도록 만든 방식이지만, 계산 방식이 일반과세자와 달라 헷갈리는 부분이 많습니다. 2026년 12월 18일 기준 법령으로 기준·세율·공제를 정리합니다.</p>
+
+      <h2 id="who">1. 간이과세자란 — 기준은 공급대가 1억 400만 원 미만</h2>
+      <p>직전 연도의 <strong>공급대가</strong> 합계액이 <strong>1억 400만 원 미만</strong>인 개인사업자가 간이과세자입니다(부가가치세법 제61조 제1항, 시행령 제109조 제1항). 이 기준은 2024년 7월 1일부터 적용되어 지금까지 유지되고 있습니다.</p>
+      <ul>
+        <li><strong>공급대가</strong>는 부가가치세를 <em>포함한</em> 매출입니다. 세금계산서 공급가액 1,000만 원이면 공급대가는 1,100만 원입니다.</li>
+        <li><strong>부동산임대업·과세유흥장소</strong>는 기준이 <strong>4,800만 원 미만</strong>으로 낮습니다.</li>
+        <li><strong>법인사업자</strong>는 매출과 관계없이 간이과세를 적용받을 수 없습니다.</li>
+        <li>사업장이 여러 개면 공급대가를 합산해 판단합니다.</li>
+      </ul>
+
+      <h2 id="period">2. 적용 기간과 신규 사업자 환산</h2>
+      <p>간이과세 여부는 한 해(1월 1일~12월 31일) 공급대가로 판단해 <strong>다음 해 7월 1일부터 그다음 해 6월 30일까지</strong> 적용됩니다(법 제62조). 예를 들어 2026년 매출이 기준 미만이면 2027년 7월 1일부터 간이과세자가 되고, 2026년 매출이 기준 이상이면 2027년 7월 1일부터 일반과세자로 전환됩니다.</p>
+      <p>신규로 사업을 시작한 해에는 개업일부터 연말까지의 공급대가를 <strong>12개월로 환산</strong>해 기준 미만으로 예상되면 사업자등록 시 간이과세 적용을 함께 신고할 수 있습니다.</p>
+
+      <h2 id="exclude">3. 매출이 적어도 간이과세가 안 되는 경우</h2>
+      <p>매출 규모와 관계없이 다음에 해당하면 간이과세를 적용받을 수 없습니다(법 제61조 제1항 단서, 시행령 제109조 제2항).</p>
+      <ul>
+        <li>광업, 도매업·상품중개업(소매업을 겸영해도 포함), 부동산매매업</li>
+        <li>제조업과 건설업 중 간이과세가 배제되는 사업(주로 최종소비자에게 직접 공급하는 사업은 일부 예외)</li>
+        <li>변호사·세무사·회계사·의사 등 전문 사업서비스업</li>
+        <li>전기·가스·증기 및 수도 사업</li>
+        <li>전전년도 기준 복식부기의무자가 경영하는 사업, 간이과세가 적용되지 않는 다른 사업장을 가진 사업자</li>
+        <li>부동산임대업·과세유흥장소 중 해당 업종 직전 연도 공급대가가 4,800만 원 이상인 사업자</li>
+        <li>지역·업종·규모를 따져 국세청장이 정하는 배제 기준에 해당하는 사업자</li>
+      </ul>
+      <div class="inline-callout">본인 업종이 간이과세 대상인지 헷갈린다면 관할 세무서나 홈택스에서 업종 코드와 배제 여부를 확인하는 것이 가장 정확합니다. <a href="../index.html#panel-diagnose">과세유형 자가진단</a>으로 매출 규모 기준부터 빠르게 확인해 볼 수도 있습니다.</div>
+
+      <h2 id="bill">4. 2억 원으로 올리는 개정안 — 아직 확정 아님</h2>
+      <p>2026년 10월 21일 윤영석 의원 등 10명이 간이과세 적용 기준금액을 대통령령 대신 법률에 <strong>2억 원</strong>으로 직접 규정하는 부가가치세법 일부개정법률안을 발의했습니다. 2027년 1월 1일 시행을 전제로 하고, 국회예산정책처는 시행 시 2027년 부가가치세 수입이 4,845억 원(지방소비세 포함) 줄어들 것으로 추계했습니다.</p>
+      <p>이 개정안은 2026년 12월 18일 현재 소관 상임위원회에서 심사 중으로, <strong>아직 확정되지 않았습니다</strong>. 확정 전까지는 현행 기준인 1억 400만 원으로 판단해야 합니다.</p>
+
+      <h2 id="rate">5. 업종별 부가가치율과 실효세율</h2>
+      <p>간이과세자의 납부세액은 공급대가에 업종별 부가가치율과 10%를 곱해 계산합니다(법 제63조 제2항, 시행령 제111조 제2항). 부가가치율이 높을수록 실효세율(부가가치율 × 10%)도 높아집니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col" class="num">부가가치율</th><th scope="col" class="num">매출 대비 실효세율</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>소매업, 재생용 재료수집 및 판매업, 음식점업</td><td class="num">15%</td><td class="num">1.5%</td></tr>
+            <tr><td>제조업, 농업·임업 및 어업, 소화물 전문 운송업</td><td class="num">20%</td><td class="num">2%</td></tr>
+            <tr><td>숙박업</td><td class="num">25%</td><td class="num">2.5%</td></tr>
+            <tr><td>건설업, 운수 및 창고업(소화물 전문 운송업 제외), 정보통신업</td><td class="num">30%</td><td class="num">3%</td></tr>
+            <tr><td>금융 및 보험 관련 서비스업, 전문·과학 및 기술서비스업(인물사진·행사용 영상 촬영업 제외), 사업시설관리·사업지원 및 임대서비스업, 부동산 관련 서비스업, 부동산임대업</td><td class="num">40%</td><td class="num">4%</td></tr>
+            <tr><td>그 밖의 서비스업</td><td class="num">30%</td><td class="num">3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="calc">6. 세액 계산 공식과 예시</h2>
+      <blockquote>
+        <p><strong>납부세액 = (공급대가 × 부가가치율 × 10%) − 공제세액</strong></p>
+        <p>공제세액 = 세금계산서 등을 받은 매입 공급대가 × 0.5% + 신용카드·현금영수증 매출 × 1.3%(연 1,000만 원 한도)</p>
+      </blockquote>
+      <p>매입 공제는 2021년 7월 1일 이후 공급받은 분부터 업종과 관계없이 매입 공급대가의 <strong>0.5%</strong>로 단순해졌습니다. 예전에 쓰던 “매입세액 × 부가가치율” 방식은 더 이상 적용되지 않습니다.</p>
+      <h3>계산 예시 — 음식점 간이과세자</h3>
+      <p>1년 공급대가 6,000만 원, 세금계산서를 받은 매입 공급대가 2,200만 원, 카드·현금영수증 매출 3,000만 원인 음식점(부가가치율 15%)을 가정해 보겠습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">단계</th><th scope="col">계산</th><th scope="col" class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>매출세액</td><td>6,000만 원 × 15% × 10%</td><td class="num">900,000원</td></tr>
+            <tr><td>매입 공제</td><td>2,200만 원 × 0.5%</td><td class="num">−110,000원</td></tr>
+            <tr><td>카드 등 발행세액공제</td><td>3,000만 원 × 1.3%</td><td class="num">−390,000원</td></tr>
+            <tr><td><strong>납부세액</strong></td><td>900,000 − 110,000 − 390,000</td><td class="num"><strong>400,000원</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>1년 매출이 6,000만 원이어도 업종이 숙박업(25%)이라면 매출세액은 150만 원으로 올라갑니다. 같은 매출이라도 업종 분류가 세액을 크게 바꾸므로 사업자등록증의 업종을 먼저 확인하세요.</p>
+
+      <h2 id="exempt">7. 납부의무 면제와 환급 불가</h2>
+      <ul>
+        <li><strong>납부의무 면제</strong>: 해당 과세기간 공급대가가 4,800만 원 미만이면 납부의무가 면제됩니다(법 제69조 제1항). 간이과세 기준(1억 400만 원)은 직전 연도 매출, 면제는 그해 매출로 판단한다는 점이 다릅니다.</li>
+        <li><strong>환급은 없습니다</strong>: 매입 공제와 카드 공제를 합한 금액이 납부세액을 넘어도 초과분은 없는 것으로 봅니다(법 제63조 제6항). 일반과세자처럼 환급세액이 생기지 않습니다.</li>
+        <li><strong>증빙 제출</strong>: 매입 공제 0.5%를 받으려면 매입처별 세금계산서합계표 또는 신용카드매출전표등 수령명세서를 신고 때 제출해야 합니다.</li>
+        <li><strong>불공제 매입</strong>: 사업과 무관한 지출, 기업업무추진비(접대비), 비영업용 소형승용차 유지비 등은 0.5% 공제도 받지 못합니다.</li>
+      </ul>
+
+      <h2 id="faq">8. 자주 묻는 질문</h2>
+      <h3>Q. 간이과세자는 세금계산서를 발급할 수 없나요?</h3>
+      <p>발급 의무가 없을 뿐, 필요하면 세금계산서를 발급할 수 있습니다. 이때는 공급가액에 10%를 적용합니다. 전자세금계산서를 발급·전송하면 건당 200원(연 100만 원 한도)의 발급세액공제를 받을 수 있습니다(적용기한 확인 필요).</p>
+      <h3>Q. 간이과세자도 카드 매출 세액공제를 받나요?</h3>
+      <p>영수증 발급 대상 사업을 하는 간이과세자도 요건에 해당하면 결제금액의 1.3%, 연 1,000만 원 한도로 공제받습니다. 공제 합계가 납부세액을 넘는 부분은 환급되지 않습니다.</p>
+      <h3>Q. 7월에 내는 예정부과는 무엇인가요?</h3>
+      <p>직전 과세기간 납부세액의 50%를 7월 1일~26일 사이에 고지해 미리 내는 금액입니다. 고지액이 50만 원 미만이면 고지서가 나오지 않습니다. 1월 확정신고 때 이미 낸 금액으로 차감합니다.</p>
+      <h3>Q. 올해 매출이 1억 400만 원을 넘었는데 내년 7월에 어떻게 되나요?</h3>
+      <p>2027년 7월 1일부터 일반과세자로 전환됩니다. 전환 시 재고품·감가상각자산에 대한 재고납부세액이 부과될 수 있고, 전환 후에는 매출세액 − 매입세액 방식으로 신고합니다.</p>
+      <h3>Q. 간이과세 기준 2억 원은 언제부터 적용되나요?</h3>
+      <p>2026년 10월 21일 발의된 개정안은 2027년 1월 1일 시행을 전제로 심사 중이지만, 2026년 12월 18일 현재 확정되지 않았습니다. 국회 통과·공포 여부를 확인한 뒤 판단해야 합니다.</p>
+
+      <div class="cta-box">
+        <h2>내 간이과세 예상세액을 바로 계산해 보세요</h2>
+        <p>업종과 연 공급대가, 매입·카드 매출만 넣으면 매출세액과 공제 내역, 납부의무 면제 여부까지 한 번에 확인할 수 있습니다.</p>
+        <a class="btn btn-primary" href="../index.html">간이과세자 계산기 열기 →</a>
+      </div>
+
+      <p class="disclaimer">이 글은 2026년 12월 18일 기준 부가가치세법·시행령, 국세청 안내, 국회 의안정보를 바탕으로 작성한 일반 정보이며 세무 자문이 아닙니다. 세법 개정과 국세청 지침에 따라 달라질 수 있으므로 실제 신고 전 홈택스 또는 세무상담센터(국번 없이 126)에서 확인하세요.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Tools for small business</small></span>
+        </a>
+        <p>개인사업자와 프리랜서를 위한 무료 계산기와 가이드를 만드는 1인 디지털 스튜디오입니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="../index.html">부가세 계산기</a>
+        <a href="vat-filing-2027.html">신고 가이드</a>
+        <a href="simplified-vat.html">간이과세</a>
+        <a href="card-deduction.html">카드 공제</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </nav>
+    </div>
+    <p class="footer-legal">HYJ Studio Tools의 모든 계산 결과와 글은 일반적인 정보 제공 목적의 참고 자료이며 세무·법률 자문이 아닙니다. 실제 신고·납부는 국세청 홈택스, 세무사 등 전문가의 안내를 확인하세요. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

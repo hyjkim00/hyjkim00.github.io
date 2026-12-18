@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부가세 예상세액 계산기 (일반·간이) | HYJ Studio Tools</title>
+  <meta name="description" content="개인사업자·프리랜서를 위한 무료 부가세 계산기. 일반과세자·간이과세자 예상 납부세액과 카드 매출 세액공제, 과세유형 자가진단, 2027년 신고 일정을 30초 만에 확인하세요. 회원가입 없이 브라우저에서만 계산됩니다.">
+  <link rel="canonical" href="https://hyjkim00.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="부가세 예상세액 계산기 (일반·간이) | HYJ Studio Tools">
+  <meta property="og:description" content="일반과세자·간이과세자 부가세 예상세액과 공제 내역을 무료로 계산해 보세요.">
+  <meta property="og:url" content="https://hyjkim00.github.io/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="stylesheet" href="assets/style.css">
+  <!--
+    [AdSense 승인 후 1/3] 아래 두 줄의 주석을 해제하고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 바꾸세요.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "부가세 예상세액 계산기 (일반·간이)",
+    "url": "https://hyjkim00.github.io/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "description": "개인사업자·프리랜서를 위한 일반과세자·간이과세자 부가세 예상세액 계산기. 카드 매출 세액공제, 예정고지 차감, 과세유형 진단 포함."
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html" aria-label="HYJ Studio Tools 홈">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Tools for small business</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">부가세 계산기</a>
+      <a href="#guides">가이드</a>
+      <a href="#schedule">신고 일정</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">HYJ STUDIO TOOLS · 개인사업자 무료 계산기</span>
+      <h1>부가세, 신고 전에 <em>30초면</em> 계산 끝.</h1>
+      <p class="lede">일반과세자·간이과세자 모두를 위한 2027년 1월 확정신고용 예상 부가세 계산기입니다. 매출·매입·카드 매출만 넣으면 예상 납부세액과 공제 내역을 바로 확인할 수 있습니다. 회원가입 없음, 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+      <div class="deadline-pill">
+        <span><strong>2027년 1월 25일(월)</strong> · 2026년 2기 확정신고 · 간이과세자 연간 신고</span>
+        <span class="dday" id="dday-badge" aria-label="신고 마감까지 남은 일수">D-38</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" aria-label="부가세 계산기">
+    <div class="wrap">
+      <div class="calc-shell">
+        <div class="tabs" role="tablist" aria-label="계산기 선택">
+          <button class="tab-btn" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" data-tab="general" type="button">일반과세자</button>
+          <button class="tab-btn" role="tab" id="tab-simple" aria-controls="panel-simple" aria-selected="false" data-tab="simple" type="button">간이과세자</button>
+          <button class="tab-btn" role="tab" id="tab-diagnose" aria-controls="panel-diagnose" aria-selected="false" data-tab="diagnose" type="button">과세유형 진단</button>
+        </div>
+
+        <!-- ============ 일반과세자 ============ -->
+        <section class="calc-panel is-active" id="panel-general" role="tabpanel" aria-labelledby="tab-general">
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="form-head">
+                <h2>일반과세자 부가세 계산</h2>
+              </div>
+              <div class="preset-row">
+                <button class="chip" type="button" data-preset="general-example">예시값 채우기</button>
+              </div>
+
+              <div class="field">
+                <label for="g-sales">과세 매출 공급가액 <span class="opt">부가세 제외</span></label>
+                <div class="input-wrap">
+                  <input id="g-sales" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">신고 기간(예: 2026년 7~12월)의 과세 매출에서 부가세를 뺀 공급가액입니다. 카드·현금영수증 매출도 공급가액으로 환산해 합산합니다.</p>
+              </div>
+
+              <div class="field">
+                <label for="g-purchase">매입세액 공제 대상 공급가액 <span class="opt">부가세 제외</span></label>
+                <div class="input-wrap">
+                  <input id="g-purchase" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">세금계산서·수입세금계산서 등으로 공제받는 매입의 공급가액. 접대비, 비영업용 승용차 등 불공제 항목은 빼세요.</p>
+              </div>
+
+              <hr class="divider">
+              <p class="subhead">공제 · 기납부 세액 (선택)</p>
+
+              <div class="field">
+                <label for="g-card">신용카드·현금영수증 매출 결제금액 <span class="opt">부가세 포함</span></label>
+                <div class="input-wrap">
+                  <input id="g-card" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">소비자 상대 업종 개인사업자(직전 연도 공급가액 10억 원 이하)만 대상. 결제금액의 1.3%, 연 1,000만 원 한도입니다.</p>
+              </div>
+
+              <div class="field">
+                <label for="g-card-used">올해 이미 공제받은 카드 세액공제 <span class="opt">선택</span></label>
+                <div class="input-wrap">
+                  <input id="g-card-used" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">1기 신고에서 이미 공제받은 금액이 있다면 입력하세요. 연간 한도 1,000만 원에서 차감합니다.</p>
+              </div>
+
+              <div class="field">
+                <label for="g-prepaid">예정고지로 이미 납부한 세액 <span class="opt">선택</span></label>
+                <div class="input-wrap">
+                  <input id="g-prepaid" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">10월 예정고지서로 낸 금액. 확정신고 시 기납부세액으로 차감됩니다(직전 기 납부세액의 50%, 고지액 50만 원 미만은 미고지).</p>
+              </div>
+            </div>
+
+            <div class="calc-result" id="g-result-panel">
+              <p class="print-meta">HYJ Studio · 부가세 예상세액 계산 결과 · <span id="g-stamp"></span></p>
+              <div id="g-result" aria-live="polite"></div>
+              <div class="result-actions no-print">
+                <button class="btn btn-primary" id="g-print" type="button">결과 인쇄 · PDF 저장</button>
+                <button class="btn btn-ghost" id="g-copy" type="button">결과 복사</button>
+                <button class="btn btn-ghost" id="g-reset" type="button">초기화</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 간이과세자 ============ -->
+        <section class="calc-panel" id="panel-simple" role="tabpanel" aria-labelledby="tab-simple" hidden>
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="form-head">
+                <h2>간이과세자 부가세 계산</h2>
+              </div>
+              <div class="preset-row">
+                <button class="chip" type="button" data-preset="simple-example">예시값 채우기</button>
+              </div>
+
+              <div class="field">
+                <label for="s-revenue">연 공급대가 <span class="opt">부가세 포함 매출</span></label>
+                <div class="input-wrap">
+                  <input id="s-revenue" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">1월 1일~12월 31일 고객에게 받은 금액 전체(부가세 포함). 연 4,800만 원 미만이면 납부의무가 면제됩니다.</p>
+              </div>
+
+              <div class="field">
+                <label for="s-industry">업종 (부가가치율)</label>
+                <div class="input-wrap">
+                  <select id="s-industry">
+                    <option value="0.15">소매업 · 음식점업 · 재생용 재료수집 및 판매업 (15%)</option>
+                    <option value="0.20">제조업 · 농업·임업·어업 · 소화물 전문 운송업 (20%)</option>
+                    <option value="0.25">숙박업 (25%)</option>
+                    <option value="0.30">건설업 · 운수·창고업 · 정보통신업 · 그 밖의 서비스업 (30%)</option>
+                    <option value="0.40">금융·보험 · 전문·과학·기술 · 사업지원·임대 · 부동산 관련 서비스업 · 부동산임대업 (40%)</option>
+                  </select>
+                </div>
+                <p class="hint">사업자등록증의 업종을 기준으로 고르세요. 도매업·전문직 등 간이과세 배제 업종은 간이과세 대상이 아닙니다.</p>
+              </div>
+
+              <hr class="divider">
+              <p class="subhead">공제 · 기납부 세액 (선택)</p>
+
+              <div class="field">
+                <label for="s-purchase">세금계산서 등을 받은 매입 공급대가 <span class="opt">부가세 포함</span></label>
+                <div class="input-wrap">
+                  <input id="s-purchase" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">세금계산서·카드전표 등 적격증빙을 받은 매입. 공급대가의 0.5%를 공제합니다(불공제 항목 제외).</p>
+              </div>
+
+              <div class="field">
+                <label for="s-card">신용카드·현금영수증 매출 결제금액 <span class="opt">부가세 포함</span></label>
+                <div class="input-wrap">
+                  <input id="s-card" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">발행금액의 1.3%, 연 1,000만 원 한도. 간이과세자도 대상이면 공제됩니다.</p>
+              </div>
+
+              <div class="field">
+                <label for="s-prepaid">7월 예정부과로 이미 납부한 세액 <span class="opt">선택</span></label>
+                <div class="input-wrap">
+                  <input id="s-prepaid" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">7월에 예정부과로 낸 금액(직전 기 납부세액의 50%). 1월 확정신고에서 차감합니다.</p>
+              </div>
+            </div>
+
+            <div class="calc-result" id="s-result-panel">
+              <p class="print-meta">HYJ Studio · 부가세 예상세액 계산 결과 · <span id="s-stamp"></span></p>
+              <div id="s-result" aria-live="polite"></div>
+              <div class="result-actions no-print">
+                <button class="btn btn-primary" id="s-print" type="button">결과 인쇄 · PDF 저장</button>
+                <button class="btn btn-ghost" id="s-copy" type="button">결과 복사</button>
+                <button class="btn btn-ghost" id="s-reset" type="button">초기화</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 과세유형 진단 ============ -->
+        <section class="calc-panel" id="panel-diagnose" role="tabpanel" aria-labelledby="tab-diagnose" hidden>
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="form-head">
+                <h2>내 과세유형 자가진단</h2>
+              </div>
+              <div class="field">
+                <label for="d-supply">직전 연도 공급대가 합계 <span class="opt">부가세 포함 매출</span></label>
+                <div class="input-wrap">
+                  <input id="d-supply" class="money" inputmode="numeric" autocomplete="off" placeholder="0" value="">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">한 해(1~12월) 동안의 공급대가 합계. 중간에 개업·휴업했다면 실제 영업기간 매출을 12개월로 환산해 비교합니다.</p>
+              </div>
+
+              <div class="field">
+                <label for="d-kind">업종 구분</label>
+                <div class="input-wrap">
+                  <select id="d-kind">
+                    <option value="general">일반 업종 (기준 1억 400만 원)</option>
+                    <option value="special">부동산임대업 · 과세유흥장소 (기준 4,800만 원)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="d-excluded">간이과세 배제 사유가 있나요?</label>
+                <div class="input-wrap">
+                  <select id="d-excluded">
+                    <option value="no">해당 없음</option>
+                    <option value="yes">해당 (도매업·전문직·제조업·건설업 일부, 복식부기의무자, 다른 일반과세 사업장 보유 등)</option>
+                  </select>
+                </div>
+                <p class="hint">배제 업종·지역은 국세청 기준이 따로 있으니 관할 세무서나 홈택스에서 최종 확인하세요.</p>
+              </div>
+            </div>
+
+            <div class="calc-result">
+              <div id="d-result" aria-live="polite"></div>
+              <div class="result-actions no-print">
+                <button class="btn btn-ghost" id="d-reset" type="button">초기화</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <p class="small muted" style="margin-top:14px;">기준일 2026년 12월 18일, 현행 부가가치세법·시행령 기준의 <strong>참고용 간이 계산</strong>입니다. 실제 신고세액은 증빙·업종·가산세 등에 따라 달라지므로 홈택스 또는 세무대리인을 통해 확인하세요.</p>
+    </div>
+  </section>
+
+  <!--
+    [AdSense 승인 후 2/3] 결과 아래 광고 단위 자리입니다. 승인 후 주석을 해제하고 slot ID를 채우세요.
+    <div class="wrap ad-slot no-print" aria-hidden="true" style="margin: 6px auto 0;">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  -->
+
+  <!-- ============ 계산 기준 ============ -->
+  <section class="section" id="basis">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>계산에 쓰는 기준값</h2>
+        <a class="more" href="guides/simplified-vat.html">간이과세 계산 자세히 →</a>
+      </div>
+      <div class="info-box">
+        <div class="table-wrap">
+          <table>
+            <caption>2026년 12월 18일 확인 기준 · 부가가치세법 및 시행령</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>부가가치세율</td><td>10%</td><td>부가가치세법 제30조</td></tr>
+              <tr><td>일반과세자 납부세액</td><td>매출세액 − 매입세액 − 공제세액 − 기납부세액</td><td>법 제37조·제46조·제49조</td></tr>
+              <tr><td>간이과세자 납부세액</td><td>공급대가 × 업종별 부가가치율 × 10% − 공제세액</td><td>법 제63조, 시행령 제111조</td></tr>
+              <tr><td>간이과세 업종별 부가가치율</td><td>15% · 20% · 25% · 30% · 40%</td><td>시행령 제111조 제2항</td></tr>
+              <tr><td>간이과세자 매입 공제</td><td>세금계산서 등 매입 공급대가 × 0.5%</td><td>법 제63조 제3항</td></tr>
+              <tr><td>신용카드 등 발행세액공제</td><td>결제금액 × 1.3%, 연 1,000만 원 한도 <span class="nowrap">(2027-12-31까지 연장)</span></td><td>법 제46조</td></tr>
+              <tr><td>간이과세 기준</td><td>직전 연도 공급대가 1억 400만 원 미만 <span class="nowrap">(부동산임대·과세유흥장소 4,800만 원)</span></td><td>법 제61조, 시행령 제109조</td></tr>
+              <tr><td>간이과세자 납부의무 면제</td><td>해당 연도 공급대가 4,800만 원 미만</td><td>법 제69조</td></tr>
+              <tr><td>예정고지</td><td>직전 과세기간 납부세액의 50% (고지액 50만 원 미만은 미고지)</td><td>법 제48조</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">※ 2026년 12월 2일 국회 본회의에서 카드 매출 세액공제 우대(1.3%·연 1,000만 원)의 적용기한을 2027년 12월 31일까지 1년 연장하는 개정안이 통과됐습니다(공포 후 최종 확인). 간이과세 기준을 2억 원으로 올리는 개정안은 2026년 10월 21일 발의되어 심사 중이며 아직 확정되지 않았습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 신고 일정 ============ -->
+  <section class="section" id="schedule">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>2027년 부가세 신고 일정</h2>
+        <a class="more" href="guides/vat-filing-2027.html">신고 절차 자세히 →</a>
+      </div>
+      <div class="info-box">
+        <div class="table-wrap">
+          <table id="deadline-table">
+            <thead>
+              <tr><th scope="col">기한</th><th scope="col">대상</th><th scope="col">내용</th></tr>
+            </thead>
+            <tbody>
+              <tr data-deadline="2027-01-25"><td><strong>2027. 1. 25.(월)</strong></td><td>개인 일반과세자 · 간이과세자</td><td>2026년 2기 확정신고(7~12월분) · 간이과세자 2026년 연간 확정신고</td></tr>
+              <tr data-deadline="2027-04-26"><td>2027. 4. 26.(월)</td><td>개인 일반과세자(고지 대상)</td><td>2027년 1기 예정고지 납부 (4월 25일이 일요일이라 순연)</td></tr>
+              <tr data-deadline="2027-07-26"><td>2027. 7. 26.(월)</td><td>개인 일반과세자 · 간이과세자</td><td>2027년 1기 확정신고(1~6월분) · 간이과세자 예정부과 납부</td></tr>
+              <tr data-deadline="2027-10-25"><td>2027. 10. 25.(월)</td><td>개인 일반과세자(고지 대상)</td><td>2027년 2기 예정고지 납부</td></tr>
+              <tr data-deadline="2028-01-25"><td>2028. 1. 25.(화)</td><td>개인 일반과세자 · 간이과세자</td><td>2027년 2기 확정신고(7~12월분) · 간이과세자 2027년 연간 확정신고</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">※ 기한이 토요일·일요일·공휴일이면 다음 날로 넘어갑니다(국세기본법 제5조). 폐업 사업자는 폐업일이 속한 달의 다음 달 25일까지 신고합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 가이드 ============ -->
+  <section class="section" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>신고 전에 읽어 두면 좋은 가이드</h2>
+      </div>
+      <div class="cards">
+        <a class="card" href="guides/vat-filing-2027.html">
+          <span class="tag">신고 일정 · 절차</span>
+          <h3>2027년 1월 부가세 확정신고 총정리</h3>
+          <p>누가 무엇을 언제까지 신고하는지, 예정고지 차감과 카드 매출 세액공제, 신고 전 체크리스트까지 한 번에 정리했습니다.</p>
+          <span class="go">읽어 보기 →</span>
+        </a>
+        <a class="card" href="guides/simplified-vat.html">
+          <span class="tag">간이과세</span>
+          <h3>간이과세자 기준 1억 400만 원, 부가가치율과 계산법</h3>
+          <p>업종별 부가가치율 15~40%, 매입 공제 0.5%, 납부의무 면제 4,800만 원, 그리고 심사 중인 2억 원 상향 개정안까지 정리했습니다.</p>
+          <span class="go">읽어 보기 →</span>
+        </a>
+        <a class="card" href="guides/card-deduction.html">
+          <span class="tag">절세 · 공제</span>
+          <h3>카드 매출 세액공제 1.3%와 놓치기 쉬운 공제</h3>
+          <p>연 1,000만 원 한도의 구조와 대상 업종, 의제매입세액·전자세금계산서 공제, 신고 전에 확인할 절세 체크리스트를 담았습니다.</p>
+          <span class="go">읽어 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Gumroad 도구 ============ -->
+  <section class="section" aria-label="HYJ Studio 도구 소개">
+    <div class="wrap">
+      <div class="promo">
+        <div>
+          <h2>세금·현금흐름을 엑셀 한 파일로 정리하고 싶다면</h2>
+          <p>HYJ Studio가 Gumroad에서 판매하는 <strong>Solopreneur Money OS</strong>는 현금흐름·분기 세금·인보이스를 한 파일에서 관리하는 영문 엑셀 시스템입니다. 부가세 신고 전후로 매입·매출을 정리할 때 활용해 보세요. 무료 샘플 키트도 있습니다.</p>
+          <a class="btn btn-amber" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=hyjstudio-tools&amp;utm_medium=cta&amp;utm_campaign=money-os" target="_blank" rel="noopener">Solopreneur Money OS 보기 (영문, $15) →</a>
+        </div>
+        <div>
+          <ul>
+            <li>7시트 엑셀 + 19페이지 가이드</li>
+            <li>현금흐름 · 분기 세금 · 인보이스 템플릿</li>
+            <li>공제 체크리스트 포함</li>
+            <li><a href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=hyjstudio-tools&amp;utm_medium=cta&amp;utm_campaign=free-kit" target="_blank" rel="noopener" style="color:#ffd27a;">무료 스타터 키트($0+) 받기 →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Tools for small business</small></span>
+        </a>
+        <p>개인사업자와 프리랜서를 위한 무료 계산기와 가이드를 만드는 1인 디지털 스튜디오입니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html">부가세 계산기</a>
+        <a href="guides/vat-filing-2027.html">신고 가이드</a>
+        <a href="guides/simplified-vat.html">간이과세</a>
+        <a href="guides/card-deduction.html">카드 공제</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+      </nav>
+    </div>
+    <p class="footer-legal">HYJ Studio Tools의 모든 계산 결과와 글은 일반적인 정보 제공 목적의 참고 자료이며 세무·법률 자문이 아닙니다. 실제 신고·납부는 국세청 홈택스, 세무사 등 전문가의 안내를 확인하세요. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#fff6df;border-top:1px solid #f1dca6;">이 계산기를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
