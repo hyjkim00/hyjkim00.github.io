@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etsy Fee Calculator 2026 — Etsy, PayPal, Stripe &amp; Gumroad Seller Fees &amp; Profit | HYJ Studio Tools</title>
+  <meta name="description" content="Free Etsy fee calculator for 2026: enter your sale price to see Etsy's 6.5% transaction fee, $0.20 listing fee, payment processing and optional 15%/12% Offsite Ads — plus a side-by-side comparison with Gumroad, Stripe and PayPal showing net profit, effective fee % and break-even price.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/etsy-fee-calculator.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="Etsy Fee Calculator 2026 — Etsy, PayPal, Stripe &amp; Gumroad Seller Fees">
+  <meta property="og:description" content="See what Etsy keeps per sale after transaction, listing, processing and Offsite Ads fees — and compare net profit and break-even price with Gumroad, Stripe and PayPal.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/etsy-fee-calculator.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <!--
+    [AdSense] After approval, uncomment the two lines below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Etsy, PayPal, Stripe & Gumroad Seller Fee & Profit Calculator",
+    "url": "https://hyjkim00.github.io/global/etsy-fee-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "description": "Free fee and profit calculator for Etsy sellers with editable 2026 fee presets (6.5% transaction fee, $0.20 listing, payment processing, 15%/12% Offsite Ads) and a side-by-side comparison with Gumroad, Stripe and PayPal showing net profit, effective fee percentage and break-even price."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does Etsy take from a $24 sale?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For a US seller on a $24 order: 6.5% transaction fee ($1.56) + $0.20 listing fee + 3% + $0.25 payment processing ($0.97) = $2.73 in fees, so you keep $21.27 — an effective fee of about 11.4%. If the order came from an Etsy Offsite Ad at the 15% rate, the ad fee adds $3.60, bringing total fees to $6.33 and your net profit to $17.67 (26.4%)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Etsy charge a listing fee on every sale?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A listing costs $0.20 and lasts four months. When an item sells, Etsy renews the listing (the 'auto-renew sold' fee of $0.20) and charges another $0.20 for each additional quantity sold in the same order. This calculator counts one $0.20 listing fee per sale, which is close to actual cost for single-quantity digital listings." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Etsy Offsite Ads fee in 2026?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Offsite Ads charges 15% of the order total when a buyer clicks an Etsy offsite ad and buys within 30 days, for shops that have made under $10,000 in the past 365 days. Shops that have made $10,000 or more pay 12% and cannot opt out. The fee is capped at $100 per order and applies only to orders attributed to an offsite ad." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Gumroad's fee really 10%?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In 2026 Gumroad charges 10% + $0.50 per direct sale, and card processing of 2.9% + $0.30 is charged on top, for a combined 12.9% + $0.80 on a typical US card. Sales that new customers make through Gumroad's Discover marketplace are charged a flat 30% that includes processing." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to collect VAT or sales tax on Etsy?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Etsy acts as a marketplace facilitator in most US states and in many countries, so it collects and remits sales tax or VAT on marketplace orders itself. Gumroad is a merchant of record and also handles sales tax. If you sell directly through Stripe or PayPal you are the seller responsible for tax registration and collection — use the free VAT/GST/sales tax calculator to add or remove tax from a price." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="index.html">VAT Calculator</a>
+      <a href="margin-calculator.html">Profit Calculator</a>
+      <a href="etsy-fee-calculator.html" aria-current="page">Etsy Fees</a>
+      <a href="freelance-rate-calculator.html">Freelance Rates</a>
+      <a href="invoice-generator.html">Invoice Generator</a>
+      <a href="guides/vat-vs-gst-vs-sales-tax.html">Guides</a>
+      <a class="lang" href="../index.html">🇰🇷 한국어</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="g-hero">
+    <div class="g-wrap">
+      <span class="g-eyebrow">Etsy · PayPal · Stripe · Gumroad fee calculator · Free</span>
+      <h1>See what <em>Etsy, Gumroad, Stripe and PayPal</em> really keep from every sale.</h1>
+      <p class="lede">Enter a sale price to see Etsy's transaction fee, listing fee, payment processing and optional Offsite Ads fee — plus a side-by-side comparison of net profit, effective fee % and break-even price across the main platforms digital sellers use.</p>
+      <div class="g-pill-row">
+        <span class="g-pill">Etsy 6.5% + $0.20 listing + processing</span>
+        <span class="g-pill">Offsite Ads 15% / 12%</span>
+        <span class="g-pill">Gumroad · Stripe · PayPal comparison</span>
+        <span class="g-pill">Editable rates · runs in your browser</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-calc" aria-label="Etsy, PayPal, Stripe and Gumroad seller fee calculator">
+    <div class="g-wrap">
+      <div class="g-shell" id="et-calc">
+        <div class="g-grid">
+          <div class="g-form">
+            <div class="g-form-head">
+              <h2>Etsy, PayPal, Stripe &amp; Gumroad Fee &amp; Profit Calculator</h2>
+            </div>
+            <div class="g-preset-row">
+              <button class="g-chip" id="et-example" type="button">Load example ($24 Etsy sale)</button>
+              <button class="g-chip" id="et-example-ads" type="button">Try Etsy + Offsite Ads 15%</button>
+            </div>
+
+            <div class="g-field">
+              <label for="et-preset">Platform / fee preset</label>
+              <div class="g-input-wrap">
+                <select id="et-preset">
+                  <option value="etsy" selected>Etsy — standard (US seller) — 6.5% + $0.20 + 3% + $0.25</option>
+                  <option value="etsy-ads15">Etsy + Offsite Ads (15%) — orders from Etsy offsite ads</option>
+                  <option value="etsy-ads12">Etsy + Offsite Ads (12%) — shops with $10,000+ in 365 days</option>
+                  <option value="gumroad">Gumroad — 10% + $0.50 + card processing 2.9% + $0.30</option>
+                  <option value="stripe">Stripe (direct checkout) — 2.9% + $0.30</option>
+                  <option value="paypal">PayPal (direct checkout) — 3.49% + $0.49</option>
+                  <option value="custom">Custom — edit the fee fields</option>
+                </select>
+              </div>
+              <p class="g-hint" id="et-preset-note">Etsy US seller: 6.5% transaction fee + $0.20 listing fee + Etsy Payments 3% + $0.25. Processing rates differ by country.</p>
+            </div>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="et-currency">Currency</label>
+                <div class="g-input-wrap">
+                  <select id="et-currency">
+                    <option value="USD" selected>USD $</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="CAD">CAD C$</option>
+                    <option value="AUD">AUD A$</option>
+                  </select>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="et-price">Sale price <span class="opt">what the buyer pays</span></label>
+                <div class="g-input-wrap has-unit">
+                  <input id="et-price" type="text" inputmode="decimal" autocomplete="off" placeholder="24" value="24">
+                  <span class="unit" id="et-currency-tag">USD</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="g-field">
+              <label for="et-cost">Product cost per sale <span class="opt">optional — materials, packaging, delivery</span></label>
+              <div class="g-input-wrap">
+                <input id="et-cost" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0">
+              </div>
+            </div>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Fees — editable</p>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="et-platform-pct">Platform / transaction fee (%)</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="et-platform-pct" type="text" inputmode="decimal" autocomplete="off" value="6.5">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="et-listing">Listing / flat fee <span class="opt">per sale</span></label>
+                <div class="g-input-wrap">
+                  <input id="et-listing" type="text" inputmode="decimal" autocomplete="off" value="0.20">
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">Etsy charges a $0.20 listing fee that renews after each sale. Gumroad's preset puts its $0.50 flat fee in this field.</p>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="et-proc-pct">Payment processing (%)</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="et-proc-pct" type="text" inputmode="decimal" autocomplete="off" value="3">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="et-proc-fixed">Processing fixed fee</label>
+                <div class="g-input-wrap">
+                  <input id="et-proc-fixed" type="text" inputmode="decimal" autocomplete="off" value="0.25">
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">US Etsy Payments: 3% + $0.25. Stripe: 2.9% + $0.30. PayPal: 3.49% + $0.49. Gumroad adds card processing 2.9% + $0.30 on top of its 10% + $0.50.</p>
+
+            <div class="g-field">
+              <label for="et-offsite-pct">Offsite Ads fee (%) <span class="opt">Etsy only — 0, 15 or 12</span></label>
+              <div class="g-input-wrap has-unit">
+                <input id="et-offsite-pct" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0">
+                <span class="unit">%</span>
+              </div>
+              <p class="g-hint">15% when a shop has made under $10,000 in the past 365 days; 12% at $10,000 or more. Charged only on orders attributed to an Etsy offsite ad, and capped at $100 per order.</p>
+            </div>
+          </div>
+
+          <div class="g-result">
+            <div id="et-result" aria-live="polite"></div>
+            <div class="g-actions">
+              <button class="g-btn g-btn-primary" id="et-copy" type="button">Copy result</button>
+              <button class="g-btn g-btn-ghost" id="et-reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="g-note">Fee presets are US seller rates checked in December 2026 and every rate is editable — payment processing rates differ by country and platform pricing changes. Always confirm the current fees on the platform's official fees page before you set prices.</p>
+    </div>
+  </section>
+
+  <!-- ============ Side-by-side comparison ============ -->
+  <section class="g-section" id="compare">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Side-by-side: Etsy vs Gumroad vs Stripe vs PayPal</h2>
+        <a href="guides/etsy-vs-gumroad-fees-2026.html">Full guide: Etsy vs Gumroad fees →</a>
+      </div>
+      <div class="g-box">
+        <div class="g-table-wrap">
+          <table>
+            <caption id="et-compare-caption">At a $24.00 sale price and $0.00 product cost · US seller rates, December 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform</th>
+                <th scope="col">Fee structure</th>
+                <th scope="col" class="num">Total fees</th>
+                <th scope="col" class="num">Net profit</th>
+                <th scope="col" class="num">Effective fee</th>
+                <th scope="col" class="num">Break-even price</th>
+              </tr>
+            </thead>
+            <tbody id="et-compare-body">
+              <tr class="is-highlight"><td>Etsy (standard)</td><td>6.5% + 3% + $0.45</td><td class="num">$2.73</td><td class="num">$21.27</td><td class="num">11.4%</td><td class="num">$0.50</td></tr>
+              <tr><td>Etsy + Offsite Ads 15%</td><td>6.5% + 3% + $0.45 + 15% ads</td><td class="num">$6.33</td><td class="num">$17.67</td><td class="num">26.4%</td><td class="num">$0.60</td></tr>
+              <tr><td>Etsy + Offsite Ads 12%</td><td>6.5% + 3% + $0.45 + 12% ads</td><td class="num">$5.61</td><td class="num">$18.39</td><td class="num">23.4%</td><td class="num">$0.57</td></tr>
+              <tr><td>Gumroad (direct)</td><td>10% + $0.50 + 2.9% + $0.30</td><td class="num">$3.90</td><td class="num">$20.10</td><td class="num">16.3%</td><td class="num">$0.92</td></tr>
+              <tr><td>Stripe (direct)</td><td>2.9% + $0.30</td><td class="num">$1.00</td><td class="num">$23.00</td><td class="num">4.2%</td><td class="num">$0.31</td></tr>
+              <tr><td>PayPal (direct)</td><td>3.49% + $0.49</td><td class="num">$1.33</td><td class="num">$22.67</td><td class="num">5.5%</td><td class="num">$0.51</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g-source-note">The table updates live with the sale price and product cost you enter above. <strong>Effective fee</strong> is total fees divided by the sale price — the share of every sale you never see. <strong>Break-even price</strong> is the lowest price at which fees and costs are covered and net profit is $0. Etsy Offsite Ads rows add the ad fee to every order for illustration; in practice only orders attributed to an offsite ad carry it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="g-section" id="how">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>How the marketplace fee calculator works</h2>
+        <a href="guides/digital-product-pricing-strategy.html">Digital product pricing guide →</a>
+      </div>
+      <div class="g-cols-3">
+        <div class="g-mini-card">
+          <span class="num">1</span>
+          <h3>Add up the fees</h3>
+          <p>Marketplaces usually charge a percentage of the sale, a small fixed fee per order and, on Etsy, a listing fee and optional Offsite Ads.</p>
+          <span class="g-formula">Fee = Price × fee% + fixed fees</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">2</span>
+          <h3>Find the effective fee rate</h3>
+          <p>Fixed fees weigh more on cheap products, so the headline rate understates what you really pay on a $9 download.</p>
+          <span class="g-formula">Effective fee % = Total fees ÷ Price × 100</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">3</span>
+          <h3>Know your break-even price</h3>
+          <p>The price where profit is zero: fixed fees and product cost divided by what is left after percentage fees.</p>
+          <span class="g-formula">Break-even = Fixed ÷ (1 − fee %)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Explainer ============ -->
+  <section class="g-section" id="explained">
+    <div class="g-narrow">
+      <h2>Every Etsy fee you pay in 2026</h2>
+      <p>Etsy is not one fee but a stack of them. For a US seller, a normal order carries the following charges:</p>
+      <ul>
+        <li><strong>Listing fee — $0.20.</strong> Charged when you publish a listing and again every four months. When an item sells, Etsy renews the listing with an "auto-renew sold" fee of $0.20 and charges another $0.20 for each extra quantity sold in the same order.</li>
+        <li><strong>Transaction fee — 6.5%.</strong> Charged on the total order amount: item price plus shipping and gift wrap if you charge for them. (Etsy does not charge it on sales tax for US sellers.)</li>
+        <li><strong>Payment processing — 3% + $0.25 (US).</strong> Etsy Payments charges this on the full amount the buyer pays, including shipping and any sales tax. Rates differ by country — UK sellers pay 4% + £0.20, for example — so edit the processing fields to match your shop's rate card.</li>
+        <li><strong>Offsite Ads — 15% or 12%.</strong> Etsy advertises listings on search engines and social sites. If a buyer clicks one of those ads and orders within 30 days, you pay an ad fee on the order: 15% while your shop has made under $10,000 in any 365-day period (you can opt out), and 12% once you have made $10,000 or more (participation is then required). The fee is capped at $100 per order and applies only to attributed orders.</li>
+        <li><strong>Optional extras.</strong> Currency conversion (about 2.5%) when your listing currency differs from your bank account currency, a regulatory operating fee in some countries, and Etsy Ads if you choose to run them with a daily budget.</li>
+      </ul>
+      <p>Use the preset menu above to switch to "Etsy + Offsite Ads (15%)" or "(12%)" and see how much of the sale an ad-attributed order really leaves you.</p>
+
+      <h2 style="margin-top:1.6em;">Gumroad, Stripe and PayPal fees in 2026</h2>
+      <ul>
+        <li><strong>Gumroad — 10% + $0.50 per direct sale, plus card processing.</strong> Gumroad's pricing page lists 10% + $0.50 per transaction for sales through your profile or direct links, and its help center notes that card processing of 2.9% + $0.30 is charged on top. On a US card that is a combined <strong>12.9% + $0.80</strong>. Sales that new customers make through Gumroad's Discover marketplace are charged a flat <strong>30%</strong> that includes processing. Once paid sales in a calendar month reach $20,000, new direct sales drop to 5% + $0.50 plus processing. Gumroad is a merchant of record and handles sales tax and VAT for you.</li>
+        <li><strong>Stripe — 2.9% + $0.30.</strong> The typical US domestic card rate for a direct checkout. International cards add about 1.5% and currency conversion about 1%, so raise the rate if you sell worldwide. You are the seller of record and handle tax registration yourself.</li>
+        <li><strong>PayPal — 3.49% + $0.49.</strong> The typical US commercial rate for goods and services. Fees vary by country and payment method.</li>
+      </ul>
+
+      <h2 style="margin-top:1.6em;">Worked example: a $24 digital download</h2>
+      <p>Take a $24 digital product sold to a US buyer, with no materials cost and no shipping:</p>
+      <ul>
+        <li><strong>On Etsy (standard):</strong> transaction fee $1.56 + listing $0.20 + processing $0.97 = <strong>$2.73 in fees</strong>. You keep <strong>$21.27</strong>, an effective fee of 11.4%.</li>
+        <li><strong>On an Etsy Offsite Ads order (15%):</strong> add $3.60 → <strong>$6.33 in fees</strong>, leaving <strong>$17.67</strong> (26.4%).</li>
+        <li><strong>On Gumroad (direct):</strong> platform fee $2.40 + $0.50 flat + card processing $1.00 = <strong>$3.90</strong>, leaving <strong>$20.10</strong> (16.3%).</li>
+        <li><strong>Through Stripe direct:</strong> $1.00 in fees, leaving <strong>$23.00</strong> (4.2%) — the cheapest per sale, but only if you already have buyers to send there.</li>
+      </ul>
+      <blockquote>
+        <p><strong>The trade-off in one sentence:</strong> Etsy and Gumroad cost more per sale because they bring discovery, a checkout and (for Gumroad) tax handling; Stripe and PayPal cost the least but you bring the audience and the tax paperwork.</p>
+      </blockquote>
+
+      <h2 style="margin-top:1.6em;">Cheap products feel the fixed fees most</h2>
+      <p>On a $9 download, Etsy's $0.45 of fixed fees alone add 5% to the effective rate, pushing it to about 14.6%. On a $49 product the same fixed fees are under 1%, and the effective rate is around 10.4%. Gumroad shows the same pattern: about 21.8% at $9 versus 14.5% at $49 — its $0.80 of fixed fees (the $0.50 flat fee plus $0.30 card fee) stings small prices. That is why bundling low-priced items or setting a modest minimum price protects your margin.</p>
+      <p>Break-even prices are tiny because the fees are mostly percentage-based: about $0.50 on Etsy standard, $0.92 on Gumroad direct, $0.51 on PayPal and $0.31 on Stripe. Break-even tells you when you stop losing money, not when the sale is worth doing — aim well above it.</p>
+
+      <h2 style="margin-top:1.6em;">Sales tax and VAT on marketplaces</h2>
+      <p>In most US states Etsy is a marketplace facilitator: it collects and remits sales tax on marketplace orders, so you do not add it to your price or set it aside. Etsy also collects VAT or GST on many international marketplace orders. Gumroad is a merchant of record and does the same. When you sell directly through Stripe or PayPal, you are the seller — you may need to register, collect and remit tax once you cross local thresholds. Our free <a href="index.html">VAT / GST / Sales Tax Calculator</a> adds or removes tax from any price in seconds.</p>
+
+      <div class="g-cta-inline">
+        <p><strong>Want the full fee comparison with more worked examples?</strong> Read our 2026 guide to Etsy vs Gumroad vs Stripe and PayPal fees at $9, $24 and $49 price points.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="guides/etsy-vs-gumroad-fees-2026.html">Read the Etsy vs Gumroad fees guide →</a>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="g-faq">
+        <details>
+          <summary>How much does Etsy take from a $24 sale?</summary>
+          <div class="faq-body"><p>For a US seller on a $24 order: 6.5% transaction fee ($1.56) + $0.20 listing fee + 3% + $0.25 payment processing ($0.97) = $2.73 in fees, so you keep $21.27 — an effective fee of about 11.4%. If the order came from an Etsy Offsite Ad at 15%, the ad fee adds $3.60, taking total fees to $6.33 and your net profit to $17.67 (26.4%).</p></div>
+        </details>
+        <details>
+          <summary>Does Etsy charge a listing fee on every sale?</summary>
+          <div class="faq-body"><p>A listing costs $0.20 and lasts four months; when an item sells, Etsy renews it with another $0.20 and charges $0.20 for each extra quantity sold in the order. This calculator counts one $0.20 listing fee per sale, which is close to actual cost for single-quantity digital listings.</p></div>
+        </details>
+        <details>
+          <summary>What is the Etsy Offsite Ads fee in 2026?</summary>
+          <div class="faq-body"><p>Offsite Ads charges 15% of the order total when a buyer clicks an Etsy offsite ad and buys within 30 days, for shops that have made under $10,000 in the past 365 days. Shops at $10,000 or more pay 12% and cannot opt out. The fee is capped at $100 per order and applies only to attributed orders.</p></div>
+        </details>
+        <details>
+          <summary>Is Gumroad's fee really 10%?</summary>
+          <div class="faq-body"><p>In 2026 Gumroad charges 10% + $0.50 per direct sale, and card processing of 2.9% + $0.30 is charged on top — a combined 12.9% + $0.80 on a typical US card. Sales new customers make through Gumroad's Discover marketplace are charged a flat 30% that includes processing.</p></div>
+        </details>
+        <details>
+          <summary>Do I need to collect VAT or sales tax on Etsy?</summary>
+          <div class="faq-body"><p>Etsy acts as a marketplace facilitator in most US states and many countries, collecting and remitting sales tax or VAT on marketplace orders itself, and Gumroad is a merchant of record that does the same. If you sell directly through Stripe or PayPal, you are the seller responsible for tax registration and collection — use the <a href="index.html">VAT calculator</a> to add or remove tax from a price.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Guides ============ -->
+  <section class="g-section" id="guides">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Guides to read next</h2>
+      </div>
+      <div class="g-cards">
+        <a class="g-card" href="guides/etsy-vs-gumroad-fees-2026.html">
+          <span class="tag">Fees · 9 min read</span>
+          <h3>Etsy vs Gumroad vs Stripe &amp; PayPal Fees in 2026</h3>
+          <p>Every fee on each platform, worked examples at $9, $24 and $49 price points, break-even prices and which platform fits which product.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/digital-product-pricing-strategy.html">
+          <span class="tag">Pricing · 10 min read</span>
+          <h3>Digital Product Pricing Strategy: Fees, Tax &amp; Profit for Creators</h3>
+          <p>How to set prices that survive platform fees and VAT/GST: the reverse pricing formula, tiering and a pricing checklist.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Promo ============ -->
+  <section class="g-section" aria-label="HYJ Studio digital products">
+    <div class="g-wrap">
+      <div class="g-promo">
+        <div>
+          <h2>Price every product with your real fees</h2>
+          <p>Start with the free <strong>2027 Solopreneur Starter Kit</strong>, or get the complete <strong>2027 Bundle</strong> — pricing worksheets, cash-flow tracker, quarterly tax planner and invoice templates in one place.</p>
+          <a class="g-btn g-btn-amber" href="https://hyjkim.gumroad.com/l/2027-complete-solopreneur-bundle?utm_source=webtool&amp;utm_medium=global&amp;utm_campaign=bundle" target="_blank" rel="noopener">Complete Bundle — $24 →</a>
+          <a class="g-btn g-btn-ghost" href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=webtool&amp;utm_medium=global&amp;utm_campaign=free-kit" target="_blank" rel="noopener">Free Starter Kit ($0+) →</a>
+        </div>
+        <div>
+          <ul>
+            <li>Cash flow, quarterly tax &amp; invoices</li>
+            <li>Pricing worksheet for Etsy, Gumroad &amp; Stripe</li>
+            <li><a href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=webtool&amp;utm_medium=global&amp;utm_campaign=money-os" target="_blank" rel="noopener">Solopreneur Money OS — $15 →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee, pricing and invoicing tools for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="margin-calculator.html">Creator Profit Calculator</a>
+        <a href="etsy-fee-calculator.html">Etsy &amp; Marketplace Fee Calculator</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate Calculator</a>
+        <a href="invoice-generator.html">Free Invoice Generator</a>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+        <a href="guides/self-employed-quarterly-tax-guide.html">Self-Employed Quarterly Tax Guide</a>
+        <a href="guides/digital-product-pricing-strategy.html">Digital Product Pricing Strategy</a>
+        <a href="guides/etsy-vs-gumroad-fees-2026.html">Etsy vs Gumroad Fees 2026</a>
+        <a href="guides/how-to-set-freelance-rates.html">How to Set Freelance Rates</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../index.html">🇰🇷 한국어 부가세 계산기</a>
+        <a href="mailto:hyj.kim00@gmail.com">hyj.kim00@gmail.com</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free calculators only. Nothing on this site is tax, legal or financial advice, and fees and rates may change. Confirm your obligations with your platform and local tax authority. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/global.js"></script>
+</body>
+</html>

@@ -192,6 +192,140 @@
   ];
 
   /* ============================================================
+     Marketplace fees (Etsy / Gumroad / Stripe / PayPal) — pure functions
+     ============================================================ */
+
+  var MARKETPLACE_PRESETS = [
+    { id: 'etsy', name: 'Etsy — standard (US seller) — 6.5% + $0.20 + 3% + $0.25',
+      platformPct: 6.5, listingFee: 0.20, processingPct: 3, processingFixed: 0.25, offsitePct: 0,
+      note: 'Etsy US seller: 6.5% transaction fee + $0.20 listing fee + Etsy Payments 3% + $0.25. Processing rates differ by country (for example UK sellers pay 4% + £0.20).' },
+    { id: 'etsy-ads15', name: 'Etsy + Offsite Ads (15%) — orders from Etsy offsite ads',
+      platformPct: 6.5, listingFee: 0.20, processingPct: 3, processingFixed: 0.25, offsitePct: 15,
+      note: 'Offsite Ads: 15% on orders that came from an Etsy offsite ad (shops under $10,000 in the past 365 days). The fee is capped at $100 per order.' },
+    { id: 'etsy-ads12', name: 'Etsy + Offsite Ads (12%) — shops with $10,000+ in 365 days',
+      platformPct: 6.5, listingFee: 0.20, processingPct: 3, processingFixed: 0.25, offsitePct: 12,
+      note: 'Offsite Ads: 12% on orders from an Etsy offsite ad once a shop has made $10,000 or more in any 365-day period. Participation is then required; the fee is capped at $100 per order.' },
+    { id: 'gumroad', name: 'Gumroad — 10% + $0.50 + card processing 2.9% + $0.30',
+      platformPct: 10, listingFee: 0.50, processingPct: 2.9, processingFixed: 0.30, offsitePct: 0,
+      note: 'Gumroad direct sale (profile or own link): 10% + $0.50 platform fee, plus card processing of 2.9% + $0.30 charged on top (Gumroad help center, 2026). Discover marketplace sales are a flat 30% including processing.' },
+    { id: 'stripe', name: 'Stripe (direct checkout) — 2.9% + $0.30',
+      platformPct: 0, listingFee: 0, processingPct: 2.9, processingFixed: 0.30, offsitePct: 0,
+      note: 'Typical US domestic card rate for Stripe. International cards add about 1.5% and currency conversion about 1% — raise the rate if you sell worldwide.' },
+    { id: 'paypal', name: 'PayPal (direct checkout) — 3.49% + $0.49',
+      platformPct: 0, listingFee: 0, processingPct: 3.49, processingFixed: 0.49, offsitePct: 0,
+      note: 'Typical US commercial rate for PayPal goods & services. Fees vary by country and payment method.' },
+    { id: 'custom', name: 'Custom — edit the fee fields',
+      platformPct: 0, listingFee: 0, processingPct: 0, processingFixed: 0, offsitePct: 0,
+      note: 'Enter the fee percentages and fixed fees from your own platform or country rate card.' }
+  ];
+
+  var MARKETPLACE_COMPARE_IDS = ['etsy', 'etsy-ads15', 'etsy-ads12', 'gumroad', 'stripe', 'paypal'];
+
+  function marketplacePreset(id) {
+    for (var i = 0; i < MARKETPLACE_PRESETS.length; i++) {
+      if (MARKETPLACE_PRESETS[i].id === id) { return MARKETPLACE_PRESETS[i]; }
+    }
+    return null;
+  }
+
+  function calcMarketplaceFee(input) {
+    var i = input || {};
+    var price = toNumber(i.price);
+    var cost = toNumber(i.cost);
+    var platformPct = clampPct(i.platformPct);
+    var processingPct = clampPct(i.processingPct);
+    var offsitePct = clampPct(i.offsitePct);
+    var listingFee = toNumber(i.listingFee);
+    var processingFixed = toNumber(i.processingFixed);
+
+    var platformFee = price > 0 ? roundTo(price * platformPct / 100, 2) : 0;
+    var processingFee = price > 0 ? roundTo(price * processingPct / 100 + processingFixed, 2) : 0;
+    var listing = price > 0 ? roundTo(listingFee, 2) : 0;
+    var offsiteRaw = price > 0 ? price * offsitePct / 100 : 0;
+    var offsiteFee = roundTo(Math.min(offsiteRaw, 100), 2); // Etsy caps Offsite Ads at $100 per order
+    var fee = roundTo(platformFee + processingFee + listing + offsiteFee, 2);
+    var profit = roundTo(price - fee - cost, 2);
+    var effectivePct = price > 0 ? fee / price * 100 : 0;
+    var marginPct = price > 0 ? profit / price * 100 : 0;
+
+    var fixed = roundTo(listingFee + processingFixed, 2);
+    var variablePct = platformPct + processingPct + offsitePct;
+    var denom = 1 - variablePct / 100;
+    var breakEven = denom > 0 ? roundTo((fixed + cost) / denom, 2) : null;
+
+    return {
+      price: price, cost: cost,
+      platformPct: platformPct, processingPct: processingPct, offsitePct: offsitePct,
+      listingFee: listingFee, processingFixed: processingFixed,
+      platformFee: platformFee, processingFee: processingFee, listing: listing, offsiteFee: offsiteFee,
+      fee: fee, fixed: fixed, variablePct: variablePct, profit: profit,
+      effectivePct: effectivePct, marginPct: marginPct, breakEven: breakEven,
+      feasible: denom > 0, offsiteCapped: offsitePct > 0 && offsiteRaw > 100,
+      isEmpty: price === 0
+    };
+  }
+
+  function compareMarketplaces(price, cost) {
+    var rows = [];
+    for (var i = 0; i < MARKETPLACE_COMPARE_IDS.length; i++) {
+      var p = marketplacePreset(MARKETPLACE_COMPARE_IDS[i]);
+      if (!p) { continue; }
+      var r = calcMarketplaceFee({
+        price: price, cost: cost,
+        platformPct: p.platformPct, listingFee: p.listingFee,
+        processingPct: p.processingPct, processingFixed: p.processingFixed, offsitePct: p.offsitePct
+      });
+      r.id = p.id;
+      r.name = p.name;
+      rows.push(r);
+    }
+    return rows;
+  }
+
+  /* ============================================================
+     Freelance rate — pure functions
+     ============================================================ */
+
+  function calcFreelanceRate(input) {
+    var i = input || {};
+    var targetNet = toNumber(i.targetNet);
+    var taxPct = clampPct(i.taxPct);
+    var expenses = toNumber(i.expenses);
+    var vacationWeeks = Math.min(52, toNumber(i.vacationWeeks));
+    var hoursPerWeek = Math.min(168, toNumber(i.hoursPerWeek));
+    var utilizationPct = clampPct(i.utilizationPct);
+    var retainerHours = toNumber(i.retainerHours);
+
+    var taxRate = taxPct / 100;
+    var feasibleTax = taxRate < 1;
+    var revenueNeeded = feasibleTax ? (targetNet + expenses) / (1 - taxRate) : null;
+    var taxBuffer = feasibleTax ? revenueNeeded - targetNet - expenses : null;
+    var workingWeeks = 52 - vacationWeeks;
+    var workingHours = workingWeeks * hoursPerWeek;
+    var billableHours = workingHours * utilizationPct / 100;
+    var hourly = (feasibleTax && billableHours > 0 && revenueNeeded > 0) ? revenueNeeded / billableHours : null;
+    var hoursPerDay = hoursPerWeek / 5;
+    var dayRate = hourly !== null ? hourly * hoursPerDay : null;
+    var retainer = hourly !== null ? hourly * retainerHours : null;
+    var monthlyRevenue = feasibleTax ? revenueNeeded / 12 : null;
+    var allHoursRate = (feasibleTax && workingHours > 0 && revenueNeeded > 0) ? revenueNeeded / workingHours : null;
+
+    return {
+      targetNet: targetNet, taxPct: taxPct, expenses: expenses, vacationWeeks: vacationWeeks,
+      hoursPerWeek: hoursPerWeek, utilizationPct: utilizationPct, retainerHours: retainerHours,
+      revenueNeeded: revenueNeeded !== null ? roundTo(revenueNeeded, 2) : null,
+      taxBuffer: taxBuffer !== null ? roundTo(taxBuffer, 2) : null,
+      workingWeeks: workingWeeks, workingHours: workingHours, billableHours: billableHours,
+      hourly: hourly !== null ? roundTo(hourly, 2) : null,
+      dayRate: dayRate !== null ? roundTo(dayRate, 2) : null,
+      retainer: retainer !== null ? roundTo(retainer, 2) : null,
+      monthlyRevenue: monthlyRevenue !== null ? roundTo(monthlyRevenue, 2) : null,
+      allHoursRate: allHoursRate !== null ? roundTo(allHoursRate, 2) : null,
+      hoursPerDay: hoursPerDay, feasible: feasibleTax && hourly !== null
+    };
+  }
+
+  /* ============================================================
      Invoice generator — pure functions
      ============================================================ */
 
@@ -250,6 +384,9 @@
     VAT_PRESETS: VAT_PRESETS, CURRENCIES: CURRENCIES,
     calcMargin: calcMargin, recommendPrice: recommendPrice,
     PLATFORM_PRESETS: PLATFORM_PRESETS,
+    calcMarketplaceFee: calcMarketplaceFee, compareMarketplaces: compareMarketplaces,
+    MARKETPLACE_PRESETS: MARKETPLACE_PRESETS, marketplacePreset: marketplacePreset,
+    calcFreelanceRate: calcFreelanceRate,
     calcInvoice: calcInvoice, formatDateDisplay: formatDateDisplay, formatQty: formatQty,
     INVOICE_CURRENCIES: INVOICE_CURRENCIES, TAX_LABELS: TAX_LABELS
   };
@@ -1131,10 +1268,458 @@
     applyState();
   }
 
+  /* ============================================================
+     Etsy / marketplace fee calculator UI
+     ============================================================ */
+
+  var ET_STORAGE = 'hyjstudio.global.etsyfee.v1';
+  var ET_COMPARE_SHORT = {
+    etsy: 'Etsy (standard)', 'etsy-ads15': 'Etsy + Offsite Ads 15%', 'etsy-ads12': 'Etsy + Offsite Ads 12%',
+    gumroad: 'Gumroad (direct)', stripe: 'Stripe (direct)', paypal: 'PayPal (direct)'
+  };
+
+  function fmtPct1(v) {
+    return (Math.round((Number(v) || 0) * 10) / 10).toFixed(1) + '%';
+  }
+
+  function fmtInt(n) {
+    return (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-US');
+  }
+
+  function etFeeText(p, currency) {
+    if (!p) { return ''; }
+    if (p.id === 'etsy' || p.id === 'etsy-ads15' || p.id === 'etsy-ads12') {
+      return '6.5% + 3% + ' + money(0.45, currency) + (p.offsitePct > 0 ? ' + ' + p.offsitePct + '% ads' : '');
+    }
+    if (p.id === 'gumroad') {
+      return '10% + ' + money(0.50, currency) + ' + 2.9% + ' + money(0.30, currency);
+    }
+    return pctLabel(p.platformPct + p.processingPct) + ' + ' + money(p.listingFee + p.processingFixed, currency);
+  }
+
+  function initMarketplaceCalc() {
+    var rootEl = $('et-calc');
+    if (!rootEl) { return; }
+
+    function defaultState() {
+      return {
+        preset: 'etsy', currency: 'USD', price: '24', cost: '0',
+        platformPct: 6.5, listingFee: 0.20, processingPct: 3, processingFixed: 0.25, offsitePct: 0
+      };
+    }
+    var state = defaultState();
+
+    function readInputs() {
+      state.preset = $('et-preset') ? $('et-preset').value : state.preset;
+      state.currency = $('et-currency') ? $('et-currency').value : state.currency;
+      state.price = $('et-price') ? $('et-price').value : state.price;
+      state.cost = $('et-cost') ? $('et-cost').value : state.cost;
+      state.platformPct = $('et-platform-pct') ? toNumber($('et-platform-pct').value) : state.platformPct;
+      state.listingFee = $('et-listing') ? toNumber($('et-listing').value) : state.listingFee;
+      state.processingPct = $('et-proc-pct') ? toNumber($('et-proc-pct').value) : state.processingPct;
+      state.processingFixed = $('et-proc-fixed') ? toNumber($('et-proc-fixed').value) : state.processingFixed;
+      state.offsitePct = $('et-offsite-pct') ? toNumber($('et-offsite-pct').value) : state.offsitePct;
+    }
+
+    function save() {
+      try { localStorage.setItem(ET_STORAGE, JSON.stringify(state)); } catch (err) { /* ignore */ }
+    }
+
+    function applyPreset(id) {
+      var p = marketplacePreset(id);
+      if (!p) { return; }
+      if ($('et-preset-note')) { $('et-preset-note').textContent = p.note; }
+      if (id !== 'custom') {
+        if ($('et-platform-pct')) { $('et-platform-pct').value = String(p.platformPct); }
+        if ($('et-listing')) { $('et-listing').value = String(p.listingFee); }
+        if ($('et-proc-pct')) { $('et-proc-pct').value = String(p.processingPct); }
+        if ($('et-proc-fixed')) { $('et-proc-fixed').value = String(p.processingFixed); }
+        if ($('et-offsite-pct')) { $('et-offsite-pct').value = String(p.offsitePct); }
+      }
+      render();
+    }
+
+    function renderCompare(r) {
+      var body = $('et-compare-body');
+      if (!body) { return; }
+      var currency = state.currency || 'USD';
+      var cap = $('et-compare-caption');
+      if (cap) {
+        cap.textContent = 'At a ' + money(r.price, currency) + ' sale price and ' + money(r.cost, currency) + ' product cost · US seller rates, December 2026';
+      }
+      var rows = compareMarketplaces(state.price, state.cost);
+      var out = '';
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var p = marketplacePreset(row.id);
+        var cls = row.id === state.preset ? ' class="is-highlight"' : '';
+        out += '<tr' + cls + '><td>' + esc(ET_COMPARE_SHORT[row.id] || row.id) + '</td>' +
+          '<td>' + esc(etFeeText(p, currency)) + '</td>' +
+          '<td class="num">' + esc(money(row.fee, currency)) + '</td>' +
+          '<td class="num">' + esc(money(row.profit, currency)) + '</td>' +
+          '<td class="num">' + esc(fmtPct1(row.effectivePct)) + '</td>' +
+          '<td class="num">' + (row.breakEven !== null ? esc(money(row.breakEven, currency)) : '—') + '</td></tr>';
+      }
+      body.innerHTML = out;
+    }
+
+    function render() {
+      readInputs();
+      var currency = state.currency || 'USD';
+      if ($('et-currency-tag')) { $('et-currency-tag').textContent = currency; }
+      var r = calcMarketplaceFee({
+        price: state.price, cost: state.cost,
+        platformPct: state.platformPct, listingFee: state.listingFee,
+        processingPct: state.processingPct, processingFixed: state.processingFixed, offsitePct: state.offsitePct
+      });
+
+      var box = $('et-result');
+      if (box) {
+        var isLoss = r.profit < 0;
+        var tone = isLoss ? ' is-red' : (r.price > 0 ? ' is-green' : '');
+        var html = '';
+        html += '<span class="g-result-badge' + tone + '">' + (isLoss ? 'Loss per sale' : 'Net profit per sale') + '</span>';
+        html += '<p class="g-result-label">What you keep per sale</p>';
+        html += '<p class="g-result-amount' + tone + '">' + esc(money(r.profit, currency)) + '</p>';
+        html += '<p class="g-result-sub">' +
+          (r.price > 0
+            ? 'Effective fee ' + esc(fmtPct1(r.effectivePct)) + ' of a ' + esc(money(r.price, currency)) + ' sale · margin ' + esc(fmtPct1(r.marginPct))
+            : 'Enter a sale price to see your profit per sale.') +
+          '</p>';
+
+        html += '<ul class="g-breakdown">';
+        html += '<li><span class="k">Sale price <small>What the buyer pays</small></span><span class="v">' + esc(money(r.price, currency)) + '</span></li>';
+        html += '<li><span class="k">Platform / transaction fee <small>' + esc(pctLabel(r.platformPct)) + ' of the sale price</small></span><span class="v minus">− ' + esc(money(r.platformFee, currency)) + '</span></li>';
+        html += '<li><span class="k">Listing / flat fee <small>' + esc(money(r.listingFee, currency)) + ' per sale</small></span><span class="v minus">− ' + esc(money(r.listing, currency)) + '</span></li>';
+        html += '<li><span class="k">Payment processing <small>' + esc(pctLabel(r.processingPct)) + ' + ' + esc(money(r.processingFixed, currency)) + '</small></span><span class="v minus">− ' + esc(money(r.processingFee, currency)) + '</span></li>';
+        if (r.offsitePct > 0) {
+          html += '<li><span class="k">Offsite Ads <small>' + esc(pctLabel(r.offsitePct)) + ' of the order' + (r.offsiteCapped ? ' — capped at ' + esc(money(100, currency)) : '') + '</small></span><span class="v minus">− ' + esc(money(r.offsiteFee, currency)) + '</span></li>';
+        }
+        html += '<li><span class="k">Product cost <small>Materials, packaging or delivery per sale</small></span><span class="v minus">− ' + esc(money(r.cost, currency)) + '</span></li>';
+        html += '<li><span class="k">Total fees <small>' + esc(fmtPct1(r.effectivePct)) + ' effective fee rate</small></span><span class="v">' + esc(money(r.fee, currency)) + '</span></li>';
+        html += '<li class="total"><span class="k">Net profit per sale</span><span class="v">' + esc(money(r.profit, currency)) + '</span></li>';
+        html += '</ul>';
+
+        if (r.breakEven !== null) {
+          html += '<div class="g-callout"><strong>Break-even price: ' + esc(money(r.breakEven, currency)) + '.</strong> Below this price the fixed fees and product cost swallow the whole sale. Treat it as your floor, then add the profit you want on top.</div>';
+        }
+        if (isLoss) {
+          html += '<div class="g-callout is-amber"><strong>You would lose money at this price.</strong> Raise your price above ' + (r.breakEven !== null ? esc(money(r.breakEven, currency)) : 'break-even') + ' or lower your fees.</div>';
+        }
+        html += '<div class="g-callout">Estimates use the rates you entered (US seller rates, checked December 2026). Sales tax and VAT collected by Etsy or Gumroad as marketplace facilitator or merchant of record are not seller costs and are not shown. Nothing is sent to a server.</div>';
+        box.innerHTML = html;
+      }
+
+      renderCompare(r);
+      save();
+    }
+
+    var presetEl = $('et-preset');
+    if (presetEl) {
+      presetEl.addEventListener('change', function () {
+        state.preset = presetEl.value;
+        applyPreset(presetEl.value);
+      });
+    }
+
+    ['et-price', 'et-cost', 'et-platform-pct', 'et-listing', 'et-proc-pct', 'et-proc-fixed', 'et-offsite-pct'].forEach(function (id) {
+      var el = $(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          var v = String(el.value).replace(/[^0-9.]/g, '');
+          if (v !== el.value) { el.value = v; }
+          render();
+        });
+      }
+    });
+    var curEl = $('et-currency');
+    if (curEl) { curEl.addEventListener('change', render); }
+
+    var exBtn = $('et-example');
+    if (exBtn) {
+      exBtn.addEventListener('click', function () {
+        if ($('et-currency')) { $('et-currency').value = 'USD'; }
+        if ($('et-price')) { $('et-price').value = '24'; }
+        if ($('et-cost')) { $('et-cost').value = '0'; }
+        if (presetEl) { presetEl.value = 'etsy'; }
+        state.preset = 'etsy';
+        applyPreset('etsy');
+      });
+    }
+    var adsBtn = $('et-example-ads');
+    if (adsBtn) {
+      adsBtn.addEventListener('click', function () {
+        if ($('et-currency')) { $('et-currency').value = 'USD'; }
+        if ($('et-price')) { $('et-price').value = '24'; }
+        if ($('et-cost')) { $('et-cost').value = '0'; }
+        if (presetEl) { presetEl.value = 'etsy-ads15'; }
+        state.preset = 'etsy-ads15';
+        applyPreset('etsy-ads15');
+      });
+    }
+
+    var copyBtn = $('et-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        readInputs();
+        var currency = state.currency || 'USD';
+        var r = calcMarketplaceFee({
+          price: state.price, cost: state.cost,
+          platformPct: state.platformPct, listingFee: state.listingFee,
+          processingPct: state.processingPct, processingFixed: state.processingFixed, offsitePct: state.offsitePct
+        });
+        var lines = [
+          '[HYJ Studio] Etsy / marketplace fee calculation',
+          '- Sale price: ' + money(r.price, currency),
+          '- Platform / transaction fee: ' + money(r.platformFee, currency) + ' (' + pctLabel(r.platformPct) + ')',
+          '- Listing / flat fee: ' + money(r.listing, currency),
+          '- Payment processing: ' + money(r.processingFee, currency) + ' (' + pctLabel(r.processingPct) + ' + ' + money(r.processingFixed, currency) + ')',
+          '- Offsite Ads: ' + money(r.offsiteFee, currency) + ' (' + pctLabel(r.offsitePct) + ')',
+          '- Product cost: ' + money(r.cost, currency),
+          '=> Total fees: ' + money(r.fee, currency) + ' (' + fmtPct1(r.effectivePct) + ' effective rate)',
+          '=> Net profit per sale: ' + money(r.profit, currency) + ' (' + fmtPct1(r.marginPct) + ' margin)',
+          r.breakEven !== null ? '=> Break-even price: ' + money(r.breakEven, currency) : '=> Break-even: not available with these rates',
+          'Estimates only — confirm current fees with your platform.'
+        ];
+        copyText(lines.join('\n'), copyBtn);
+      });
+    }
+
+    var resetBtn = $('et-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state = defaultState();
+        state.price = '';
+        state.cost = '';
+        if ($('et-currency')) { $('et-currency').value = 'USD'; }
+        if ($('et-price')) { $('et-price').value = ''; }
+        if ($('et-cost')) { $('et-cost').value = ''; }
+        if (presetEl) { presetEl.value = 'etsy'; }
+        applyPreset('etsy');
+      });
+    }
+
+    // Restore saved state
+    try {
+      var raw = localStorage.getItem(ET_STORAGE);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          var p0 = marketplacePreset(saved.preset) ? saved.preset : 'etsy';
+          state = {
+            preset: p0,
+            currency: CURRENCIES.indexOf(saved.currency) >= 0 ? saved.currency : 'USD',
+            price: saved.price === undefined || saved.price === null ? '' : String(saved.price),
+            cost: saved.cost === undefined || saved.cost === null ? '' : String(saved.cost),
+            platformPct: toNumber(saved.platformPct), listingFee: toNumber(saved.listingFee),
+            processingPct: toNumber(saved.processingPct), processingFixed: toNumber(saved.processingFixed),
+            offsitePct: toNumber(saved.offsitePct)
+          };
+          if (presetEl) { presetEl.value = state.preset; }
+          if (curEl) { curEl.value = state.currency; }
+          if ($('et-price')) { $('et-price').value = state.price; }
+          if ($('et-cost')) { $('et-cost').value = state.cost; }
+          if ($('et-platform-pct')) { $('et-platform-pct').value = String(state.platformPct); }
+          if ($('et-listing')) { $('et-listing').value = String(state.listingFee); }
+          if ($('et-proc-pct')) { $('et-proc-pct').value = String(state.processingPct); }
+          if ($('et-proc-fixed')) { $('et-proc-fixed').value = String(state.processingFixed); }
+          if ($('et-offsite-pct')) { $('et-offsite-pct').value = String(state.offsitePct); }
+        }
+      }
+    } catch (err) { /* ignore */ }
+
+    var activePreset = marketplacePreset(state.preset) || marketplacePreset('etsy');
+    if ($('et-preset-note') && activePreset) { $('et-preset-note').textContent = activePreset.note; }
+    render();
+  }
+
+  /* ============================================================
+     Freelance rate calculator UI
+     ============================================================ */
+
+  var FR_STORAGE = 'hyjstudio.global.freelancerate.v1';
+
+  function initFreelanceCalc() {
+    var rootEl = $('fr-calc');
+    if (!rootEl) { return; }
+
+    function defaultState() {
+      return {
+        currency: 'USD', target: '60000', tax: '30', expenses: '6000',
+        vacation: '4', hours: '40', util: '60', retainerHours: '20'
+      };
+    }
+    var state = defaultState();
+
+    function readInputs() {
+      state.currency = $('fr-currency') ? $('fr-currency').value : state.currency;
+      state.target = $('fr-target') ? $('fr-target').value : state.target;
+      state.tax = $('fr-tax') ? $('fr-tax').value : state.tax;
+      state.expenses = $('fr-expenses') ? $('fr-expenses').value : state.expenses;
+      state.vacation = $('fr-vacation') ? $('fr-vacation').value : state.vacation;
+      state.hours = $('fr-hours') ? $('fr-hours').value : state.hours;
+      state.util = $('fr-util') ? $('fr-util').value : state.util;
+      state.retainerHours = $('fr-retainer-hours') ? $('fr-retainer-hours').value : state.retainerHours;
+    }
+
+    function save() {
+      try { localStorage.setItem(FR_STORAGE, JSON.stringify(state)); } catch (err) { /* ignore */ }
+    }
+
+    function render() {
+      readInputs();
+      var currency = state.currency || 'USD';
+      if ($('fr-currency-tag')) { $('fr-currency-tag').textContent = currency; }
+      var r = calcFreelanceRate({
+        targetNet: state.target, taxPct: state.tax, expenses: state.expenses,
+        vacationWeeks: state.vacation, hoursPerWeek: state.hours,
+        utilizationPct: state.util, retainerHours: state.retainerHours
+      });
+
+      var box = $('fr-result');
+      if (box) {
+        var html = '';
+        html += '<span class="g-result-badge' + (r.feasible ? ' is-green' : ' is-red') + '">Minimum hourly rate</span>';
+        html += '<p class="g-result-label">Charge at least this per billable hour</p>';
+        html += '<p class="g-result-amount' + (r.feasible ? ' is-green' : ' is-red') + '">' + (r.hourly !== null ? esc(money(r.hourly, currency)) : '—') + '</p>';
+        html += '<p class="g-result-sub">' + (r.feasible
+          ? 'To take home ' + esc(money(r.targetNet, currency)) + ' after a ' + esc(pctLabel(r.taxPct)) + ' tax rate, with ' + esc(money(r.expenses, currency)) + ' of expenses and ' + esc(pctLabel(r.utilizationPct)) + ' billable utilization.'
+          : 'A 100% tax rate leaves nothing to invoice. Lower the tax rate to calculate a rate.') + '</p>';
+
+        html += '<ul class="g-breakdown">';
+        html += '<li><span class="k">Target annual take-home <small>After income tax and contributions</small></span><span class="v">' + esc(money(r.targetNet, currency)) + '</span></li>';
+        html += '<li><span class="k">Business expenses <small>Software, equipment, insurance, fees</small></span><span class="v plus">+ ' + esc(money(r.expenses, currency)) + '</span></li>';
+        html += '<li><span class="k">Tax buffer <small>' + esc(pctLabel(r.taxPct)) + ' of revenue invoiced</small></span><span class="v plus">+ ' + esc(r.taxBuffer !== null ? money(r.taxBuffer, currency) : '—') + '</span></li>';
+        html += '<li class="total"><span class="k">Annual revenue to invoice</span><span class="v">' + esc(r.revenueNeeded !== null ? money(r.revenueNeeded, currency) : '—') + '</span></li>';
+        html += '<li><span class="k">Working weeks <small>52 − ' + esc(fmtInt(r.vacationWeeks)) + ' vacation weeks</small></span><span class="v">' + esc(fmtInt(r.workingWeeks)) + ' wks</span></li>';
+        html += '<li><span class="k">Billable hours per year <small>' + esc(fmtInt(r.hoursPerWeek)) + ' h/wk × ' + esc(pctLabel(r.utilizationPct)) + ' utilization</small></span><span class="v">' + esc(fmtInt(r.billableHours)) + ' h</span></li>';
+        html += '<li><span class="k">Effective rate on all working hours <small>For comparison only — includes non-billable time</small></span><span class="v">' + (r.allHoursRate !== null ? esc(money(r.allHoursRate, currency)) + '/h' : '—') + '</span></li>';
+        html += '</ul>';
+
+        if (r.feasible) {
+          html += '<div class="g-stat-row">';
+          html += '<div class="g-stat"><span class="label">Day rate</span><span class="value">' + esc(money(r.dayRate, currency)) + '</span><span class="sub">' + esc(fmtInt(r.hoursPerDay)) + ' h billable day</span></div>';
+          html += '<div class="g-stat"><span class="label">Monthly retainer</span><span class="value">' + esc(money(r.retainer, currency)) + '</span><span class="sub">' + esc(fmtInt(r.retainerHours)) + ' h / month</span></div>';
+          html += '<div class="g-stat"><span class="label">Monthly target</span><span class="value">' + esc(r.monthlyRevenue !== null ? money(r.monthlyRevenue, currency) : '—') + '</span><span class="sub">revenue to invoice</span></div>';
+          html += '</div>';
+          html += '<div class="g-callout"><strong>This is your floor, not your quote.</strong> Add a 10–20% buffer for scope changes, slow payers and unpaid extras, and round up to a clean number.</div>';
+        }
+        html += '<div class="g-callout">Revenue needed = (take-home + expenses) ÷ (1 − tax rate). Hourly rate = revenue needed ÷ (working weeks × hours per week × utilization). Nothing is sent to a server.</div>';
+        box.innerHTML = html;
+      }
+      save();
+    }
+
+    ['fr-target', 'fr-tax', 'fr-expenses', 'fr-vacation', 'fr-hours', 'fr-util', 'fr-retainer-hours'].forEach(function (id) {
+      var el = $(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          var v = String(el.value).replace(/[^0-9.]/g, '');
+          if (v !== el.value) { el.value = v; }
+          render();
+        });
+      }
+    });
+    var curEl = $('fr-currency');
+    if (curEl) { curEl.addEventListener('change', render); }
+
+    var exBtn = $('fr-example');
+    if (exBtn) {
+      exBtn.addEventListener('click', function () {
+        state = defaultState();
+        if (curEl) { curEl.value = 'USD'; }
+        if ($('fr-target')) { $('fr-target').value = '60000'; }
+        if ($('fr-tax')) { $('fr-tax').value = '30'; }
+        if ($('fr-expenses')) { $('fr-expenses').value = '6000'; }
+        if ($('fr-vacation')) { $('fr-vacation').value = '4'; }
+        if ($('fr-hours')) { $('fr-hours').value = '40'; }
+        if ($('fr-util')) { $('fr-util').value = '60'; }
+        if ($('fr-retainer-hours')) { $('fr-retainer-hours').value = '20'; }
+        render();
+      });
+    }
+
+    var copyBtn = $('fr-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        readInputs();
+        var currency = state.currency || 'USD';
+        var r = calcFreelanceRate({
+          targetNet: state.target, taxPct: state.tax, expenses: state.expenses,
+          vacationWeeks: state.vacation, hoursPerWeek: state.hours,
+          utilizationPct: state.util, retainerHours: state.retainerHours
+        });
+        var lines = [
+          '[HYJ Studio] Freelance rate calculation',
+          '- Target annual take-home: ' + money(r.targetNet, currency),
+          '- Tax rate: ' + pctLabel(r.taxPct) + ' | Business expenses: ' + money(r.expenses, currency),
+          '- Working weeks: ' + fmtInt(r.workingWeeks) + ' | Hours per week: ' + fmtInt(r.hoursPerWeek) + ' | Billable utilization: ' + pctLabel(r.utilizationPct),
+          '- Billable hours per year: ' + fmtInt(r.billableHours) + ' h',
+          '=> Annual revenue to invoice: ' + (r.revenueNeeded !== null ? money(r.revenueNeeded, currency) : '—'),
+          '=> Minimum hourly rate: ' + (r.hourly !== null ? money(r.hourly, currency) + '/h' : '—'),
+          '=> Day rate (' + fmtInt(r.hoursPerDay) + ' h): ' + (r.dayRate !== null ? money(r.dayRate, currency) : '—'),
+          '=> Monthly retainer (' + fmtInt(r.retainerHours) + ' h): ' + (r.retainer !== null ? money(r.retainer, currency) : '—'),
+          'Estimates only — confirm your tax rate with a qualified adviser.'
+        ];
+        copyText(lines.join('\n'), copyBtn);
+      });
+    }
+
+    var resetBtn = $('fr-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state = defaultState();
+        state.target = '';
+        state.expenses = '';
+        if (curEl) { curEl.value = 'USD'; }
+        if ($('fr-target')) { $('fr-target').value = ''; }
+        if ($('fr-tax')) { $('fr-tax').value = '30'; }
+        if ($('fr-expenses')) { $('fr-expenses').value = ''; }
+        if ($('fr-vacation')) { $('fr-vacation').value = '4'; }
+        if ($('fr-hours')) { $('fr-hours').value = '40'; }
+        if ($('fr-util')) { $('fr-util').value = '60'; }
+        if ($('fr-retainer-hours')) { $('fr-retainer-hours').value = '20'; }
+        render();
+      });
+    }
+
+    // Restore saved state
+    try {
+      var raw = localStorage.getItem(FR_STORAGE);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          state = {
+            currency: CURRENCIES.indexOf(saved.currency) >= 0 ? saved.currency : 'USD',
+            target: saved.target === undefined || saved.target === null ? '' : String(saved.target),
+            tax: saved.tax === undefined || saved.tax === null ? '30' : String(saved.tax),
+            expenses: saved.expenses === undefined || saved.expenses === null ? '' : String(saved.expenses),
+            vacation: saved.vacation === undefined || saved.vacation === null ? '4' : String(saved.vacation),
+            hours: saved.hours === undefined || saved.hours === null ? '40' : String(saved.hours),
+            util: saved.util === undefined || saved.util === null ? '60' : String(saved.util),
+            retainerHours: saved.retainerHours === undefined || saved.retainerHours === null ? '20' : String(saved.retainerHours)
+          };
+          if (curEl) { curEl.value = state.currency; }
+          if ($('fr-target')) { $('fr-target').value = state.target; }
+          if ($('fr-tax')) { $('fr-tax').value = state.tax; }
+          if ($('fr-expenses')) { $('fr-expenses').value = state.expenses; }
+          if ($('fr-vacation')) { $('fr-vacation').value = state.vacation; }
+          if ($('fr-hours')) { $('fr-hours').value = state.hours; }
+          if ($('fr-util')) { $('fr-util').value = state.util; }
+          if ($('fr-retainer-hours')) { $('fr-retainer-hours').value = state.retainerHours; }
+        }
+      }
+    } catch (err) { /* ignore */ }
+
+    render();
+  }
+
   function init() {
     initTheme();
     initVatCalc();
     initMarginCalc();
+    initMarketplaceCalc();
+    initFreelanceCalc();
     initInvoiceGenerator();
   }
 

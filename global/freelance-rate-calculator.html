@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Rate Calculator 2026 — Hourly Rate, Day Rate &amp; Retainer | HYJ Studio Tools</title>
+  <meta name="description" content="Free freelance rate calculator: enter your target take-home pay, tax rate, business expenses, vacation weeks and billable utilization to see your minimum hourly rate, day rate and monthly retainer. No sign-up, runs in your browser.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/freelance-rate-calculator.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="Freelance Rate Calculator 2026 — Hourly Rate, Day Rate &amp; Monthly Retainer">
+  <meta property="og:description" content="Work out the hourly rate that actually pays you: target take-home, tax buffer, expenses, vacation and billable utilization in one free calculator.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/freelance-rate-calculator.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <!--
+    [AdSense] After approval, uncomment the two lines below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Hourly & Project Rate Calculator",
+    "url": "https://hyjkim00.github.io/global/freelance-rate-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "description": "Free calculator that turns a target annual take-home income, tax rate, business expenses, vacation weeks and billable utilization into a minimum hourly rate, day rate and monthly retainer."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate my freelance hourly rate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "First find the annual revenue you need to invoice: (target take-home + business expenses) ÷ (1 − tax rate). Then divide that by your billable hours for the year: (52 − vacation weeks) × hours per week × billable utilization %. With a $60,000 take-home goal, 30% tax, $6,000 expenses, 4 weeks off and 60% utilization, you need to invoice $94,285.71 across 1,152 billable hours — a minimum hourly rate of $81.85." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a realistic billable utilization rate for freelancers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Most solo freelancers bill 50% to 70% of their working hours. The rest goes to sales, proposals, admin, bookkeeping, learning and breaks. Full-time employees are paid for all their hours; freelancers are paid only for billable ones, which is why a 40-hour week at 60% utilization is about 24 billable hours." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much should I set aside for tax as a freelancer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A common buffer is 25% to 35% of invoiced revenue in the US, UK, Canada, Australia and much of Europe, because self-employed people usually cover both income tax and social contributions or self-employment tax with no employer withholding. Use your own marginal rates where you know them, and move the tax share to a separate account when each invoice is paid." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I charge by the hour or per project?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Use your hourly rate as a floor for every quote. Hourly billing suits open-ended consulting and small tasks. Fixed-price projects reward you for getting faster and are easier for clients to budget: multiply your hourly rate by estimated hours, add a 10%–20% risk buffer, and round to a clean number. Value-based pricing can go higher when the outcome is worth much more than the time it takes." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I work out a monthly retainer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Multiply your hourly rate by the number of hours per month the client is retaining. A small discount of 5%–10% is common in exchange for a guaranteed monthly fee. At an $81.85 hourly rate, a 20-hour monthly retainer is $1,636.90 before any discount — and the client is buying priority access and a predictable number of billable hours." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="index.html">VAT Calculator</a>
+      <a href="margin-calculator.html">Profit Calculator</a>
+      <a href="etsy-fee-calculator.html">Etsy Fees</a>
+      <a href="freelance-rate-calculator.html" aria-current="page">Freelance Rates</a>
+      <a href="invoice-generator.html">Invoice Generator</a>
+      <a href="guides/vat-vs-gst-vs-sales-tax.html">Guides</a>
+      <a class="lang" href="../index.html">🇰🇷 한국어</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="g-hero">
+    <div class="g-wrap">
+      <span class="g-eyebrow">Freelance rate calculator · Free · No sign-up</span>
+      <h1>Work out the <em>hourly rate</em> that actually pays you.</h1>
+      <p class="lede">Start from the take-home income you want, add tax and business expenses, allow for vacation and the hours you cannot bill, and get the minimum hourly rate, day rate and monthly retainer you need to charge.</p>
+      <div class="g-pill-row">
+        <span class="g-pill">Take-home &amp; tax buffer</span>
+        <span class="g-pill">Vacation and billable utilization</span>
+        <span class="g-pill">Hourly · day rate · monthly retainer</span>
+        <span class="g-pill">Runs in your browser</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-calc" aria-label="Freelance hourly and project rate calculator">
+    <div class="g-wrap">
+      <div class="g-shell" id="fr-calc">
+        <div class="g-grid">
+          <div class="g-form">
+            <div class="g-form-head">
+              <h2>Freelance Hourly &amp; Project Rate Calculator</h2>
+            </div>
+            <div class="g-preset-row">
+              <button class="g-chip" id="fr-example" type="button">Load example ($60,000 take-home)</button>
+            </div>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="fr-currency">Currency</label>
+                <div class="g-input-wrap">
+                  <select id="fr-currency">
+                    <option value="USD" selected>USD $</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="CAD">CAD C$</option>
+                    <option value="AUD">AUD A$</option>
+                  </select>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="fr-target">Target annual take-home <span class="opt">after tax</span></label>
+                <div class="g-input-wrap has-unit">
+                  <input id="fr-target" type="text" inputmode="decimal" autocomplete="off" placeholder="60000" value="60000">
+                  <span class="unit" id="fr-currency-tag">USD</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="fr-tax">Estimated tax rate (%) <span class="opt">all in</span></label>
+                <div class="g-input-wrap has-unit">
+                  <input id="fr-tax" type="text" inputmode="decimal" autocomplete="off" value="30">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="fr-expenses">Business expenses per year</label>
+                <div class="g-input-wrap">
+                  <input id="fr-expenses" type="text" inputmode="decimal" autocomplete="off" placeholder="6000" value="6000">
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">The tax rate covers income tax plus self-employment or social contributions — 25%–35% is a common range. Expenses are business costs you pay before tax: software, equipment, insurance, accounting, home office.</p>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Working time</p>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="fr-hours">Hours per week</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="fr-hours" type="text" inputmode="decimal" autocomplete="off" value="40">
+                  <span class="unit">h</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="fr-vacation">Vacation weeks per year</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="fr-vacation" type="text" inputmode="decimal" autocomplete="off" value="4">
+                  <span class="unit">wks</span>
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">Count public holidays and sick days as vacation weeks — you are not billing during them either.</p>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="fr-util">Billable utilization (%)</label>
+                <div class="g-input-wrap has-unit">
+                  <input id="fr-util" type="text" inputmode="decimal" autocomplete="off" value="60">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="fr-retainer-hours">Retainer hours <span class="opt">per month</span></label>
+                <div class="g-input-wrap has-unit">
+                  <input id="fr-retainer-hours" type="text" inputmode="decimal" autocomplete="off" value="20">
+                  <span class="unit">h</span>
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">Utilization is the share of working hours you can actually invoice. Admin, marketing, sales calls and learning are not billable — 50%–70% is typical for solo freelancers.</p>
+          </div>
+
+          <div class="g-result">
+            <div id="fr-result" aria-live="polite"></div>
+            <div class="g-actions">
+              <button class="g-btn g-btn-primary" id="fr-copy" type="button">Copy result</button>
+              <button class="g-btn g-btn-ghost" id="fr-reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="g-note">This is an estimate to help you quote with confidence, not tax advice. Tax rates and rules differ by country and personal situation — confirm your rate with a qualified accountant or tax authority.</p>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="g-section" id="how">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>How the freelance rate calculator works</h2>
+        <a href="guides/how-to-set-freelance-rates.html">Full guide: how to set freelance rates →</a>
+      </div>
+      <div class="g-cols-3">
+        <div class="g-mini-card">
+          <span class="num">1</span>
+          <h3>Find the revenue you need</h3>
+          <p>Your take-home target is after tax, but tax is charged on revenue. Add expenses and gross up for tax.</p>
+          <span class="g-formula">Revenue = (Take-home + Expenses) ÷ (1 − tax rate)</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">2</span>
+          <h3>Count only billable hours</h3>
+          <p>Subtract vacation from 52 weeks, multiply by weekly hours, then apply the share of time you can invoice.</p>
+          <span class="g-formula">Billable h = (52 − weeks off) × h/wk × utilization</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">3</span>
+          <h3>Divide revenue by billable hours</h3>
+          <p>The result is your minimum hourly floor. Day rate multiplies it by billable hours per day; a retainer multiplies it by retained hours.</p>
+          <span class="g-formula">Hourly = Revenue ÷ Billable hours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Worked example ============ -->
+  <section class="g-section" id="example">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Worked example: $60,000 take-home</h2>
+      </div>
+      <div class="g-box">
+        <p>Assume a $60,000 take-home goal, a 30% all-in tax rate, $6,000 of annual business expenses, 4 weeks off, a 40-hour week and 60% billable utilization.</p>
+        <div class="g-table-wrap">
+          <table>
+            <caption>How the $81.85 minimum hourly rate is built</caption>
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Calculation</th><th scope="col" class="num">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Revenue to invoice</td><td>($60,000 + $6,000) ÷ (1 − 0.30)</td><td class="num">$94,285.71</td></tr>
+              <tr><td>Tax buffer</td><td>$94,285.71 − $60,000 − $6,000</td><td class="num">$28,285.71</td></tr>
+              <tr><td>Working weeks</td><td>52 − 4 vacation weeks</td><td class="num">48 weeks</td></tr>
+              <tr><td>Billable hours</td><td>48 × 40 h × 60%</td><td class="num">1,152 hours</td></tr>
+              <tr><td>Minimum hourly rate</td><td>$94,285.71 ÷ 1,152</td><td class="num">$81.85</td></tr>
+              <tr><td>Day rate (8 h)</td><td>$81.85 × 8</td><td class="num">$654.76</td></tr>
+              <tr><td>Monthly retainer (20 h)</td><td>$81.85 × 20</td><td class="num">$1,636.90</td></tr>
+              <tr><td>Effective rate on all working hours</td><td>$94,285.71 ÷ 1,920 h</td><td class="num">$49.11</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g-source-note">The last row is the number that surprises most freelancers: a rate of about $82 per billable hour is only about $49 for every hour actually worked, because four hours in ten are spent on non-billable work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Sensitivity ============ -->
+  <section class="g-section" id="sensitivity">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>What moves your rate the most</h2>
+      </div>
+      <div class="g-box">
+        <div class="g-table-wrap">
+          <table>
+            <caption>Same $60,000 take-home example — changing one number at a time</caption>
+            <thead>
+              <tr><th scope="col">Assumption</th><th scope="col" class="num">Billable hours / yr</th><th scope="col" class="num">Revenue to invoice</th><th scope="col" class="num">Minimum hourly rate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Billable utilization 40%</td><td class="num">768</td><td class="num">$94,285.71</td><td class="num">$122.77</td></tr>
+              <tr><td>Billable utilization 50%</td><td class="num">960</td><td class="num">$94,285.71</td><td class="num">$98.21</td></tr>
+              <tr><td><strong>Billable utilization 60% (base)</strong></td><td class="num">1,152</td><td class="num">$94,285.71</td><td class="num"><strong>$81.85</strong></td></tr>
+              <tr><td>Billable utilization 70%</td><td class="num">1,344</td><td class="num">$94,285.71</td><td class="num">$70.15</td></tr>
+              <tr><td>Billable utilization 80%</td><td class="num">1,536</td><td class="num">$94,285.71</td><td class="num">$61.38</td></tr>
+              <tr><td>0 vacation weeks</td><td class="num">1,248</td><td class="num">$94,285.71</td><td class="num">$75.55</td></tr>
+              <tr><td>6 vacation weeks</td><td class="num">1,104</td><td class="num">$94,285.71</td><td class="num">$85.40</td></tr>
+              <tr><td>Tax rate 20%</td><td class="num">1,152</td><td class="num">$82,500.00</td><td class="num">$71.61</td></tr>
+              <tr><td>Tax rate 40%</td><td class="num">1,152</td><td class="num">$110,000.00</td><td class="num">$95.49</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g-source-note">Utilization is the biggest lever: dropping from 70% to 50% raises the rate you need by about 40%. Tax rate and vacation come next. Use the calculator above to change several numbers at once.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Explainer ============ -->
+  <section class="g-section" id="explained">
+    <div class="g-narrow">
+      <h2>Why a salaried rate and a freelance rate are not the same number</h2>
+      <p>If a job pays $60,000 a year, dividing by 2,080 working hours gives about $28.85 per hour. A freelancer who charges $28.85 per hour will earn far less than the salaried employee, for three reasons: the salaried worker is paid for all 2,080 hours while the freelancer only bills some of them, the salaried worker gets paid vacation and sick days while the freelancer does not, and the employer usually pays part of the tax and benefits. The freelance rate has to carry all of that.</p>
+      <p>That is why the calculator starts from <strong>take-home income</strong> and builds up: business expenses first, then grossing up for tax, then dividing by the hours you can realistically invoice. A freelancer who needs $60,000 after tax and $6,000 of expenses needs to invoice roughly $94,000 — and with 60% billable utilization, that is about $82 per billable hour, not $29.</p>
+
+      <h2 style="margin-top:1.6em;">Billable utilization: the number freelancers underestimate</h2>
+      <p>Utilization is the share of working time that produces invoiceable work. Even a busy freelancer spends time on proposals, client calls that do not convert, email, invoicing, bookkeeping, marketing, learning and admin. A solo consultant who bills 25–28 hours in a 40-hour week is at 60%–70%; a service business with heavier sales and admin may sit at 50%. Planning for 60% is realistic, and seeing it on the calculator shows why "just charge your salary divided by hours" fails.</p>
+      <p>To raise utilization, cut non-billable overhead: template your proposals, batch admin into one afternoon, set minimum project sizes, and stop taking calls that do not fit your offer. Each point of utilization lowers the rate you need to hit the same income.</p>
+
+      <h2 style="margin-top:1.6em;">The tax buffer</h2>
+      <p>As a freelancer you usually pay income tax and self-employment or social contributions yourself, with no employer withholding. A 25%–35% buffer on invoiced revenue is a common starting range in the US, UK, Canada, Australia and much of Europe; use your own marginal rates when you know them. Set the tax share aside in a separate account when each invoice is paid so that a quarterly or annual bill never becomes a crisis. Our <a href="guides/self-employed-quarterly-tax-guide.html">quarterly tax guide</a> covers due dates and estimating methods.</p>
+
+      <h2 style="margin-top:1.6em;">From hourly rate to project price and retainer</h2>
+      <ul>
+        <li><strong>Hourly:</strong> good for open-ended consulting, small tasks and clients who need flexibility. Your minimum hourly rate is the absolute floor.</li>
+        <li><strong>Day rate:</strong> your hourly rate times the billable hours in a day. At the example rate, an 8-hour day is $654.76; round it to $650–$700 and state what the day includes.</li>
+        <li><strong>Fixed-price project:</strong> estimate hours honestly, multiply by your hourly rate, then add a 10%–20% risk buffer for scope creep and revisions. A 12-hour project at $81.85 is $982.20; with a 15% buffer it is $1,129.53 — quote $1,150. Fixed pricing rewards you for getting faster and gives the client a number they can approve.</li>
+        <li><strong>Monthly retainer:</strong> hourly rate × retained hours per month. Twenty hours a month at $81.85 is $1,636.90; a 5%–10% discount for a guaranteed monthly fee is common, so about $1,475–$1,555 after discount. Retainers smooth your cash flow and reserve your capacity.</li>
+        <li><strong>Value pricing:</strong> for outcomes worth far more than your time (a launch, a redesign that lifts sales), price against the result and use your hourly floor only as a sanity check.</li>
+      </ul>
+
+      <blockquote>
+        <p><strong>Rule of thumb:</strong> never quote below the calculator's minimum hourly rate, and always add a buffer on top of the floor. The floor keeps you solvent; the buffer pays for the parts of freelancing that no client sees.</p>
+      </blockquote>
+
+      <div class="g-cta-inline">
+        <p><strong>Want the step-by-step method with more examples?</strong> Read our guide to setting freelance rates: utilization, tax buffer and project versus hourly pricing.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="guides/how-to-set-freelance-rates.html">Read: How to set freelance rates →</a>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="g-faq">
+        <details>
+          <summary>How do I calculate my freelance hourly rate?</summary>
+          <div class="faq-body"><p>First find the annual revenue you need to invoice: (target take-home + business expenses) ÷ (1 − tax rate). Then divide by your billable hours for the year: (52 − vacation weeks) × hours per week × billable utilization %. In the example above, that is $94,285.71 ÷ 1,152 hours = $81.85 per hour.</p></div>
+        </details>
+        <details>
+          <summary>What is a realistic billable utilization rate for freelancers?</summary>
+          <div class="faq-body"><p>Most solo freelancers bill 50%–70% of their working hours. The rest goes to sales, proposals, admin, bookkeeping, learning and breaks. Full-time employees are paid for every hour; freelancers are paid only for billable ones, which is why a 40-hour week at 60% utilization is about 24 billable hours.</p></div>
+        </details>
+        <details>
+          <summary>How much should I set aside for tax as a freelancer?</summary>
+          <div class="faq-body"><p>A common buffer is 25%–35% of invoiced revenue in the US, UK, Canada, Australia and much of Europe, because self-employed people usually cover both income tax and social contributions or self-employment tax with no employer withholding. Use your own rates where you know them and move the tax share to a separate account when each invoice is paid.</p></div>
+        </details>
+        <details>
+          <summary>Should I charge by the hour or per project?</summary>
+          <div class="faq-body"><p>Use your hourly rate as a floor for every quote. Hourly billing suits open-ended consulting and small tasks. Fixed-price projects reward speed and are easier for clients to budget: multiply the hourly rate by estimated hours, add a 10%–20% risk buffer, and round to a clean number. Value-based pricing can go higher when the outcome is worth much more than the time it takes.</p></div>
+        </details>
+        <details>
+          <summary>How do I work out a monthly retainer?</summary>
+          <div class="faq-body"><p>Multiply your hourly rate by the number of hours per month the client is retaining. A 5%–10% discount is common in exchange for a guaranteed monthly fee. At an $81.85 hourly rate, a 20-hour monthly retainer is $1,636.90 before any discount.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Guides ============ -->
+  <section class="g-section" id="guides">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Guides to read next</h2>
+      </div>
+      <div class="g-cards">
+        <a class="g-card" href="guides/how-to-set-freelance-rates.html">
+          <span class="tag">Freelancing · 10 min read</span>
+          <h3>How to Set Freelance Rates: Utilization, Tax Buffer &amp; Project Pricing</h3>
+          <p>The five numbers behind every rate, the formula, hourly versus project pricing, retainers, raising rates and a quoting checklist.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/freelancer-invoice-tax-checklist.html">
+          <span class="tag">Freelancing · Checklist</span>
+          <h3>Freelancer Invoice &amp; Tax Checklist: What to Put on Every Invoice</h3>
+          <p>The fields a compliant invoice needs in the EU, UK and US, numbering and record-keeping habits, and a quarterly tax set-aside routine.</p>
+          <span class="go">Read the checklist →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Promo ============ -->
+  <section class="g-section" aria-label="HYJ Studio digital products">
+    <div class="g-wrap">
+      <div class="g-promo">
+        <div>
+          <h2>Run your freelance money in one workbook</h2>
+          <p><strong>Solopreneur Money OS</strong> is an English Excel system for freelancers: cash-flow tracking, quarterly tax planning and invoice templates in one file. The complete bundle adds the pricing and client worksheets.</p>
+          <a class="g-btn g-btn-amber" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=webtool&amp;utm_medium=global&amp;utm_campaign=money-os" target="_blank" rel="noopener">Solopreneur Money OS — $15 →</a>
+          <a class="g-btn g-btn-ghost" href="https://hyjkim.gumroad.com/l/2027-complete-solopreneur-bundle?utm_source=webtool&amp;utm_medium=global&amp;utm_campaign=bundle" target="_blank" rel="noopener">Complete Bundle — $24 →</a>
+        </div>
+        <div>
+          <ul>
+            <li>7-sheet Excel + 19-page guide</li>
+            <li>Cash flow · quarterly tax · invoices</li>
+            <li><a href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=webtool&amp;utm_medium=global&amp;utm_campaign=free-kit" target="_blank" rel="noopener">Free Starter Kit ($0+) →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee, pricing and invoicing tools for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="margin-calculator.html">Creator Profit Calculator</a>
+        <a href="etsy-fee-calculator.html">Etsy &amp; Marketplace Fee Calculator</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate Calculator</a>
+        <a href="invoice-generator.html">Free Invoice Generator</a>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+        <a href="guides/self-employed-quarterly-tax-guide.html">Self-Employed Quarterly Tax Guide</a>
+        <a href="guides/digital-product-pricing-strategy.html">Digital Product Pricing Strategy</a>
+        <a href="guides/etsy-vs-gumroad-fees-2026.html">Etsy vs Gumroad Fees 2026</a>
+        <a href="guides/how-to-set-freelance-rates.html">How to Set Freelance Rates</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../index.html">🇰🇷 한국어 부가세 계산기</a>
+        <a href="mailto:hyj.kim00@gmail.com">hyj.kim00@gmail.com</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free calculators only. Nothing on this site is tax, legal or financial advice, and rates may change. Confirm your obligations with your local tax authority or a qualified accountant. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/global.js"></script>
+</body>
+</html>
