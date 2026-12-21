@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS &amp; Subscription Cost Calculator 2026 — Monthly, Annual &amp; 5-Year Cost | HYJ Studio Tools</title>
+  <meta name="description" content="Free SaaS &amp; subscription cost calculator: add ChatGPT Plus, Notion, Canva, Adobe, Slack, Zoom and your own tools to see monthly, annual and 5-year cost, share of revenue, and how much profit cancelling gives back. No sign-up, runs in your browser.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/subscription-cost-calculator.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="SaaS &amp; Subscription Cost Calculator 2026 — Monthly, Annual &amp; 5-Year Cost">
+  <meta property="og:description" content="See what your subscriptions really cost: monthly, annual and 5-year totals, share of revenue, and the profit you get back by cancelling.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/subscription-cost-calculator.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <!--
+    [AdSense] After approval, uncomment the two lines below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SaaS & Subscription Cost Calculator",
+    "url": "https://hyjkim00.github.io/global/subscription-cost-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "description": "Free calculator that adds up SaaS and subscription costs to show monthly, annual and 5-year totals, share of revenue, and the profit gained by cancelling selected tools."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate my total monthly SaaS cost?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Add every monthly plan at face value and divide the price of each annual plan by 12, then add them together. In the example stack — ChatGPT Plus $20, Notion Plus $10, Canva Pro $15, Adobe Creative Cloud $60, Slack Pro $8 and Zoom Pro $16 — the monthly total is $129, which is $1,548 a year." }
+      },
+      {
+        "@type": "Question",
+        "name": "What percentage of revenue should a small business spend on software?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For one-person service, content and freelance businesses, roughly 3% to 7% of revenue is typical and anything under 7% is healthy. Above about 12% is worth a hard look at duplicate tools and unused seats. Product businesses that sell software or digital assets often spend more because the tools are part of what they sell." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a $20 a month subscription cost over 5 years?",
+        "acceptedAnswer": { "@type": "Answer", "text": "$20 a month is $240 a year and $1,200 over five years at today's price. With a 5% yearly price increase it compounds to about $1,326.15 — $126.15 more than the flat calculation, because each year's increase builds on the last." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it cheaper to pay annually for SaaS?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Most tools discount annual billing by about 15% to 20%, roughly two months free, because it improves their cash flow and retention. It is only a saving if you are confident you will keep the tool for the full year; otherwise a monthly plan you can cancel sooner is cheaper. Select Yearly on a row and enter the annual price to compare." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does cancelling a subscription increase profit by the full amount?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Before tax, yes: software is an operating expense, so every dollar you stop paying adds a dollar to profit. If you deduct the subscription as a business expense, your tax bill also falls, so the after-tax gain is the saving multiplied by one minus your effective tax rate. The calculator shows the pre-tax figure." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I include annual plans and per-seat tools?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter an annual plan's price and pick Yearly — the calculator divides it by 12 so everything is compared on a monthly basis. For per-seat tools such as Slack or Google Workspace, enter the total amount your card is charged each billing cycle (price times seats)." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="index.html">VAT Calculator</a>
+      <a href="margin-calculator.html">Profit Calculator</a>
+      <a href="etsy-fee-calculator.html">Etsy Fees</a>
+      <a href="freelance-rate-calculator.html">Freelance Rates</a>
+      <a href="subscription-cost-calculator.html" aria-current="page">Subscriptions</a>
+      <a href="invoice-generator.html">Invoice Generator</a>
+      <a href="guides/vat-vs-gst-vs-sales-tax.html">Guides</a>
+      <a class="lang" href="../index.html">🇰🇷 Korean</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="g-hero">
+    <div class="g-wrap">
+      <span class="g-eyebrow">SaaS &amp; subscription cost calculator · Free · No sign-up</span>
+      <h1>Find out what your <em>subscriptions</em> really cost.</h1>
+      <p class="lede">Add every SaaS tool you pay for — ChatGPT Plus, Notion, Canva, Adobe, Slack, Zoom and the rest — to see your monthly, annual and 5-year totals, how much of your revenue they eat, and how much profit comes back when you cancel the ones you do not need.</p>
+      <div class="g-pill-row">
+        <span class="g-pill">12 common tool presets + custom</span>
+        <span class="g-pill">Monthly · annual · 5-year cost</span>
+        <span class="g-pill">Share of revenue</span>
+        <span class="g-pill">Cancellation → profit impact</span>
+        <span class="g-pill">Runs in your browser</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-calc" aria-label="SaaS and subscription cost calculator">
+    <div class="g-wrap">
+      <div class="g-shell" id="sub-calc">
+        <div class="g-grid">
+          <div class="g-form">
+            <div class="g-form-head">
+              <h2>SaaS &amp; Subscription Cost Calculator</h2>
+            </div>
+            <div class="g-preset-row" id="sub-presets">
+              <button class="g-chip" type="button" data-preset="chatgpt">+ ChatGPT Plus $20</button>
+              <button class="g-chip" type="button" data-preset="notion">+ Notion Plus $10</button>
+              <button class="g-chip" type="button" data-preset="canva">+ Canva Pro $15</button>
+              <button class="g-chip" type="button" data-preset="adobe">+ Adobe CC $60</button>
+              <button class="g-chip" type="button" data-preset="slack">+ Slack Pro $8</button>
+              <button class="g-chip" type="button" data-preset="zoom">+ Zoom Pro $16</button>
+              <button class="g-chip" type="button" data-preset="google">+ Google Workspace $7</button>
+              <button class="g-chip" type="button" data-preset="m365">+ Microsoft 365 $10</button>
+              <button class="g-chip" type="button" id="sub-example">↻ Load example stack</button>
+            </div>
+
+            <div class="g-two-col">
+              <div class="g-field">
+                <label for="sub-currency">Currency</label>
+                <div class="g-input-wrap">
+                  <select id="sub-currency">
+                    <option value="USD" selected>USD $</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="CAD">CAD C$</option>
+                    <option value="AUD">AUD A$</option>
+                    <option value="SGD">SGD S$</option>
+                    <option value="JPY">JPY ¥</option>
+                    <option value="KRW">KRW ₩</option>
+                    <option value="INR">INR ₹</option>
+                  </select>
+                </div>
+              </div>
+              <div class="g-field">
+                <label for="sub-revenue">Monthly revenue <span class="opt">for the % ratio</span></label>
+                <div class="g-input-wrap has-unit">
+                  <input id="sub-revenue" type="text" inputmode="decimal" autocomplete="off" placeholder="5000" value="5000">
+                  <span class="unit" id="sub-currency-tag">USD</span>
+                </div>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:16px;">Your business's average monthly sales or income. It is used only to show what share of revenue your software takes — leave it blank to skip the ratio.</p>
+
+            <hr class="g-divider">
+            <p class="g-subhead">Your subscriptions · <span id="sub-count">6</span> tools</p>
+            <div id="sub-items" class="sub-rows"></div>
+            <div class="g-preset-row" style="margin-bottom:16px;">
+              <button class="g-chip" type="button" id="sub-add">+ Add custom subscription</button>
+            </div>
+
+            <div class="g-field">
+              <label for="sub-growth">Yearly price increase (%) <span class="opt">for the 5-year estimate</span></label>
+              <div class="g-input-wrap has-unit">
+                <input id="sub-growth" type="text" inputmode="decimal" autocomplete="off" value="5">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <p class="g-hint" style="margin-top:-8px;margin-bottom:0;">SaaS prices tend to rise every year. 5% is a conservative default; set 0% to see five years at today's prices. Tick <strong>Cut</strong> on any row to test cancelling it — the saving, the new bill and the profit impact update instantly.</p>
+          </div>
+
+          <div class="g-result">
+            <div id="sub-result" aria-live="polite"></div>
+            <div class="g-actions">
+              <button class="g-btn g-btn-primary" id="sub-copy" type="button">Copy result</button>
+              <button class="g-btn g-btn-ghost" id="sub-reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="g-note">Preset prices are indicative US list prices in USD checked December 2026 and every figure is editable. Totals are estimates to help you budget, not tax or accounting advice. Nothing is sent to a server.</p>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="g-section" id="how">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>How the subscription cost calculator works</h2>
+        <a href="#example">Jump to the worked example →</a>
+      </div>
+      <div class="g-cols-3">
+        <div class="g-mini-card">
+          <span class="num">1</span>
+          <h3>Add up the real monthly cost</h3>
+          <p>Monthly plans count at face value and annual plans are divided by 12, so a $120/year tool shows as $10 a month. For per-seat tools, enter the total your card is charged.</p>
+          <span class="g-formula">Monthly = monthly plans + (annual plans ÷ 12)</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">2</span>
+          <h3>Compare with what you earn</h3>
+          <p>Divide the monthly total by your monthly revenue to see how much of every sale goes to software before you pay yourself a cent.</p>
+          <span class="g-formula">Share = Monthly SaaS ÷ Monthly revenue × 100</span>
+        </div>
+        <div class="g-mini-card">
+          <span class="num">3</span>
+          <h3>Project 5 years and test cuts</h3>
+          <p>With g as the yearly price rise, compound the annual cost over five years. Then tick the tools you could cancel to see the money that flows back to profit.</p>
+          <span class="g-formula">5-year = Annual × Σ (1 + g)^k, k = 0…4</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Worked example ============ -->
+  <section class="g-section" id="example">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Worked example: a $129/month solo stack</h2>
+      </div>
+      <div class="g-box">
+        <p>Assume a one-person business on <strong>$5,000 a month in revenue</strong> paying for six common tools: ChatGPT Plus $20, Notion Plus $10, Canva Pro $15, Adobe Creative Cloud $60, Slack Pro $8 and Zoom Pro $16. The calculator shows what each one costs now and what it costs over five years if prices rise 5% a year.</p>
+        <div class="g-table-wrap">
+          <table>
+            <caption>Six tools at $129/month · 5-year figures include a 5% yearly price increase</caption>
+            <thead>
+              <tr><th scope="col">Tool</th><th scope="col" class="num">Per month</th><th scope="col" class="num">Per year</th><th scope="col" class="num">5 years</th><th scope="col" class="num">Share of spend</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Adobe Creative Cloud</td><td class="num">$60.00</td><td class="num">$720.00</td><td class="num">$3,978.45</td><td class="num">46.5%</td></tr>
+              <tr><td>ChatGPT Plus</td><td class="num">$20.00</td><td class="num">$240.00</td><td class="num">$1,326.15</td><td class="num">15.5%</td></tr>
+              <tr><td>Zoom Pro</td><td class="num">$16.00</td><td class="num">$192.00</td><td class="num">$1,060.92</td><td class="num">12.4%</td></tr>
+              <tr><td>Canva Pro</td><td class="num">$15.00</td><td class="num">$180.00</td><td class="num">$994.61</td><td class="num">11.6%</td></tr>
+              <tr><td>Notion Plus</td><td class="num">$10.00</td><td class="num">$120.00</td><td class="num">$663.08</td><td class="num">7.8%</td></tr>
+              <tr><td>Slack Pro</td><td class="num">$8.00</td><td class="num">$96.00</td><td class="num">$530.46</td><td class="num">6.2%</td></tr>
+              <tr class="is-highlight"><td><strong>Total</strong></td><td class="num"><strong>$129.00</strong></td><td class="num"><strong>$1,548.00</strong></td><td class="num"><strong>$8,553.68</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px;">Look at what the totals say:</p>
+        <ul>
+          <li><strong>$129 a month is $1,548 a year</strong> and $7,740 over five years at today's prices. With 5% yearly price increases it becomes <strong>$8,553.68</strong> — $813.68 more than the flat calculation.</li>
+          <li>At $5,000 monthly revenue, the stack takes <strong>2.58% of revenue</strong> — inside the healthy range for a solo business.</li>
+          <li>One tool, Adobe Creative Cloud, is <strong>46.5% of all software spend</strong>. Big single line items are where an audit pays off first.</li>
+          <li>Cancelling Adobe Creative Cloud and Canva Pro ($75 a month) saves <strong>$900 a year</strong> and <strong>$4,973.07 over five years</strong> with price rises. The bill drops to $54 a month (1.08% of revenue) and the $900 flows straight to profit before tax.</li>
+        </ul>
+        <p class="g-source-note">Line items are rounded to the cent; totals are calculated before rounding. Enter the same numbers in the calculator above and tick the Cut boxes to reproduce these figures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Benchmarks ============ -->
+  <section class="g-section" id="benchmark">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Is your software budget healthy?</h2>
+      </div>
+      <div class="g-box">
+        <div class="g-table-wrap">
+          <table>
+            <caption>Software spend as a share of revenue — rules of thumb for a one-person business</caption>
+            <thead>
+              <tr><th scope="col">Share of revenue</th><th scope="col">Signal</th><th scope="col">What it usually means</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Under 3%</td><td>Lean</td><td>Common for new or part-time businesses using free tiers. There is room to add one core tool if it clearly saves time or earns money.</td></tr>
+              <tr><td>3% – 7%</td><td>Healthy</td><td>Typical for an established solo business: one AI tool, design, accounting, scheduling and storage.</td></tr>
+              <tr><td>7% – 12%</td><td>Worth a review</td><td>Look for duplicate tools, unused seats and monthly plans that could switch to annual billing.</td></tr>
+              <tr><td>Over 12%</td><td>Heavy</td><td>Cut or downgrade before adding anything new — at this level software takes a visible bite out of every sale.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g-source-note">These bands fit service, content and freelance businesses. Product businesses that sell software, apps or digital assets often spend more because the tools are part of the product itself. Use your own numbers in the calculator above rather than treating the bands as a rule.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Common prices ============ -->
+  <section class="g-section" id="prices">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>What popular tools typically cost in 2026</h2>
+      </div>
+      <div class="g-box">
+        <div class="g-table-wrap">
+          <table>
+            <caption>Indicative US list prices in USD · checked December 2026 · click a preset to add it</caption>
+            <thead>
+              <tr><th scope="col">Tool</th><th scope="col">Typical plan</th><th scope="col" class="num">Price (USD)</th><th scope="col">Billed</th><th scope="col">Note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ChatGPT Plus</td><td>Plus</td><td class="num">$20 / month</td><td>Monthly</td><td>Free tier exists; team seats cost more per user</td></tr>
+              <tr><td>Notion</td><td>Plus</td><td class="num">$10 / month</td><td>Annual billing (≈$12 monthly)</td><td>Free plan works for a personal workspace</td></tr>
+              <tr><td>Canva</td><td>Pro</td><td class="num">$15 / month</td><td>Monthly</td><td>About $120 a year; Teams adds collaboration</td></tr>
+              <tr><td>Adobe Creative Cloud</td><td>All Apps</td><td class="num">$60 / month</td><td>Monthly</td><td>Single apps cost less; annual commitment can be cheaper</td></tr>
+              <tr><td>Slack</td><td>Pro</td><td class="num">$8 / seat / month</td><td>Monthly</td><td>Free plan keeps a limited message history</td></tr>
+              <tr><td>Zoom</td><td>Workplace Pro</td><td class="num">$16 / host / month</td><td>Monthly</td><td>Basic meetings are free with a time limit</td></tr>
+              <tr><td>Google Workspace</td><td>Business Starter</td><td class="num">$7 / seat / month</td><td>Annual commitment</td><td>Monthly billing costs a little more</td></tr>
+              <tr><td>Microsoft 365</td><td>Personal</td><td class="num">$10 / month</td><td>Monthly</td><td>Family plan covers up to six people</td></tr>
+              <tr><td>Dropbox</td><td>Plus</td><td class="num">$12 / month</td><td>Annual billing</td><td>Free tier includes 2 GB</td></tr>
+              <tr><td>Calendly</td><td>Standard</td><td class="num">$10 / seat / month</td><td>Annual billing</td><td>Free plan covers one event type</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g-source-note">Prices vary by country, currency, taxes and promotions, and vendors change them often. Treat the table as a starting point — every price in the calculator is editable, and you should confirm the exact amount in each tool's billing settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Explainer ============ -->
+  <section class="g-section" id="explained">
+    <div class="g-narrow">
+      <h2>The 5-year trap: why $20 a month is never just $20</h2>
+      <p>A ten-dollar or twenty-dollar subscription feels like a rounding error next to rent, software is easy to forget, and free tiers make the first month painless. But small recurring charges compound in two directions at once: the months add up, and prices tend to rise. $20 a month is $240 a year; over five years at today's price it is $1,200, and with a typical 5% yearly increase it is about <strong>$1,326</strong>. Stack six tools together and the five-year number is the price of a used car, not a coffee habit.</p>
+      <p>That is why the calculator shows the <strong>5-year total</strong> next to the monthly figure, and why it lets you set the yearly price rise. SaaS vendors raise list prices regularly — AI plans in particular have been repriced more than once — so assuming 0% growth is the optimistic case, not the realistic one. Set the field to 0% if you want the flat number; the default of 5% shows what the bill looks like if nothing changes but the price list.</p>
+
+      <h2 style="margin-top:1.6em;">Share of revenue: the one ratio to check every quarter</h2>
+      <p>The monthly total alone does not tell you whether a stack is affordable — it depends on what the business earns. A $129 stack is comfortable at $5,000 a month (2.6%) and suffocating at $800 a month (16%). For a one-person service or content business, roughly <strong>3%–7% of revenue</strong> is normal, and keeping the share under 7% leaves margin for the tools that actually move the needle. When the ratio creeps past 7%–12%, look for duplicates and seats nobody uses before cutting anything that produces work.</p>
+      <p>Another way to see the same number: the calculator shows the annual revenue you need just to cover your software at a 20% net margin. On the $129 example that is $7,740 of sales a year — a useful reality check before adding a tool that promises to "save time".</p>
+
+      <h2 style="margin-top:1.6em;">Annual vs monthly billing: welcome savings, with a catch</h2>
+      <p>Most SaaS companies price annual plans about 15%–20% below twelve monthly payments — effectively two months free — because annual billing improves their cash flow and locks in retention. That discount is real money: switching a $20 monthly tool to a $192 annual plan saves $48 a year. The catch is commitment. Annual plans are usually non-refundable or only partly refundable, so only switch for tools you are sure you will still use in twelve months. Enter the yearly price on the row and choose <strong>Yearly</strong> — the calculator divides it by 12 for you.</p>
+      <p>When you are unsure, stay monthly and set a calendar reminder for the renewal date. A monthly plan cancelled in month three costs less than an annual plan you stop using in month three.</p>
+
+      <h2 style="margin-top:1.6em;">How to cut your SaaS bill without losing output</h2>
+      <ul>
+        <li><strong>Run the 30-day test.</strong> If you have not opened a tool in the last 30 days, cancel it — you can almost always resubscribe for a month when a real project needs it.</li>
+        <li><strong>Downgrade before cancelling.</strong> Most tools have a free or cheaper tier that covers 80% of what a solo business uses: one event type in Calendly, a personal Notion workspace, free Zoom's time limit.</li>
+        <li><strong>Find duplicates.</strong> Two design tools, two note apps, two AI chats and two cloud drives are common. Pick one of each and export the rest.</li>
+        <li><strong>Check seats.</strong> Per-seat tools bill for every seat, including the intern who left and the second workspace you opened for testing.</li>
+        <li><strong>Switch keepers to annual.</strong> Do it only for tools that passed the 30-day test and that you would renew at any price.</li>
+        <li><strong>Replace recurring with one-time.</strong> For simple jobs (invoicing, a single spreadsheet, a static template) a one-time purchase often beats a subscription that never ends.</li>
+        <li><strong>Set a software budget as a share of revenue.</strong> Pick a ceiling — for example 5% of monthly revenue — and check the stack against it at the start of each quarter and before every annual renewal.</li>
+      </ul>
+
+      <blockquote>
+        <p><strong>Rule of thumb:</strong> every dollar cancelled is a dollar of profit before tax, because software is an operating expense. If you deduct subscriptions as business expenses, your tax bill also falls, so the after-tax gain is the saving × (1 − your effective tax rate). The calculator shows the pre-tax figure — still the right number to compare against the tool's value.</p>
+      </blockquote>
+
+      <div class="g-cta-inline">
+        <p><strong>Want your cash flow, quarterly tax and invoices in one workbook?</strong> Solopreneur Money OS is an English Excel system built for solo businesses.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=webtool&amp;utm_medium=global&amp;utm_campaign=money-os" target="_blank" rel="noopener">See Solopreneur Money OS →</a>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="g-faq">
+        <details>
+          <summary>How do I calculate my total monthly SaaS cost?</summary>
+          <div class="faq-body"><p>Add every monthly plan at face value, divide the price of each annual plan by 12, then add them together. In the example stack — ChatGPT Plus $20, Notion Plus $10, Canva Pro $15, Adobe Creative Cloud $60, Slack Pro $8 and Zoom Pro $16 — the monthly total is $129, which is $1,548 a year.</p></div>
+        </details>
+        <details>
+          <summary>What percentage of revenue should a small business spend on software?</summary>
+          <div class="faq-body"><p>For one-person service, content and freelance businesses, roughly 3%–7% of revenue is typical and anything under 7% is healthy. Above about 12% is worth a hard look at duplicates and unused seats. Product businesses that sell software or digital assets often spend more because the tools are part of what they sell.</p></div>
+        </details>
+        <details>
+          <summary>How much does a $20 a month subscription cost over 5 years?</summary>
+          <div class="faq-body"><p>$20 a month is $240 a year and $1,200 over five years at today's price. With a 5% yearly price increase it compounds to about $1,326.15 — $126.15 more than the flat calculation, because each year's increase builds on the last.</p></div>
+        </details>
+        <details>
+          <summary>Is it cheaper to pay annually for SaaS?</summary>
+          <div class="faq-body"><p>Most tools discount annual billing by about 15%–20% — roughly two months free — because it improves their cash flow and retention. It is only a saving if you are confident you will keep the tool for the full year; otherwise a monthly plan you can cancel sooner is cheaper. Select Yearly on a row and enter the annual price to compare.</p></div>
+        </details>
+        <details>
+          <summary>Does cancelling a subscription increase profit by the full amount?</summary>
+          <div class="faq-body"><p>Before tax, yes: software is an operating expense, so every dollar you stop paying adds a dollar to profit. If you deduct the subscription as a business expense, your tax bill also falls, so the after-tax gain is the saving × (1 − your effective tax rate). The calculator shows the pre-tax figure.</p></div>
+        </details>
+        <details>
+          <summary>Should I include annual plans and per-seat tools?</summary>
+          <div class="faq-body"><p>Yes. Enter an annual plan's price and pick Yearly — the calculator divides it by 12 so everything is compared on a monthly basis. For per-seat tools such as Slack or Google Workspace, enter the total amount your card is charged each billing cycle (price × seats).</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Free tools ============ -->
+  <section class="g-section" id="tools">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Free tools for solo businesses</h2>
+      </div>
+      <div class="g-cards">
+        <a class="g-card" href="etsy-fee-calculator.html">
+          <span class="tag">Sellers · Fees &amp; profit</span>
+          <h3>Etsy, PayPal, Stripe &amp; Gumroad Fee Calculator</h3>
+          <p>See what each platform keeps after fees and payment processing — and compare net profit and break-even price.</p>
+          <span class="go">Open the Etsy Fee Calculator →</span>
+        </a>
+        <a class="g-card" href="freelance-rate-calculator.html">
+          <span class="tag">Freelancers · Pricing</span>
+          <h3>Freelance Hourly &amp; Project Rate Calculator</h3>
+          <p>Turn a target take-home income, tax rate, expenses and billable utilization into your minimum hourly rate, day rate and retainer.</p>
+          <span class="go">Open the Freelance Rate Calculator →</span>
+        </a>
+        <a class="g-card" href="margin-calculator.html">
+          <span class="tag">Creators · Profit</span>
+          <h3>Creator &amp; Seller Profit / Fee Calculator</h3>
+          <p>Net profit per sale after platform fees and VAT/GST — plus the price you need for a target profit.</p>
+          <span class="go">Open the Profit Calculator →</span>
+        </a>
+        <a class="g-card" href="invoice-generator.html">
+          <span class="tag">Freelancers · Invoicing</span>
+          <h3>Free Freelancer Invoice Generator</h3>
+          <p>Create a clean, numbered invoice in your browser with tax, due date and line items — then print or save it as a PDF.</p>
+          <span class="go">Open the Invoice Generator →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Guides ============ -->
+  <section class="g-section" id="guides">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>Guides to read next</h2>
+      </div>
+      <div class="g-cards">
+        <a class="g-card" href="guides/digital-product-pricing-strategy.html">
+          <span class="tag">Pricing · 10 min read</span>
+          <h3>Digital Product Pricing Strategy: Fees, Tax &amp; Profit for Creators</h3>
+          <p>How to set prices that survive platform fees and VAT/GST, the reverse pricing formula and a pricing checklist.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/how-to-set-freelance-rates.html">
+          <span class="tag">Freelancing · 10 min read</span>
+          <h3>How to Set Freelance Rates: Utilization, Tax Buffer &amp; Project Pricing</h3>
+          <p>The five numbers behind every rate, the formula, hourly versus project pricing, retainers and a quoting checklist.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/self-employed-quarterly-tax-guide.html">
+          <span class="tag">Tax planning · 10 min read</span>
+          <h3>Self-Employed Quarterly Tax Guide: Estimated Taxes, Due Dates &amp; Cash Flow</h3>
+          <p>Who pays quarterly tax, 2027 due dates in the US, UK, Australia and Canada, and a cash-flow routine that keeps the money ready.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="g-card" href="guides/freelancer-invoice-tax-checklist.html">
+          <span class="tag">Freelancing · Checklist</span>
+          <h3>Freelancer Invoice &amp; Tax Checklist: What to Put on Every Invoice</h3>
+          <p>The fields a compliant invoice needs, numbering and record-keeping habits, and a simple quarterly tax set-aside routine.</p>
+          <span class="go">Read the checklist →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Promo ============ -->
+  <section class="g-section" aria-label="HYJ Studio digital products">
+    <div class="g-wrap">
+      <div class="g-promo">
+        <div>
+          <h2>Know every number that leaves your business</h2>
+          <p><strong>Solopreneur Money OS</strong> is an English Excel system for solo businesses: cash-flow tracking, quarterly tax planning and invoice templates in one file. The complete bundle adds the pricing and client worksheets.</p>
+          <a class="g-btn g-btn-amber" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=hyjstudio-global&amp;utm_medium=promo&amp;utm_campaign=money-os" target="_blank" rel="noopener">Solopreneur Money OS — $15 →</a>
+          <a class="g-btn g-btn-ghost" href="https://hyjkim.gumroad.com/l/2027-complete-solopreneur-bundle?utm_source=hyjstudio-global&amp;utm_medium=promo&amp;utm_campaign=bundle" target="_blank" rel="noopener">Complete Bundle — $24 →</a>
+        </div>
+        <div>
+          <ul>
+            <li>7-sheet Excel + 19-page guide</li>
+            <li>Cash flow · quarterly tax · invoices</li>
+            <li><a href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=hyjstudio-global&amp;utm_medium=promo&amp;utm_campaign=free-kit" target="_blank" rel="noopener">Free Starter Kit ($0+) →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ More from HYJ Studio ============ -->
+  <section class="g-section" id="more" aria-label="More from HYJ Studio">
+    <div class="g-wrap">
+      <div class="g-section-head">
+        <h2>More from HYJ Studio</h2>
+      </div>
+      <div class="g-cards">
+        <a class="g-card" href="https://hyjkim00.github.io/links/?utm_source=hyjstudio-global&amp;utm_medium=card&amp;utm_campaign=links" target="_blank" rel="noopener">
+          <span class="tag">Link hub · MoneyNote</span>
+          <h3>All MoneyNote links in one place</h3>
+          <p>Free calculators, the Kindle playbook, Gumroad templates, the free starter kit and social channels — at hyjkim00.github.io/links/.</p>
+          <span class="go">Open the link page →</span>
+        </a>
+        <a class="g-card" href="https://www.amazon.com/dp/B0HX1HS2DR" target="_blank" rel="noopener">
+          <span class="tag">Amazon Kindle · Book 1</span>
+          <h3>The Solopreneur's AI Assistant Playbook ($6.99)</h3>
+          <p>Book 1 on Amazon Kindle: 40+ practical AI workflows for solo businesses — writing, admin, marketing and planning, ready to copy and use.</p>
+          <span class="go">View on Amazon →</span>
+        </a>
+        <a class="g-card" href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=hyjstudio-global&amp;utm_medium=card&amp;utm_campaign=free-kit" target="_blank" rel="noopener">
+          <span class="tag">Gumroad · Free ($0+)</span>
+          <h3>Free Starter Kit ($0+)</h3>
+          <p>A 2027 planner sample, 10 ready-to-use AI prompts and a tax mini-tracker — name your price from $0 and download instantly.</p>
+          <span class="go">Get the free starter kit →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee, pricing, subscription and invoicing tools for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="margin-calculator.html">Creator Profit Calculator</a>
+        <a href="etsy-fee-calculator.html">Etsy &amp; Marketplace Fee Calculator</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate Calculator</a>
+        <a href="subscription-cost-calculator.html">SaaS &amp; Subscription Cost Calculator</a>
+        <a href="invoice-generator.html">Free Invoice Generator</a>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+        <a href="guides/self-employed-quarterly-tax-guide.html">Self-Employed Quarterly Tax Guide</a>
+        <a href="guides/digital-product-pricing-strategy.html">Digital Product Pricing Strategy</a>
+        <a href="guides/etsy-vs-gumroad-fees-2026.html">Etsy vs Gumroad Fees 2026</a>
+        <a href="guides/how-to-set-freelance-rates.html">How to Set Freelance Rates</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../index.html">🇰🇷 Korean VAT Calculator</a>
+        <a href="mailto:hyj.kim00@gmail.com">hyj.kim00@gmail.com</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free calculators only. Nothing on this site is tax, legal or financial advice, and prices and rates may change. Confirm your subscriptions and obligations with the vendor, your local tax authority or a qualified adviser. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/global.js"></script>
+</body>
+</html>

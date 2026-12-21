@@ -326,6 +326,112 @@
   }
 
   /* ============================================================
+     SaaS / subscription cost — pure functions
+     ============================================================ */
+
+  var SUBSCRIPTION_PRESETS = [
+    { id: 'chatgpt', name: 'ChatGPT Plus', cost: 20, cycle: 'monthly' },
+    { id: 'notion', name: 'Notion Plus', cost: 10, cycle: 'monthly' },
+    { id: 'canva', name: 'Canva Pro', cost: 15, cycle: 'monthly' },
+    { id: 'adobe', name: 'Adobe Creative Cloud', cost: 60, cycle: 'monthly' },
+    { id: 'slack', name: 'Slack Pro', cost: 8, cycle: 'monthly' },
+    { id: 'zoom', name: 'Zoom Pro', cost: 16, cycle: 'monthly' },
+    { id: 'google', name: 'Google Workspace', cost: 7, cycle: 'monthly' },
+    { id: 'm365', name: 'Microsoft 365', cost: 10, cycle: 'monthly' },
+    { id: 'dropbox', name: 'Dropbox Plus', cost: 12, cycle: 'monthly' },
+    { id: 'calendly', name: 'Calendly Standard', cost: 10, cycle: 'monthly' },
+    { id: 'midjourney', name: 'Midjourney Basic', cost: 10, cycle: 'monthly' },
+    { id: 'elevenlabs', name: 'ElevenLabs Starter', cost: 5, cycle: 'monthly' }
+  ];
+
+  function subscriptionShareBand(sharePct) {
+    if (sharePct === null || sharePct === undefined) { return null; }
+    var s = Number(sharePct) || 0;
+    if (s < 7) { return 'healthy'; }
+    if (s <= 12) { return 'watch'; }
+    return 'heavy';
+  }
+
+  function calcSubscriptions(input) {
+    var i = input || {};
+    var items = Array.isArray(i.items) ? i.items : [];
+    var revenue = toNumber(i.revenue);
+    var growthPct = clampPct(i.growthPct);
+    var g = growthPct / 100;
+
+    var lines = [];
+    var monthlyTotal = 0;
+    var cancelMonthly = 0;
+    var cancelCount = 0;
+    var activeCount = 0;
+    var k;
+
+    for (k = 0; k < items.length; k++) {
+      var it = items[k] || {};
+      var cost = toNumber(it.cost);
+      var cycle = it.cycle === 'yearly' ? 'yearly' : 'monthly';
+      var monthly = cycle === 'yearly' ? cost / 12 : cost;
+      var cancel = it.cancel === true || it.cancel === 'true' || it.cancel === 'yes';
+      var name = String(it.name === undefined || it.name === null ? '' : it.name).trim();
+      if (monthly > 0) { activeCount++; }
+      lines.push({ name: name, cost: cost, cycle: cycle, monthly: monthly, annual: monthly * 12, cancel: cancel });
+      monthlyTotal += monthly;
+      if (cancel && monthly > 0) { cancelMonthly += monthly; cancelCount++; }
+    }
+
+    monthlyTotal = roundTo(monthlyTotal, 2);
+    cancelMonthly = roundTo(cancelMonthly, 2);
+
+    var annualTotal = roundTo(monthlyTotal * 12, 2);
+    var fiveYearFlat = roundTo(annualTotal * 5, 2);
+    var fiveYear = 0;
+    for (k = 0; k < 5; k++) { fiveYear += annualTotal * Math.pow(1 + g, k); }
+    fiveYear = roundTo(fiveYear, 2);
+
+    var cancelAnnual = roundTo(cancelMonthly * 12, 2);
+    var cancelFiveYearFlat = roundTo(cancelAnnual * 5, 2);
+    var cancelFiveYear = 0;
+    for (k = 0; k < 5; k++) { cancelFiveYear += cancelAnnual * Math.pow(1 + g, k); }
+    cancelFiveYear = roundTo(cancelFiveYear, 2);
+
+    var newMonthly = roundTo(Math.max(0, monthlyTotal - cancelMonthly), 2);
+    var newAnnual = roundTo(newMonthly * 12, 2);
+
+    var revenueSharePct = revenue > 0 ? roundTo(monthlyTotal / revenue * 100, 2) : null;
+    var newRevenueSharePct = revenue > 0 ? roundTo(newMonthly / revenue * 100, 2) : null;
+
+    var coverageAnnual = roundTo(annualTotal / 0.20, 2);
+    var perDay = roundTo(annualTotal / 365, 2);
+    var perWorkDay = roundTo(annualTotal / 260, 2);
+    var perWeek = roundTo(annualTotal / 52, 2);
+
+    for (k = 0; k < lines.length; k++) {
+      lines[k].monthly = roundTo(lines[k].monthly, 2);
+      lines[k].annual = roundTo(lines[k].annual, 2);
+      lines[k].sharePct = monthlyTotal > 0 ? lines[k].monthly / monthlyTotal * 100 : 0;
+    }
+    var sorted = lines.slice().sort(function (a, b) {
+      if (b.monthly !== a.monthly) { return b.monthly - a.monthly; }
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+
+    return {
+      count: activeCount,
+      monthlyTotal: monthlyTotal, annualTotal: annualTotal,
+      fiveYearFlat: fiveYearFlat, fiveYear: fiveYear, growthPct: growthPct,
+      growthExtra: roundTo(fiveYear - fiveYearFlat, 2),
+      cancelCount: cancelCount, cancelMonthly: cancelMonthly, cancelAnnual: cancelAnnual,
+      cancelFiveYearFlat: cancelFiveYearFlat, cancelFiveYear: cancelFiveYear,
+      newMonthly: newMonthly, newAnnual: newAnnual,
+      newFiveYear: roundTo(Math.max(0, fiveYear - cancelFiveYear), 2),
+      revenue: revenue, revenueSharePct: revenueSharePct, newRevenueSharePct: newRevenueSharePct,
+      coverageAnnual: coverageAnnual, perDay: perDay, perWorkDay: perWorkDay, perWeek: perWeek,
+      lines: lines, sorted: sorted, topSpenders: sorted.slice(0, 3),
+      isEmpty: activeCount === 0
+    };
+  }
+
+  /* ============================================================
      Invoice generator — pure functions
      ============================================================ */
 
@@ -387,6 +493,8 @@
     calcMarketplaceFee: calcMarketplaceFee, compareMarketplaces: compareMarketplaces,
     MARKETPLACE_PRESETS: MARKETPLACE_PRESETS, marketplacePreset: marketplacePreset,
     calcFreelanceRate: calcFreelanceRate,
+    calcSubscriptions: calcSubscriptions, SUBSCRIPTION_PRESETS: SUBSCRIPTION_PRESETS,
+    subscriptionShareBand: subscriptionShareBand,
     calcInvoice: calcInvoice, formatDateDisplay: formatDateDisplay, formatQty: formatQty,
     INVOICE_CURRENCIES: INVOICE_CURRENCIES, TAX_LABELS: TAX_LABELS
   };
@@ -1714,12 +1822,350 @@
     render();
   }
 
+  /* ============================================================
+     SaaS / subscription cost calculator UI
+     ============================================================ */
+
+  var SUB_STORAGE = 'hyjstudio.global.subcost.v1';
+
+  function subPreset(id) {
+    for (var i = 0; i < SUBSCRIPTION_PRESETS.length; i++) {
+      if (SUBSCRIPTION_PRESETS[i].id === id) { return SUBSCRIPTION_PRESETS[i]; }
+    }
+    return null;
+  }
+
+  function initSubscriptionCalc() {
+    var rootEl = $('sub-calc');
+    if (!rootEl) { return; }
+
+    function exampleItems() {
+      return [
+        { name: 'ChatGPT Plus', cost: '20', cycle: 'monthly', cancel: false },
+        { name: 'Notion Plus', cost: '10', cycle: 'monthly', cancel: false },
+        { name: 'Canva Pro', cost: '15', cycle: 'monthly', cancel: false },
+        { name: 'Adobe Creative Cloud', cost: '60', cycle: 'monthly', cancel: false },
+        { name: 'Slack Pro', cost: '8', cycle: 'monthly', cancel: false },
+        { name: 'Zoom Pro', cost: '16', cycle: 'monthly', cancel: false }
+      ];
+    }
+
+    function defaultState() {
+      return { currency: 'USD', revenue: '5000', growth: '5', items: exampleItems() };
+    }
+
+    var state = defaultState();
+    var itemsBox = $('sub-items');
+
+    function save() {
+      try { localStorage.setItem(SUB_STORAGE, JSON.stringify(state)); } catch (err) { /* ignore */ }
+    }
+
+    function readTopInputs() {
+      state.currency = $('sub-currency') ? $('sub-currency').value : state.currency;
+      state.revenue = $('sub-revenue') ? $('sub-revenue').value : state.revenue;
+      state.growth = $('sub-growth') ? $('sub-growth').value : state.growth;
+    }
+
+    function syncFields() {
+      if ($('sub-currency')) { $('sub-currency').value = state.currency; }
+      if ($('sub-revenue')) { $('sub-revenue').value = state.revenue; }
+      if ($('sub-growth')) { $('sub-growth').value = state.growth; }
+    }
+
+    function renderRows() {
+      if (!itemsBox) { return; }
+      var currency = CURRENCIES.indexOf(state.currency) >= 0 ? state.currency : 'USD';
+      var html = '';
+      if (!state.items.length) {
+        itemsBox.innerHTML = '<p class="sub-empty">No subscriptions yet — tap a preset above or add a custom tool below.</p>';
+        return;
+      }
+      html += '<div class="sub-row sub-row-head" aria-hidden="true"><span>Cut</span><span>Tool or plan</span><span>Price (' + esc(currency) + ')</span><span>Billed</span><span></span></div>';
+      for (var k = 0; k < state.items.length; k++) {
+        var it = state.items[k];
+        var isCancel = !!it.cancel;
+        var nm = it.name || ('Subscription ' + (k + 1));
+        html += '<div class="sub-row' + (isCancel ? ' is-cancelled' : '') + '" data-row="' + k + '">' +
+          '<input class="sub-check" type="checkbox" data-field="cancel" ' + (isCancel ? 'checked ' : '') + 'aria-label="Mark ' + escAttr(nm) + ' to cancel" title="Tick to see the saving if you cancel">' +
+          '<input class="sub-name" type="text" data-field="name" autocomplete="off" aria-label="Subscription ' + (k + 1) + ' name" placeholder="Tool name" value="' + escAttr(it.name) + '">' +
+          '<input class="sub-cost" type="text" inputmode="decimal" data-field="cost" autocomplete="off" aria-label="Subscription ' + (k + 1) + ' price" placeholder="0" value="' + escAttr(it.cost) + '">' +
+          '<select class="sub-cycle" data-field="cycle" aria-label="Subscription ' + (k + 1) + ' billing cycle">' +
+            '<option value="monthly"' + (it.cycle !== 'yearly' ? ' selected' : '') + '>Monthly</option>' +
+            '<option value="yearly"' + (it.cycle === 'yearly' ? ' selected' : '') + '>Yearly</option>' +
+          '</select>' +
+          '<button class="sub-remove" type="button" data-remove="' + k + '" aria-label="Remove subscription ' + (k + 1) + '" title="Remove subscription">×</button>' +
+          '</div>';
+      }
+      itemsBox.innerHTML = html;
+    }
+
+    function addPreset(p) {
+      var existing = -1;
+      for (var k = 0; k < state.items.length; k++) {
+        if (String(state.items[k].name || '').trim().toLowerCase() === p.name.toLowerCase()) { existing = k; break; }
+      }
+      if (existing >= 0) {
+        var row = itemsBox ? itemsBox.querySelector('[data-row="' + existing + '"]') : null;
+        if (row && row.classList) {
+          row.classList.add('is-flash');
+          setTimeout(function () { row.classList.remove('is-flash'); }, 900);
+        }
+        return;
+      }
+      if (state.items.length >= 40) { return; }
+      state.items.push({ name: p.name, cost: String(p.cost), cycle: p.cycle, cancel: false });
+      renderRows();
+      render();
+    }
+
+    function render() {
+      readTopInputs();
+      var currency = CURRENCIES.indexOf(state.currency) >= 0 ? state.currency : 'USD';
+      if ($('sub-currency-tag')) { $('sub-currency-tag').textContent = currency; }
+      var r = calcSubscriptions({ items: state.items, revenue: state.revenue, growthPct: state.growth });
+      if ($('sub-count')) { $('sub-count').textContent = String(r.count); }
+
+      var box = $('sub-result');
+      if (box) {
+        var band = subscriptionShareBand(r.revenueSharePct);
+        var badgeTone = band === 'healthy' ? ' is-green' : (band === 'watch' ? ' is-amber' : (band === 'heavy' ? ' is-red' : ''));
+        var html = '';
+        html += '<span class="g-result-badge' + badgeTone + '">Monthly subscription cost</span>';
+        html += '<p class="g-result-label">Total software cost per month</p>';
+        html += '<p class="g-result-amount">' + esc(money(r.monthlyTotal, currency)) + '</p>';
+        html += '<p class="g-result-sub">' + (r.isEmpty
+          ? 'Add your first subscription to see your monthly, annual and 5-year totals.'
+          : esc(money(r.annualTotal, currency)) + ' a year across ' + r.count + ' tool' + (r.count === 1 ? '' : 's') +
+            (band !== null ? ' · ' + esc(pctLabel(r.revenueSharePct)) + ' of your ' + esc(money(r.revenue, currency)) + ' monthly revenue' : '')) + '</p>';
+
+        html += '<ul class="g-breakdown">';
+        html += '<li><span class="k">Annual total <small>' + esc(money(r.monthlyTotal, currency)) + ' × 12 months</small></span><span class="v">' + esc(money(r.annualTotal, currency)) + '</span></li>';
+        html += '<li><span class="k">5-year total at today\'s prices <small>annual cost × 5 years</small></span><span class="v">' + esc(money(r.fiveYearFlat, currency)) + '</span></li>';
+        html += '<li><span class="k">5-year total with ' + esc(pctLabel(r.growthPct)) + ' yearly price rises <small>' + (r.growthPct > 0 ? 'compounded · ' + esc(money(r.growthExtra, currency)) + ' more than flat prices' : 'no price growth assumed') + '</small></span><span class="v">' + esc(money(r.fiveYear, currency)) + '</span></li>';
+        if (r.revenueSharePct !== null) {
+          html += '<li><span class="k">Share of monthly revenue <small>' + esc(pctLabel(r.revenueSharePct)) + ' of ' + esc(money(r.revenue, currency)) + ' a month</small></span><span class="v">' + esc(pctLabel(r.revenueSharePct)) + '</span></li>';
+          html += '<li><span class="k">Revenue needed to cover it <small>at a 20% net margin, per year</small></span><span class="v">' + esc(money(r.coverageAnnual, currency)) + '</span></li>';
+        }
+        html += '<li><span class="k">Cost per working day <small>annual ÷ 260 working days</small></span><span class="v">' + esc(money(r.perWorkDay, currency)) + '</span></li>';
+        html += '<li class="total"><span class="k">5-year projected cost</span><span class="v">' + esc(money(r.fiveYear, currency)) + '</span></li>';
+        html += '</ul>';
+
+        html += '<div class="g-stat-row">';
+        html += '<div class="g-stat"><span class="label">Monthly</span><span class="value">' + esc(money(r.monthlyTotal, currency)) + '</span><span class="sub">' + r.count + ' tool' + (r.count === 1 ? '' : 's') + '</span></div>';
+        html += '<div class="g-stat"><span class="label">Annual</span><span class="value">' + esc(money(r.annualTotal, currency)) + '</span><span class="sub">' + esc(money(r.perWeek, currency)) + ' / week</span></div>';
+        html += '<div class="g-stat"><span class="label">5-year total</span><span class="value">' + esc(money(r.fiveYear, currency)) + '</span><span class="sub">' + (r.growthPct > 0 ? 'with ' + esc(pctLabel(r.growthPct)) + ' yearly rises' : 'at today\'s prices') + '</span></div>';
+        html += '</div>';
+
+        if (band === 'healthy') {
+          html += '<div class="g-callout is-green"><strong>' + esc(pctLabel(r.revenueSharePct)) + ' of monthly revenue — healthy.</strong> Most solo businesses spend under 7% of revenue on software. You have room to keep the tools that earn their keep, but check the list for anything you have not opened in 30 days.</div>';
+        } else if (band === 'watch') {
+          html += '<div class="g-callout is-amber"><strong>' + esc(pctLabel(r.revenueSharePct)) + ' of monthly revenue — worth a review.</strong> Above about 7% is where subscriptions start to crowd out profit. Tick the tools you could live without on the left to see what cancelling gives back.</div>';
+        } else if (band === 'heavy') {
+          html += '<div class="g-callout is-red"><strong>' + esc(pctLabel(r.revenueSharePct)) + ' of monthly revenue — heavy.</strong> Software is taking a large slice of every sale. Cancel duplicates, downgrade to free tiers and switch to annual billing where you are sure you will stay.</div>';
+        }
+
+        if (r.cancelCount > 0) {
+          var names = [];
+          for (var s = 0; s < r.sorted.length; s++) {
+            if (r.sorted[s].cancel && r.sorted[s].monthly > 0) { names.push(r.sorted[s].name || 'Unnamed tool'); }
+          }
+          html += '<div class="g-callout is-green"><strong>Cancel ' + r.cancelCount + ' tool' + (r.cancelCount === 1 ? '' : 's') + ' → +' + esc(money(r.cancelAnnual, currency)) + ' to profit per year.</strong> ' +
+            'Cutting ' + esc(names.join(', ')) + ' saves ' + esc(money(r.cancelMonthly, currency)) + ' a month · ' + esc(money(r.cancelAnnual, currency)) + ' a year · ' + esc(money(r.cancelFiveYear, currency)) + ' over 5 years with price rises. ' +
+            'Your bill drops to ' + esc(money(r.newMonthly, currency)) + ' a month' +
+            (r.newRevenueSharePct !== null ? ' (' + esc(pctLabel(r.newRevenueSharePct)) + ' of revenue)' : '') +
+            '. Subscriptions are a business expense, so the saving flows straight to profit before tax.</div>';
+        }
+
+        if (r.count >= 2) {
+          var itemsTxt = [];
+          for (var t2 = 0; t2 < r.topSpenders.length; t2++) {
+            var sp = r.topSpenders[t2];
+            itemsTxt.push((sp.name || 'Unnamed') + ' ' + money(sp.monthly, currency) + '/mo (' + pctLabel(Math.round(sp.sharePct * 10) / 10) + ')');
+          }
+          html += '<div class="g-callout"><strong>Where the money goes:</strong> ' + esc(itemsTxt.join(' · ')) + '.</div>';
+        }
+
+        html += '<div class="g-callout">Monthly total = sum of monthly prices + annual prices ÷ 12. 5-year total = annual cost × (1 + (1+g) + (1+g)² + (1+g)³ + (1+g)⁴), where g is the yearly price rise. Everything is calculated in your browser — nothing is sent to a server.</div>';
+
+        box.innerHTML = html;
+      }
+      save();
+    }
+
+    var chips = rootEl.querySelectorAll('[data-preset]');
+    for (var c = 0; c < chips.length; c++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var p = subPreset(btn.getAttribute('data-preset'));
+          if (p) { addPreset(p); }
+        });
+      })(chips[c]);
+    }
+
+    if (itemsBox) {
+      itemsBox.addEventListener('input', function (e) {
+        var t = e.target;
+        var field = t && t.getAttribute ? t.getAttribute('data-field') : null;
+        if (field !== 'name' && field !== 'cost') { return; }
+        var rowEl = t.closest ? t.closest('[data-row]') : null;
+        if (!rowEl) { return; }
+        var idx = Number(rowEl.getAttribute('data-row'));
+        if (!state.items[idx]) { return; }
+        if (field === 'cost') {
+          var clean = String(t.value || '').replace(/[^0-9.]/g, '');
+          var parts = clean.split('.');
+          if (parts.length > 2) { clean = parts[0] + '.' + parts.slice(1).join(''); }
+          if (clean !== t.value) { t.value = clean; }
+          state.items[idx].cost = clean;
+        } else {
+          state.items[idx].name = t.value;
+        }
+        render();
+      });
+
+      itemsBox.addEventListener('change', function (e) {
+        var t = e.target;
+        var field = t && t.getAttribute ? t.getAttribute('data-field') : null;
+        if (field !== 'cancel' && field !== 'cycle') { return; }
+        var rowEl = t.closest ? t.closest('[data-row]') : null;
+        if (!rowEl) { return; }
+        var idx = Number(rowEl.getAttribute('data-row'));
+        if (!state.items[idx]) { return; }
+        if (field === 'cancel') {
+          state.items[idx].cancel = !!t.checked;
+          if (rowEl.classList) { rowEl.classList.toggle('is-cancelled', !!t.checked); }
+        } else {
+          state.items[idx].cycle = t.value === 'yearly' ? 'yearly' : 'monthly';
+        }
+        render();
+      });
+
+      itemsBox.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-remove]') : null;
+        if (!btn) { return; }
+        var idx = Number(btn.getAttribute('data-remove'));
+        if (isNaN(idx) || !state.items[idx]) { return; }
+        state.items.splice(idx, 1);
+        renderRows();
+        render();
+      });
+    }
+
+    ['sub-revenue', 'sub-growth'].forEach(function (id) {
+      var el = $(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          var v = String(el.value).replace(/[^0-9.]/g, '');
+          if (v !== el.value) { el.value = v; }
+          render();
+        });
+      }
+    });
+    var curEl = $('sub-currency');
+    if (curEl) {
+      curEl.addEventListener('change', function () {
+        state.currency = curEl.value;
+        renderRows();
+        render();
+      });
+    }
+
+    var addBtn = $('sub-add');
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        if (state.items.length >= 40) { return; }
+        state.items.push({ name: '', cost: '', cycle: 'monthly', cancel: false });
+        renderRows();
+        render();
+        if (itemsBox) {
+          var rows = itemsBox.querySelectorAll('[data-row]');
+          var last = rows[rows.length - 1];
+          var inp = last ? last.querySelector('[data-field="name"]') : null;
+          if (inp) { inp.focus(); }
+        }
+      });
+    }
+
+    var exBtn = $('sub-example');
+    if (exBtn) {
+      exBtn.addEventListener('click', function () {
+        state = defaultState();
+        syncFields();
+        renderRows();
+        render();
+      });
+    }
+
+    var copyBtn = $('sub-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        readTopInputs();
+        var currency = CURRENCIES.indexOf(state.currency) >= 0 ? state.currency : 'USD';
+        var r = calcSubscriptions({ items: state.items, revenue: state.revenue, growthPct: state.growth });
+        var lines = [
+          '[HYJ Studio] SaaS & subscription cost calculation',
+          '- Subscriptions: ' + r.count,
+          '- Monthly total: ' + money(r.monthlyTotal, currency),
+          '- Annual total: ' + money(r.annualTotal, currency),
+          '- 5-year total (today\'s prices): ' + money(r.fiveYearFlat, currency),
+          '- 5-year total (' + pctLabel(r.growthPct) + ' yearly price rises): ' + money(r.fiveYear, currency),
+          r.revenueSharePct !== null ? '- Share of monthly revenue: ' + pctLabel(r.revenueSharePct) + ' of ' + money(r.revenue, currency) : null,
+          r.cancelCount > 0 ? '- Cancel ' + r.cancelCount + ' tools: save ' + money(r.cancelMonthly, currency) + '/mo = ' + money(r.cancelAnnual, currency) + '/yr = ' + money(r.cancelFiveYear, currency) + ' over 5 years (new bill ' + money(r.newMonthly, currency) + '/mo)' : null,
+          'Estimates only — confirm current prices in each tool\'s billing settings.'
+        ].filter(function (x) { return x !== null; });
+        copyText(lines.join('\n'), copyBtn);
+      });
+    }
+
+    var resetBtn = $('sub-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state = { currency: 'USD', revenue: '', growth: '5', items: [] };
+        syncFields();
+        renderRows();
+        render();
+      });
+    }
+
+    try {
+      var raw = localStorage.getItem(SUB_STORAGE);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          var restored = defaultState();
+          restored.currency = CURRENCIES.indexOf(saved.currency) >= 0 ? saved.currency : 'USD';
+          restored.revenue = saved.revenue === undefined || saved.revenue === null ? '' : String(saved.revenue);
+          restored.growth = saved.growth === undefined || saved.growth === null ? '5' : String(saved.growth);
+          restored.items = [];
+          if (Array.isArray(saved.items)) {
+            for (var j = 0; j < saved.items.length && j < 40; j++) {
+              var si = saved.items[j] || {};
+              restored.items.push({
+                name: si.name === undefined || si.name === null ? '' : String(si.name),
+                cost: si.cost === undefined || si.cost === null ? '' : String(si.cost),
+                cycle: si.cycle === 'yearly' ? 'yearly' : 'monthly',
+                cancel: si.cancel === true || si.cancel === 'true'
+              });
+            }
+          }
+          state = restored;
+        }
+      }
+    } catch (err) { /* ignore */ }
+
+    syncFields();
+    renderRows();
+    render();
+  }
+
   function init() {
     initTheme();
     initVatCalc();
     initMarginCalc();
     initMarketplaceCalc();
     initFreelanceCalc();
+    initSubscriptionCalc();
     initInvoiceGenerator();
   }
 

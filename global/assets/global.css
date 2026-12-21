@@ -521,3 +521,49 @@ a.g-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-
     background: #fff !important; color: #0b1424 !important;
   }
 }
+
+/* ---------- Subscription cost calculator ---------- */
+.sub-rows { display: grid; gap: 6px; margin-bottom: 10px; }
+.sub-row {
+  display: grid; align-items: center; gap: 6px;
+  grid-template-columns: 30px minmax(0, 1.45fr) 86px 94px 30px;
+  grid-template-areas: "check name cost cycle remove";
+}
+.sub-row-head { font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 0 2px; }
+.sub-row-head span:nth-child(3) { text-align: right; }
+.sub-row input[type="text"], .sub-row select {
+  width: 100%; min-width: 0; font: inherit; font-size: .9rem; padding: 9px 10px;
+  color: var(--text); background: var(--surface); border: 1.5px solid var(--line); border-radius: 9px;
+}
+.sub-row input[type="text"]:hover, .sub-row select:hover { border-color: var(--line-strong); }
+.sub-row input[type="text"]:focus, .sub-row select:focus {
+  outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+.sub-row .sub-cost { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sub-row select.sub-cycle { padding: 9px 6px; font-size: .84rem; }
+.sub-check { grid-area: check; width: 18px; height: 18px; accent-color: var(--green); justify-self: center; cursor: pointer; }
+.sub-name { grid-area: name; }
+.sub-cost { grid-area: cost; }
+.sub-cycle { grid-area: cycle; }
+.sub-remove {
+  grid-area: remove; appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface);
+  color: var(--muted); width: 30px; height: 30px; border-radius: 8px; font-size: 1.05rem; line-height: 1; padding: 0;
+}
+.sub-remove:hover { color: var(--red); border-color: color-mix(in srgb, var(--red) 45%, var(--line)); background: var(--red-soft); }
+.sub-row.is-cancelled .sub-name, .sub-row.is-cancelled .sub-cost, .sub-row.is-cancelled .sub-cycle { opacity: .5; text-decoration: line-through; }
+.sub-row.is-flash { animation: sub-flash .9s ease; }
+@keyframes sub-flash { 0%, 100% { background: transparent; } 30% { background: var(--amber-soft); } }
+.sub-empty { margin: 0 0 8px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); font-size: .88rem; text-align: center; }
+@media (max-width: 560px) {
+  .sub-row-head { display: none; }
+  .sub-row {
+    grid-template-columns: 28px minmax(0, 1fr) 92px 30px;
+    grid-template-areas: "check name cost remove" "check cycle cycle remove";
+    padding-bottom: 8px; border-bottom: 1px dashed var(--line);
+  }
+  .sub-check { align-self: start; margin-top: 9px; }
+  .sub-remove { align-self: start; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sub-row.is-flash { animation: none; }
+}
