@@ -798,7 +798,8 @@
      Margin / profit calculator UI
      ============================================================ */
 
-  var MG_STORAGE = 'hyjstudio.global.margin.v1';
+  /* v2: Gumroad preset changed to 12.9% + $0.80 (Dec 2026) — ignore v1 saved state so old 10% values do not linger */
+  var MG_STORAGE = 'hyjstudio.global.margin.v2';
 
   function initMarginCalc() {
     var rootEl = $('margin-calc');
