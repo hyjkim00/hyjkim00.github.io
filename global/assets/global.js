@@ -171,8 +171,8 @@
   }
 
   var PLATFORM_PRESETS = [
-    { id: 'gumroad', name: 'Gumroad — 10% flat fee', feePct: 10, feeFixed: 0,
-      note: 'Gumroad charges a flat 10% fee per sale, which includes payment processing. Edit the fields if your plan differs.' },
+    { id: 'gumroad', name: 'Gumroad — 10% + $0.50 + card processing 2.9% + $0.30', feePct: 12.9, feeFixed: 0.80,
+      note: 'Gumroad direct sale (your profile or own link): 10% + $0.50 platform fee plus card processing of 2.9% + $0.30 — a combined 12.9% + $0.80 on a typical US card (Gumroad pricing page and help center, checked December 2026). Discover marketplace sales are a flat 30% including processing.' },
     { id: 'stripe', name: 'Stripe — 2.9% + $0.30', feePct: 2.9, feeFixed: 0.30,
       note: 'Typical US card rate for Stripe. International cards add ~1.5% and currency conversion adds ~1% — raise the fee if needed.' },
     { id: 'paypal', name: 'PayPal — 3.49% + $0.49', feePct: 3.49, feeFixed: 0.49,
@@ -805,7 +805,7 @@
     if (!rootEl) { return; }
 
     var state = {
-      platform: 'gumroad', feePct: 10, feeFixed: 0,
+      platform: 'gumroad', feePct: 12.9, feeFixed: 0.80,
       currency: 'USD', price: '50', taxPct: 20, taxIncluded: true,
       cost: '0', target: '25', units: '10'
     };
@@ -943,8 +943,8 @@
     if (exBtn) {
       exBtn.addEventListener('click', function () {
         if (platformEl) { platformEl.value = 'gumroad'; }
-        if ($('mg-fee-pct')) { $('mg-fee-pct').value = '10'; }
-        if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = '0'; }
+        if ($('mg-fee-pct')) { $('mg-fee-pct').value = '12.9'; }
+        if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = '0.80'; }
         if ($('mg-price')) { $('mg-price').value = '50'; }
         if ($('mg-tax-pct')) { $('mg-tax-pct').value = '20'; }
         if (taxChk) { taxChk.checked = true; }
@@ -988,13 +988,13 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         state = {
-          platform: 'gumroad', feePct: 10, feeFixed: 0,
+          platform: 'gumroad', feePct: 12.9, feeFixed: 0.80,
           currency: 'USD', price: '', taxPct: 0, taxIncluded: true,
           cost: '', target: '', units: ''
         };
         if (platformEl) { platformEl.value = 'gumroad'; }
-        if ($('mg-fee-pct')) { $('mg-fee-pct').value = '10'; }
-        if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = '0'; }
+        if ($('mg-fee-pct')) { $('mg-fee-pct').value = '12.9'; }
+        if ($('mg-fee-fixed')) { $('mg-fee-fixed').value = '0.80'; }
         if ($('mg-price')) { $('mg-price').value = ''; }
         if ($('mg-tax-pct')) { $('mg-tax-pct').value = '0'; }
         if (taxChk) { taxChk.checked = true; }
@@ -1453,7 +1453,7 @@
       var currency = state.currency || 'USD';
       var cap = $('et-compare-caption');
       if (cap) {
-        cap.textContent = 'At a ' + money(r.price, currency) + ' sale price and ' + money(r.cost, currency) + ' product cost · US seller rates, December 2026';
+        cap.textContent = 'Example only — at a ' + money(r.price, currency) + ' sale price and ' + money(r.cost, currency) + ' product cost · US seller rates, December 2026';
       }
       var rows = compareMarketplaces(state.price, state.cost);
       var out = '';

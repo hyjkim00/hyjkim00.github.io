@@ -30,7 +30,7 @@
     "@type": "Article",
     "headline": "Digital Product Pricing Strategy: Fees, Tax & Profit for Creators (2027)",
     "datePublished": "2026-12-18",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-22",
     "inLanguage": "en",
     "author": { "@type": "Organization", "name": "HYJ Studio" },
     "publisher": { "@type": "Organization", "name": "HYJ Studio" },
@@ -45,7 +45,7 @@
       {
         "@type": "Question",
         "name": "How do I price a digital product for a target profit?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Divide your target profit plus fixed fees and per-sale costs by what remains of each sale after percentage fees and the tax share of the price: Price = (Target + fixed fee + cost) ÷ (1 − fee % − tax share). With a 10% platform fee and 20% VAT included in the price, the tax share is 20/120 = 16.67%, so the divisor is 73.33%." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide your target profit plus fixed fees and per-sale costs by what remains of each sale after percentage fees and the tax share of the price: Price = (Target + fixed fee + cost) ÷ (1 − fee % − tax share). With Gumroad's direct-sale fee of 12.9% + $0.80 and 20% VAT included in the price, the tax share is 20/120 = 16.67%, so the variable divisor is 1 − 12.9% − 16.67% = 70.43% (add the $0.80 fixed fee to your target first)." }
       },
       {
         "@type": "Question",
@@ -97,7 +97,7 @@
       <h1>Digital Product Pricing Strategy: Fees, Tax &amp; Profit for Creators</h1>
       <div class="g-article-meta">
         <span>HYJ Studio Editorial</span>
-        <span>Updated December 18, 2026</span>
+        <span>Updated December 22, 2026</span>
         <span>About 10 min read</span>
       </div>
     </header>
@@ -125,7 +125,7 @@
       <h2 id="sticker">1. Sticker price is not income</h2>
       <p>A $29 digital product does not put $29 in your account. Three things come off the top before the money is yours:</p>
       <ul>
-        <li><strong>Platform and payment fees.</strong> A percentage of every sale, often plus a small fixed fee. Gumroad charges a flat 10%; card processors charge around 2.9% + $0.30.</li>
+        <li><strong>Platform and payment fees.</strong> A percentage of every sale, often plus a small fixed fee. Gumroad charges 10% + $0.50 per direct sale plus card processing of 2.9% + $0.30 — a combined 12.9% + $0.80 on a typical US card (December 2026); card processors charge around 2.9% + $0.30.</li>
         <li><strong>Tax inside or on top of the price.</strong> If the price includes 20% VAT, roughly one-sixth of the sticker belongs to the tax authority — 20/120, not 20%.</li>
         <li><strong>Per-sale costs.</strong> Affiliate commissions, ad spend per sale, stock licences, or printed materials for a hybrid product.</li>
       </ul>
@@ -138,11 +138,11 @@
         <span class="g-formula">Price = (Target profit + fixed fee + product cost) ÷ (1 − fee % − tax share)</span>
         <p style="margin-top:10px;">Where the <strong>tax share</strong> is the part of a tax-inclusive price that is tax: <code>rate ÷ (100 + rate)</code>. At 20% VAT that is 16.67%; at 10% GST, 9.09%; at 8.25% sales tax, 7.62%.</p>
       </div>
-      <p>The divisor is the fraction of the sticker that actually comes to you. With a 10% fee and 20% VAT included, you keep 73.33 cents of every dollar before costs. To clear $20 per sale you need $20 ÷ 0.7333 ≈ $27.28. Price at $25 and you keep $18.33 — the difference between a product that feels worth the effort and one that does not.</p>
+      <p>The divisor is the fraction of the sticker that actually comes to you. With Gumroad’s direct fee (12.9% + $0.80) and 20% VAT included, the variable divisor is 1 − 12.9% − 16.67% = 70.43%, so you keep about 70 cents of every dollar before the $0.80 fixed fee. To clear $20 per sale you need ($20 + $0.80) ÷ 0.7043 ≈ $29.53 — the calculator rounds that up to $29.54. Price at $25 and you keep $16.80 — the difference between a product that feels worth the effort and one that does not.</p>
       <p>The free <a href="../margin-calculator.html">Creator &amp; Seller Profit Calculator</a> does this automatically for nine platform presets and any custom fee.</p>
 
       <h2 id="examples">3. Worked examples: Gumroad and Stripe</h2>
-      <h3>A $29 template on Gumroad, 20% VAT included</h3>
+      <h3>A $29 template on Gumroad, 20% VAT included <span class="g-muted" style="font-weight:400;font-size:.85em;">(example only)</span></h3>
       <div class="g-table-wrap">
         <table>
           <thead>
@@ -150,13 +150,13 @@
           </thead>
           <tbody>
             <tr><td>Sale price (what the buyer pays)</td><td class="num">$29.00</td></tr>
-            <tr><td>Gumroad fee (10% flat)</td><td class="num">− $2.90</td></tr>
+            <tr><td>Gumroad fee (10% + $0.50 + 2.9% + $0.30 = 12.9% + $0.80)</td><td class="num">− $4.54</td></tr>
             <tr><td>VAT inside the price (20% → 20/120)</td><td class="num">− $4.83</td></tr>
-            <tr><td><strong>Net profit per sale</strong></td><td class="num"><strong>$21.27</strong></td></tr>
+            <tr><td><strong>Net profit per sale</strong></td><td class="num"><strong>$19.63</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p>That is a 73.3% margin — healthy for a digital product. To land at $20 net, the reverse formula gives $27.27, rounded up to $27.28 in the calculator. To land at $25 net, $34.09, rounded up to $34.10.</p>
+      <p>That is a 67.7% margin — healthy for a digital product. To land at $20 net, the reverse formula gives about $29.53, rounded up to $29.54 in the calculator. To land at $25 net, about $36.63, rounded up to $36.64.</p>
       <h3>The same $29 through Stripe on your own site</h3>
       <div class="g-table-wrap">
         <table>
@@ -171,7 +171,7 @@
           </tbody>
         </table>
       </div>
-      <p>Lower fees, but you take on checkout, tax registration and refunds yourself. The gap — $1.76 per sale here — is the price of convenience and compliance handled for you.</p>
+      <p>Lower fees, but you take on checkout, tax registration and refunds yourself. The gap — $3.40 per sale here — is the price of convenience and compliance handled for you.</p>
       <p>Notice what fixed fees do to cheap products. On a $5 item, a $0.30 fixed fee is another 6% on top of the percentage rate. On a $49 item it is 0.6%. This is why very cheap digital products rarely pay off unless the platform has no fixed fee.</p>
 
       <h2 id="fees">4. What each platform really takes</h2>
@@ -182,7 +182,7 @@
             <tr><th scope="col">Platform</th><th scope="col">Typical fee</th><th scope="col" class="num">Fee on a $29 sale</th><th scope="col" class="num">You keep (before tax)</th></tr>
           </thead>
           <tbody>
-            <tr><td>Gumroad</td><td>10% flat</td><td class="num">$2.90</td><td class="num">$26.10</td></tr>
+            <tr><td>Gumroad (direct)</td><td>10% + $0.50 + 2.9% + $0.30 (12.9% + $0.80)</td><td class="num">$4.54</td><td class="num">$24.46</td></tr>
             <tr><td>Stripe</td><td>2.9% + $0.30</td><td class="num">$1.14</td><td class="num">$27.86</td></tr>
             <tr><td>PayPal</td><td>3.49% + $0.49</td><td class="num">$1.50</td><td class="num">$27.50</td></tr>
             <tr><td>Lemon Squeezy</td><td>5% + $0.50</td><td class="num">$1.95</td><td class="num">$27.05</td></tr>
@@ -193,7 +193,7 @@
           </tbody>
         </table>
       </div>
-      <p class="g-small g-muted">PayPal: 3.49% of $29 = $1.01 + $0.49 = $1.50. Etsy: 9.5% + $0.45 = $3.21. Rates vary by country, card type and plan.</p>
+      <p class="g-small g-muted">PayPal: 3.49% of $29 = $1.01 + $0.49 = $1.50. Etsy: 9.5% + $0.45 = $3.21. Gumroad: 12.9% of $29 = $3.74 + $0.80 = $4.54. Rates vary by country, card type and plan.</p>
       <p>Platform choice is not only about the lowest fee. Merchant-of-record platforms handle sales tax and VAT for you, get you discoverability, and take care of file delivery and refunds. If selling worldwide on your own checkout would mean registering for VAT in several countries, paying a slightly higher fee is often far cheaper than the admin.</p>
 
       <h2 id="models">5. Pricing models that work for digital products</h2>
@@ -263,7 +263,7 @@
       <div class="g-faq">
         <details>
           <summary>How do I price a digital product for a target profit?</summary>
-          <div class="faq-body"><p>Divide your target profit plus fixed fees and per-sale costs by what remains of each sale after percentage fees and the tax share of the price: Price = (Target + fixed fee + cost) ÷ (1 − fee % − tax share). With a 10% platform fee and 20% VAT included, the tax share is 20/120 = 16.67%, so the divisor is 73.33%.</p></div>
+          <div class="faq-body"><p>Divide your target profit plus fixed fees and per-sale costs by what remains of each sale after percentage fees and the tax share of the price: Price = (Target + fixed fee + cost) ÷ (1 − fee % − tax share). With Gumroad's direct-sale fee of 12.9% + $0.80 and 20% VAT included, the tax share is 20/120 = 16.67%, so the variable divisor is 1 − 12.9% − 16.67% = 70.43% (add the $0.80 fixed fee to your target first).</p></div>
         </details>
         <details>
           <summary>What should I charge for a digital template or ebook?</summary>
@@ -292,7 +292,7 @@
         <a class="g-btn g-btn-ghost g-btn-block" href="https://hyjkim.gumroad.com/l/solopreneur-money-os?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=money-os" target="_blank" rel="noopener">View on Gumroad ($15) →</a>
       </div>
 
-      <p class="g-disclaimer">This article was prepared on December 18, 2026. Platform fees, tax thresholds and rates change over time and vary by country, account type and payment method. The worked examples are illustrative. It is general information, not tax, legal or financial advice — confirm your obligations with your platform and local tax authority or a qualified adviser.</p>
+      <p class="g-disclaimer">This article was prepared on December 18, 2026 and its fee figures were re-checked on December 22, 2026. Platform fees, tax thresholds and rates change over time and vary by country, account type and payment method. The worked examples are illustrative. It is general information, not tax, legal or financial advice — confirm your obligations with your platform and local tax authority or a qualified adviser.</p>
     </div>
   </div>
 </article>

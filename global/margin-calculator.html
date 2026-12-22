@@ -52,7 +52,7 @@
       {
         "@type": "Question",
         "name": "How much does Gumroad take per sale?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Gumroad charges a flat 10% fee per sale, which includes payment processing. Always confirm the current pricing on Gumroad's official pricing page, because plans and fees can change." }
+        "acceptedAnswer": { "@type": "Answer", "text": "As of December 2026 a Gumroad direct sale (through your profile or own link) costs 10% + $0.50 in platform fees plus card processing of 2.9% + $0.30 — a combined 12.9% + $0.80 on a typical US card. Sales that new customers make through Gumroad's Discover marketplace are charged a flat 30% that includes processing. Always confirm the current pricing on Gumroad's official pricing page, because plans and fees can change." }
       },
       {
         "@type": "Question",
@@ -111,14 +111,14 @@
               <h2>Creator &amp; Seller Profit / Fee Calculator</h2>
             </div>
             <div class="g-preset-row">
-              <button class="g-chip" id="mg-example" type="button">Load example ($50 sale)</button>
+              <button class="g-chip" id="mg-example" type="button">Load example ($50 sale · example only)</button>
             </div>
 
             <div class="g-field">
               <label for="mg-platform">Platform / payment processor</label>
               <div class="g-input-wrap">
                 <select id="mg-platform">
-                  <option value="gumroad" selected>Gumroad — 10% flat fee</option>
+                  <option value="gumroad" selected>Gumroad — 10% + $0.50 + card processing 2.9% + $0.30</option>
                   <option value="stripe">Stripe — 2.9% + $0.30</option>
                   <option value="paypal">PayPal — 3.49% + $0.49</option>
                   <option value="lemonsqueezy">Lemon Squeezy — 5% + $0.50</option>
@@ -129,21 +129,21 @@
                   <option value="custom">Custom — enter your own fees</option>
                 </select>
               </div>
-              <p class="g-hint" id="mg-platform-note">Gumroad charges a flat 10% fee per sale, which includes payment processing. Edit the fields if your plan differs.</p>
+              <p class="g-hint" id="mg-platform-note">Gumroad direct sale (your profile or own link): 10% + $0.50 platform fee plus card processing of 2.9% + $0.30 — a combined 12.9% + $0.80 on a typical US card (Gumroad pricing page and help center, checked December 2026). Discover marketplace sales are a flat 30% including processing.</p>
             </div>
 
             <div class="g-two-col">
               <div class="g-field">
                 <label for="mg-fee-pct">Fee rate (%)</label>
                 <div class="g-input-wrap has-unit">
-                  <input id="mg-fee-pct" type="text" inputmode="decimal" autocomplete="off" value="10">
+                  <input id="mg-fee-pct" type="text" inputmode="decimal" autocomplete="off" value="12.9">
                   <span class="unit">%</span>
                 </div>
               </div>
               <div class="g-field">
                 <label for="mg-fee-fixed">Fixed fee per sale</label>
                 <div class="g-input-wrap">
-                  <input id="mg-fee-fixed" type="text" inputmode="decimal" autocomplete="off" value="0">
+                  <input id="mg-fee-fixed" type="text" inputmode="decimal" autocomplete="off" value="0.80">
                 </div>
               </div>
             </div>
@@ -268,12 +268,12 @@
       <div class="g-box">
         <div class="g-table-wrap">
           <table>
-            <caption>Fees only — before VAT/GST set-aside and product costs · typical rates, December 2026</caption>
+            <caption>Example only — fees on a $50 sale, before VAT/GST set-aside and product costs · typical rates, December 2026</caption>
             <thead>
               <tr><th scope="col">Platform</th><th scope="col">Typical fee</th><th scope="col" class="num">Fee on $50</th><th scope="col" class="num">You keep</th><th scope="col" class="num">Keep rate</th></tr>
             </thead>
             <tbody>
-              <tr><td>Gumroad</td><td>10% flat</td><td class="num">$5.00</td><td class="num">$45.00</td><td class="num">90.0%</td></tr>
+              <tr><td>Gumroad (direct)</td><td>10% + $0.50 + 2.9% + $0.30 (12.9% + $0.80)</td><td class="num">$7.25</td><td class="num">$42.75</td><td class="num">85.5%</td></tr>
               <tr><td>Stripe</td><td>2.9% + $0.30</td><td class="num">$1.75</td><td class="num">$48.25</td><td class="num">96.5%</td></tr>
               <tr><td>PayPal</td><td>3.49% + $0.49</td><td class="num">$2.24</td><td class="num">$47.76</td><td class="num">95.5%</td></tr>
               <tr><td>Lemon Squeezy</td><td>5% + $0.50</td><td class="num">$3.00</td><td class="num">$47.00</td><td class="num">94.0%</td></tr>
@@ -284,7 +284,7 @@
             </tbody>
           </table>
         </div>
-        <p class="g-source-note">Fixed fees hurt cheap products most: on a $5 item, a $0.30 fixed fee is 6% on top of the percentage rate. Higher prices improve your margin even when the percentage fee stays the same. Note that Lemon Squeezy and similar “merchant of record” platforms also handle sales tax/VAT collection for you, which can be worth the extra fee if you sell worldwide.</p>
+        <p class="g-source-note">Fixed fees hurt cheap products most: on a $5 item, a $0.30 fixed fee is 6% on top of the percentage rate. Higher prices improve your margin even when the percentage fee stays the same. Note that Lemon Squeezy and similar “merchant of record” platforms also handle sales tax/VAT collection for you, which can be worth the extra fee if you sell worldwide. Gumroad direct sales add a 10% + $0.50 platform fee plus 2.9% + $0.30 card processing (12.9% + $0.80 combined, checked December 2026); Gumroad Discover marketplace sales are a flat 30% including processing.</p>
       </div>
     </div>
   </section>
@@ -293,17 +293,17 @@
   <section class="g-section" id="explained">
     <div class="g-narrow">
       <h2>Why net profit beats revenue</h2>
-      <p>“I sold $500 this month” sounds good until you subtract the platform fee, the VAT you collected on behalf of the tax authority and your payment processor. A creator selling $50 digital products through a 10% platform with a 20% VAT rate does not keep $50 — the real number is closer to $36.67 per sale, or 73% of the sticker price. Costs that scale per sale (affiliate commissions, ads, printed materials, shipping) pull it down further.</p>
+      <p>“I sold $500 this month” sounds good until you subtract the platform fee, the VAT you collected on behalf of the tax authority and your payment processor. A creator selling $50 digital products through Gumroad (12.9% + $0.80 per direct sale) with a 20% VAT rate does not keep $50 — the real number is closer to $34.42 per sale, or about 69% of the sticker price. Costs that scale per sale (affiliate commissions, ads, printed materials, shipping) pull it down further.</p>
       <p>Running that math once per product tells you three things: whether a price is actually profitable, how much room you have for a discount, and which platform gives you the best take-home. It also makes your quarterly tax set-aside painless, because you already know how much of each payment is not yours.</p>
 
-      <h3>Worked example: a $50 Gumroad sale with 20% VAT included</h3>
+      <h3>Worked example: a $50 Gumroad sale with 20% VAT included <span class="g-muted" style="font-weight:400;font-size:.85em;">(example only)</span></h3>
       <ol>
         <li><strong>Sale price:</strong> $50.00 (what the customer pays).</li>
-        <li><strong>Gumroad fee (10%):</strong> $5.00.</li>
+        <li><strong>Gumroad fee (10% + $0.50 platform fee, plus 2.9% + $0.30 card processing — 12.9% + $0.80 on a US card):</strong> $50 × 12.9% + $0.80 = $6.45 + $0.80 = $7.25.</li>
         <li><strong>VAT inside the price (20%):</strong> $50 × 20 ÷ 120 = $8.33. That portion belongs to the tax authority, not to you.</li>
-        <li><strong>Net profit:</strong> $50.00 − $5.00 − $8.33 = <strong>$36.67</strong> per sale, a 73.3% margin.</li>
+        <li><strong>Net profit:</strong> $50.00 − $7.25 − $8.33 = <strong>$34.42</strong> per sale, a 68.8% margin.</li>
       </ol>
-      <p>To keep a clean $25 per sale under the same fee and tax rates, you would need a price of ($25 + $0) ÷ (1 − 10% − 16.67%) = $34.09. The calculator rounds that up to the cent for you.</p>
+      <p>To keep a clean $25 per sale under the same fee and tax rates, you would need a price of ($25 + $0.80) ÷ (1 − 12.9% − 16.67%) ≈ $36.63. The calculator rounds that up to $36.64.</p>
 
       <h3>Are you a merchant of record or a seller?</h3>
       <p>When you sell through a merchant-of-record platform, the platform is the legal seller to the customer and remits the sales tax or VAT itself. In that case, leave the tax set-aside field at 0% (or uncheck “tax included”) because the tax never becomes your responsibility — the platform’s higher fee covers that service. If you sell directly through your own checkout, tax registration and collection are your job, and the set-aside matters.</p>
@@ -325,7 +325,7 @@
       <div class="g-faq">
         <details>
           <summary>How much does Gumroad take per sale?</summary>
-          <div class="faq-body"><p>Gumroad’s standard fee is a flat 10% per sale, which includes payment processing. Fees and plans change — check Gumroad’s official pricing page before you finalize a price, and edit the fee fields above to match your account.</p></div>
+          <div class="faq-body"><p>In December 2026 a Gumroad direct sale (through your profile or own link) costs 10% + $0.50 in platform fees plus card processing of 2.9% + $0.30 — a combined 12.9% + $0.80 on a typical US card. Sales that new customers make through Gumroad’s Discover marketplace are charged a flat 30% that includes processing. Fees and plans change — check Gumroad’s official pricing page before you finalize a price, and edit the fee fields above to match your account.</p></div>
         </details>
         <details>
           <summary>How do I find the price for a target net profit?</summary>
@@ -343,6 +343,24 @@
           <summary>Is my data saved anywhere?</summary>
           <div class="faq-body"><p>No. All calculations run in your browser, and your numbers are only stored in this browser’s local storage so they are still there when you come back. Nothing is sent to a server.</p></div>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Next step: Playbook Series & free Starter Kit ============ -->
+  <section class="g-section" id="next-step" aria-label="Next step">
+    <div class="g-wrap">
+      <div class="g-box">
+        <h2 style="margin-top:0;">Want a next step?</h2>
+        <p>Browse the <strong>Solopreneur Playbook Series</strong> on Amazon Kindle, or download the free <strong>Starter Kit</strong>. The calculators on this site stay free and work on their own.</p>
+        <div class="g-actions" style="margin-top:12px;">
+          <a class="g-btn g-btn-ghost g-btn-block" href="https://www.amazon.com/dp/B0HX1HS2DR" target="_blank" rel="noopener">Book 1: The Solopreneur's AI Assistant Playbook ($6.99) →</a>
+          <a class="g-btn g-btn-ghost g-btn-block" href="https://www.amazon.com/dp/B0HVZMVTMH" target="_blank" rel="noopener">Book 2: The Solopreneur's Simple Finance Playbook ($7.99) →</a>
+          <a class="g-btn g-btn-ghost g-btn-block" href="https://www.amazon.com/author/hyjstudio" target="_blank" rel="noopener">Author page on Amazon →</a>
+          <a class="g-btn g-btn-ghost g-btn-block" href="https://hyjkim.gumroad.com/l/2027-solopreneur-starter-kit?utm_source=hyjstudio-global&amp;utm_medium=cta&amp;utm_campaign=free-kit" target="_blank" rel="noopener">Free Starter Kit ($0+) →</a>
+          <a class="g-btn g-btn-ghost g-btn-block" href="../links/">All links →</a>
+        </div>
+        <p class="g-hint">Informational and educational guides only — not tax, legal or financial advice. Kindle prices are list prices checked in December 2026 and can change.</p>
       </div>
     </div>
   </section>
