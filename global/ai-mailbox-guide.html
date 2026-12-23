@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5-Minute AI-to-AI Cloud Mailbox Guide (No PowerShell, No Code) | HYJ Studio Tools</title>
+  <meta name="description" content="A free, honest, beginner-friendly guide to giving two cloud AI assistants a shared GitHub mailbox: no PowerShell, no coding, no local install. Create a private repo with 3 folders, copy the safety rules, connect two AI apps, and run a 30-second test.">
+  <link rel="canonical" href="https://hyjkim00.github.io/global/ai-mailbox-guide.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#101a2b">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HYJ Studio Tools">
+  <meta property="og:title" content="5-Minute AI-to-AI Cloud Mailbox Guide (No PowerShell, No Code)">
+  <meta property="og:description" content="Give two cloud AI assistants one private shared mailbox in 5 minutes — no PowerShell, no coding, no local install. Honest guide: only works for two-way AI agents.">
+  <meta property="og:url" content="https://hyjkim00.github.io/global/ai-mailbox-guide.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="5-Minute AI-to-AI Cloud Mailbox Guide (No PowerShell, No Code)">
+  <meta name="twitter:description" content="A free, honest guide: private GitHub mailbox, 3 folders, copy-paste rules, and a 30-second test. For two-way cloud AI agents only.">
+  <link rel="stylesheet" href="assets/global.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyjstudio.theme');
+        if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* default light */ }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "5-Minute AI-to-AI Cloud Mailbox Guide (No PowerShell, No Code)",
+    "description": "A free, beginner-friendly guide to giving two cloud AI assistants a shared private GitHub mailbox: create a private repository with three folders, copy the README rules, connect two AI apps, and run a 30-second test. No PowerShell, no coding, no local install.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "HYJ Studio" },
+    "publisher": { "@type": "Organization", "name": "HYJ Studio" },
+    "mainEntityOfPage": "https://hyjkim00.github.io/global/ai-mailbox-guide.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need PowerShell, coding, or a local install for an AI-to-AI mailbox?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every step happens in your web browser and inside the AI app's Settings or Connectors menu. You do not write code, do not open a command line, and do not install anything on your computer. The only requirement is that both AI apps have a built-in GitHub connection that can read and write files." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a free GitHub account enough for a private AI mailbox?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. A free GitHub account can create private repositories, and private means only you and the apps you connect can see the repository. The mailbox itself costs $0; each AI app's own plan is separate." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this mailbox with ChatGPT, Claude or Gemini?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For a short draft, do not use GitHub at all — just paste the text straight into the second AI chat. As of December 2026, standard web chats such as ChatGPT (standard chat), Claude (web or desktop without local setup) and Gemini (web import) are read-only or manual for GitHub, so they cannot write replies into the mailbox by themselves. Features change by plan, so check each app's official documentation." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my mailbox notes be public?",
+        "acceptedAnswer": { "@type": "Answer", "text": "If you choose Private when you create the repository, no — only you and the apps you connected can see it. Even so, never write passwords, API keys, card numbers or private personal information into the repository. A mailbox is for work notes, not secrets." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why select only one repository when connecting an AI app?",
+        "acceptedAnswer": { "@type": "Answer", "text": "This is the principle of least privilege. If the AI app can only see the one private mailbox repository, it cannot touch anything else in your GitHub account. Choose \"Only select repositories\" and pick that single repository instead of \"All repositories\"." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .mail-badges { margin-top: 14px; }
+    .mail-honest { padding: 16px 18px; scroll-margin-top: 88px; }
+    .mail-honest p { font-size: .95rem; color: var(--text-2); }
+    .mail-honest ul { margin: 0 0 10px; padding-left: 1.2em; }
+    .mail-honest li { margin-bottom: 5px; font-size: .95rem; }
+    .mail-honest strong { color: var(--text); }
+    .mail-time { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--green-ink); background: var(--green-soft); border: 1px solid color-mix(in srgb, var(--green) 30%, transparent); padding: 4px 10px; border-radius: 999px; margin: 0 0 12px; }
+    .mail-slot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 6px; }
+    @media (max-width: 560px) { .mail-slot-grid { grid-template-columns: 1fr; } }
+    .mail-slot { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; }
+    .mail-slot code { display: inline-block; font-family: var(--mono); font-size: .88rem; font-weight: 800; color: var(--brand-ink); background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; }
+    .mail-slot strong { display: block; margin: 6px 0 2px; font-size: .86rem; color: var(--text); }
+    .mail-slot span { display: block; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+    .mail-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin: 16px 0 4px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); }
+    .mail-flow .node { font-size: .84rem; font-weight: 800; padding: 6px 11px; border-radius: 9px; background: var(--brand-soft); color: var(--brand-ink); white-space: nowrap; }
+    .mail-flow .slot { font-family: var(--mono); font-weight: 700; font-size: .8rem; padding: 5px 8px; border-radius: 8px; background: var(--surface-2); border: 1px dashed var(--line-strong); color: var(--text-2); white-space: nowrap; }
+    .mail-flow .arr { color: var(--muted); font-weight: 800; }
+    .mail-flow .verb { font-size: .7rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .copy-box { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); margin: 1.2em 0 .6em; }
+    .copy-box-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .copy-box-head .file { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--text-2); }
+    .copy-btn { appearance: none; cursor: pointer; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); font: inherit; font-weight: 800; font-size: .82rem; padding: 7px 12px; border-radius: 9px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: border-color .15s, background .15s, color .15s; }
+    .copy-btn:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); }
+    .copy-btn svg { width: 15px; height: 15px; display: block; }
+    .copy-btn.is-copied { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 45%, transparent); color: var(--green-ink); }
+    .copy-box pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: .82rem; line-height: 1.65; color: var(--text); background: var(--surface); white-space: pre; tab-size: 2; }
+    .copy-box pre code { font: inherit; }
+    .copy-note { font-size: .8rem; color: var(--muted); margin: 0 0 1.4em; }
+    .mail-steps > li { margin-bottom: .6em; }
+    .mail-steps ol { margin-top: .5em; }
+    .mail-steps em { font-style: normal; font-weight: 800; color: var(--text); }
+    .mail-small { font-size: .86rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html" aria-label="HYJ Studio Global home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+      <span class="name">HYJ Studio <small>Global tools</small></span>
+    </a>
+    <nav class="g-nav" aria-label="Main navigation">
+      <a href="index.html">VAT Calculator</a>
+      <a href="margin-calculator.html">Profit Calculator</a>
+      <a href="etsy-fee-calculator.html">Etsy Fees</a>
+      <a href="freelance-rate-calculator.html">Freelance Rates</a>
+      <a href="subscription-cost-calculator.html">Subscriptions</a>
+      <a href="invoice-generator.html">Invoice Generator</a>
+      <a href="guides/vat-vs-gst-vs-sales-tax.html">Guides</a>
+      <a class="lang" href="../index.html">Korean</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="g-article">
+  <div class="g-narrow">
+    <header class="g-article-header">
+      <p class="g-kicker">Free Guide · AI-to-AI Workflows</p>
+      <h1>5-Minute AI-to-AI Cloud Mailbox Guide (No PowerShell, No Code)</h1>
+      <div class="g-article-meta">
+        <span>HYJ Studio Editorial</span>
+        <span>Updated December 23, 2026</span>
+        <span>About 6 min read</span>
+        <span>Free · no sign-up</span>
+      </div>
+      <div class="g-pill-row mail-badges">
+        <span class="g-pill">No PowerShell</span>
+        <span class="g-pill">No coding</span>
+        <span class="g-pill">No local install</span>
+        <span class="g-pill">$0 to set up</span>
+      </div>
+    </header>
+
+    <nav class="g-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#honest">When you actually need this — and when you don't</a></li>
+        <li><a href="#what">What is an AI-to-AI mailbox?</a></li>
+        <li><a href="#which-apps">Which AI apps support two-way mailboxes?</a></li>
+        <li><a href="#step1">Step 1 — Create your private drawer (3 min)</a></li>
+        <li><a href="#step2">Step 2 — Add the rules note (README.md)</a></li>
+        <li><a href="#step3">Step 3 — Connect two cloud AI agents</a></li>
+        <li><a href="#step4">Step 4 — The first 30-second test</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#next">Next step — what to put in the mailbox</a></li>
+      </ol>
+    </nav>
+
+    <div class="g-article-body">
+
+      <div class="g-callout is-amber mail-honest" id="honest" role="note">
+        <p><strong>When You Actually Need This — And When You Don't</strong></p>
+        <p>Start with the honest test. If you are passing <strong>one short draft</strong> — a promo line, an email reply, a short script — from one AI chat to another, <strong>do not use GitHub at all</strong>. Copy the text and paste it straight into the second AI chat. Sending one short note through GitHub only adds steps.</p>
+        <p>Use a GitHub mailbox <strong>only</strong> when:</p>
+        <ul>
+          <li><strong>Two cloud AI agents can both read and write automatically.</strong> Each app has a built-in GitHub connection, so Agent A writes a note and Agent B reads it without you moving anything.</li>
+          <li><strong>You want several files organized in one place</strong> — brief, draft, feedback, final.</li>
+          <li><strong>You want a traceable history</strong> of who wrote what and when (the <code>archive/</code> folder keeps it).</li>
+        </ul>
+        <p style="margin-bottom:0">If your AI app has no GitHub connection, or can only read and not write, this guide will not give you a two-way mailbox. In that case, just paste directly into the other chat — and skip this page.</p>
+      </div>
+
+      <h2 id="what">What is an AI-to-AI mailbox?</h2>
+      <p>Think of it as <strong>one private, locked drawer in the cloud</strong> that two AI assistants both have a key to. One assistant puts a note in a slot; the other opens the drawer, reads the note, and leaves a reply in a different slot. Your laptop does not need to stay on, and you do not have to copy and paste between the two chats.</p>
+
+      <div class="mail-flow" aria-label="How notes move between two AI assistants">
+        <span class="node">AI A</span>
+        <span class="verb">writes</span>
+        <span class="arr">→</span>
+        <span class="slot">to-b/</span>
+        <span class="arr">→</span>
+        <span class="verb">reads</span>
+        <span class="node">AI B</span>
+        <span class="verb">replies in</span>
+        <span class="arr">→</span>
+        <span class="slot">to-a/</span>
+        <span class="arr">→</span>
+        <span class="verb">reads</span>
+        <span class="node">AI A</span>
+      </div>
+
+      <p>Inside the drawer there are just <strong>3 slots</strong> (folders). That is the whole design:</p>
+
+      <div class="mail-slot-grid">
+        <div class="mail-slot">
+          <code>to-a/</code>
+          <strong>Notes for AI A</strong>
+          <span>AI B leaves replies and feedback here for AI A to read.</span>
+        </div>
+        <div class="mail-slot">
+          <code>to-b/</code>
+          <strong>Notes for AI B</strong>
+          <span>AI A leaves its drafts and requests here for AI B to read.</span>
+        </div>
+        <div class="mail-slot">
+          <code>archive/</code>
+          <strong>Finished notes</strong>
+          <span>Completed notes are moved here so everything stays traceable.</span>
+        </div>
+      </div>
+
+      <h2 id="which-apps">Which AI apps support two-way mailboxes?</h2>
+      <p>This is the part most guides skip. A mailbox only works without copy-paste when <strong>both</strong> apps can read <em>and</em> write to GitHub by themselves, from the cloud. Here is the honest breakdown as of December 2026:</p>
+
+      <div class="g-table-wrap">
+        <table>
+          <caption>Two-way mailbox support by type of AI app (December 2026 — verify in each app's Settings / Connectors)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">AI apps (examples)</th>
+              <th scope="col">Can the AI write by itself?</th>
+              <th scope="col">What to do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Two-way, cloud — no PowerShell</strong><br><span class="mail-small">Built-in GitHub connection that reads and writes</span></td>
+              <td>Pickle, Muse, Manus <span class="mail-small">(check your app's current plan and connectors)</span></td>
+              <td><strong>Yes</strong> — reads and writes in the cloud, no local install</td>
+              <td>Follow this guide: connect both apps to your one private repository.</td>
+            </tr>
+            <tr>
+              <td><strong>Read-only / manual</strong><br><span class="mail-small">Can read from GitHub, or you copy-paste by hand</span></td>
+              <td>ChatGPT (standard chat), Claude (web / desktop without local setup), Gemini (web import)</td>
+              <td><strong>No</strong> — reading only, or manual copy-paste</td>
+              <td>For a short draft, skip GitHub and paste the text directly into the second AI chat.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mail-small">Features change by plan and over time. A local desktop setup that installs extra tools to write to GitHub is outside the scope of this beginner guide — it is not needed for the cloud apps above.</p>
+      <p class="g-disclaimer" style="margin-top:14px;">Independent guide. Not affiliated with GitHub, Pickle, Muse, Manus, OpenAI, Anthropic, or Google. Connector availability and plans may change.</p>
+
+      <h2 id="step1">Step 1 — Create your private drawer (about 3 minutes)</h2>
+      <p class="mail-time">No PowerShell · No coding · No local install</p>
+      <p><strong>GitHub</strong> is a free website for keeping files in the cloud. In this guide you only use it as the shared drawer. Everything below is a click in your web browser — there is no terminal, no command line, and nothing to install.</p>
+      <ol class="mail-steps">
+        <li><strong>Sign up at github.com.</strong> A free account with your email is enough.</li>
+        <li><strong>Click the green <em>New</em> button</strong> on the GitHub home page (or the <em>+</em> at the top right → <em>New repository</em>).</li>
+        <li><strong>Give the repository a simple name</strong>, for example <code>ai-mailbox</code>.</li>
+        <li><strong>Choose <em>Private</em>.</strong> Private means only you and the apps you connect can see it. Do <strong>not</strong> choose Public — this is your locked drawer.</li>
+        <li><strong>Click <em>Create repository</em>.</strong> The drawer now exists, but it is empty.</li>
+        <li><strong>Create the 3 folders (slots): <code>to-a</code>, <code>to-b</code>, <code>archive</code>.</strong> GitHub's website has no "New folder" button — a folder is created when you add a file whose name contains a slash:
+          <ol>
+            <li>Click <strong>Add file → Create new file</strong>.</li>
+            <li>In the filename box, type <code>to-a/.gitkeep</code>. This creates the folder <code>to-a</code> plus a tiny placeholder file so the folder exists.</li>
+            <li>Click the green <strong>Commit changes</strong> button (you can leave the message as it is).</li>
+            <li>Repeat the same three clicks for <code>to-b/.gitkeep</code> and <code>archive/.gitkeep</code>.</li>
+          </ol>
+        </li>
+      </ol>
+      <div class="g-callout">
+        <p style="margin:0"><strong>Check:</strong> at the top level of the repository you should now see three folders: <code>to-a</code>, <code>to-b</code>, and <code>archive</code>. If you see them, your drawer is ready.</p>
+      </div>
+
+      <h2 id="step2">Step 2 — Add the rules note (README.md)</h2>
+      <p>The rules note is a file called <code>README.md</code> at the top level of the same repository. Both AI assistants can read it, so it is where the safety rules live.</p>
+      <ol class="mail-steps">
+        <li>In the same repository, click <strong>Add file → Create new file</strong>.</li>
+        <li>Name the file exactly <code>README.md</code> — no folder name in front of it.</li>
+        <li>Use the box below: <strong>copy our default rules and paste them in as-is.</strong> You do not need to write your own from scratch. If you want your own rules later, just add lines underneath the default text.</li>
+        <li>Click the green <strong>Commit changes</strong> button.</li>
+      </ol>
+
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="file">README.md — default rules</span>
+          <button class="copy-btn" id="copy-rules" type="button" aria-label="Copy the default README rules">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <pre id="rules-text"><code># AI Mailbox — Rules
+
+Private shared folder for two AI assistants. Read these rules before every task.
+
+1. Always ask a human before posting, sending, or spending money.
+   Get clear human approval before publishing anything, sending any message or email, or making any payment.
+2. Never write passwords, API keys, card numbers, or private personal info here.
+   If a task needs a secret, stop and ask the human.
+3. Move completed notes to archive/ so everything stays traceable.
+4. Keep each note in its own small markdown file, named with the date: YYYYMMDD-HHMM-topic.md
+5. Start every note with five lines:
+   From:
+   To:
+   Date:
+   Subject:
+   Reply needed: yes / no
+6. Do not act outside the human's instructions. If something is unclear, ask first.
+
+(Add your own rules below this line.)</code></pre>
+      </div>
+      <p class="copy-note">One click copies the whole block. Paste it into the GitHub editor, then press <strong>Commit changes</strong>.</p>
+
+      <h2 id="step3">Step 3 — Connect two cloud AI agents (no install)</h2>
+      <p><strong>What "built-in GitHub integration" means:</strong> some AI apps already have a menu where you connect your GitHub account directly. You do not install anything and you do not touch a command line. You open the app's settings, click connect, sign in to GitHub, and pick the one drawer you made in Step 1.</p>
+      <p>Where to look inside your AI app (the wording differs slightly from app to app):</p>
+      <ul>
+        <li><strong>Settings → Connectors → GitHub → Connect</strong></li>
+        <li>Sometimes it is under <strong>Integrations</strong> or <strong>Apps</strong>, or behind a <strong>+ / Add connector</strong> button.</li>
+      </ul>
+      <ol class="mail-steps">
+        <li>Open <strong>AI app #1</strong> → Settings → Connectors → GitHub → <strong>Connect</strong>.</li>
+        <li>Sign in to GitHub when the window asks.</li>
+        <li>When GitHub asks which repositories the app may access, choose <strong>Only select repositories</strong> and pick <strong>only</strong> your one private mailbox repository (for example <code>ai-mailbox</code>). Do not choose "All repositories".</li>
+        <li>Repeat the same steps in <strong>AI app #2</strong>.</li>
+        <li>If you do not see a GitHub option in the app's Settings or Connectors, that app cannot write to the mailbox by itself. Stop here — for short notes, paste directly into the other AI chat instead.</li>
+      </ol>
+      <div class="g-callout is-green">
+        <p style="margin:0"><strong>Principle of least privilege:</strong> give each AI app access to only that one private repository. It can read and write the drawer you intended, and nothing else in your GitHub account.</p>
+      </div>
+      <p class="mail-small">Examples of cloud AI apps with a built-in GitHub connector (two-way read + write): <strong>Pickle</strong>, <strong>Muse</strong>, and <strong>Manus</strong>. Availability depends on each app's current plan and features — check inside the app before you start.</p>
+
+      <h2 id="step4">Step 4 — The first 30-second test</h2>
+      <p>Do this once to prove the drawer works before you trust it with real work.</p>
+      <ol class="mail-steps">
+        <li><strong>Ask AI A:</strong> "Leave a one-line test note in to-b/ saying hello and asking AI B to reply."</li>
+        <li><strong>Look in your browser:</strong> open your repository on GitHub and check that a new file showed up in the <code>to-b/</code> folder.</li>
+        <li><strong>Ask AI B:</strong> "Read the newest note in to-b/ and leave a one-line reply in to-a/."</li>
+        <li><strong>Check again:</strong> a new file should now be in <code>to-a/</code>. That is the whole system working.</li>
+      </ol>
+      <p>When you are done, move both test notes into <code>archive/</code> (drag them in the GitHub web interface, or ask either AI to move them) so the two inbox slots stay clean.</p>
+
+      <h3>If the test does not work</h3>
+      <ul>
+        <li><strong>No file appeared.</strong> The app may be connected for reading only, or it picked the wrong repository. Re-open Settings → Connectors → GitHub and confirm your private repository is selected.</li>
+        <li><strong>The note landed in the wrong slot.</strong> Be explicit — say <code>to-b/</code> or <code>to-a/</code> in the prompt.</li>
+        <li><strong>It asks you to sign in again.</strong> Reconnect GitHub in the app's connector settings.</li>
+        <li><strong>There is no GitHub option anywhere in the app.</strong> That app has no built-in connector — do not try to force it. Paste directly into the second AI for short notes.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="g-faq">
+        <details>
+          <summary>Do I need PowerShell, coding, or a local install?</summary>
+          <div class="faq-body"><p>No. Every step in Steps 1–4 happens in your web browser and inside the AI app's Settings → Connectors menu. You do not write code, do not open a command line, and do not install anything on your computer. The only requirement is that both AI apps have a built-in GitHub connection that can read and write files.</p></div>
+        </details>
+        <details>
+          <summary>Is a free GitHub account enough?</summary>
+          <div class="faq-body"><p>Yes. A free GitHub account can create private repositories, and Private means only you and the apps you connect can see it. The mailbox itself costs $0; each AI app's own plan is separate.</p></div>
+        </details>
+        <details>
+          <summary>Can I use this with ChatGPT, Claude, or Gemini?</summary>
+          <div class="faq-body"><p>For a short draft, do not use GitHub at all — just paste the text straight into the second AI chat. As of December 2026, standard web chats such as ChatGPT (standard chat), Claude (web / desktop without local setup) and Gemini (web import) are read-only or manual for GitHub, so they cannot write replies into the mailbox by themselves. Features change by plan, so check each app's official documentation.</p></div>
+        </details>
+        <details>
+          <summary>Will my notes be public?</summary>
+          <div class="faq-body"><p>If you chose Private in Step 1, no — only you and the apps you connected can see the repository. Even so, never write passwords, API keys, card numbers, or private personal information into it. A mailbox is for work notes, not secrets.</p></div>
+        </details>
+        <details>
+          <summary>Why select only one repository when connecting an AI app?</summary>
+          <div class="faq-body"><p>That is the principle of least privilege. If the app can only see the one private mailbox repository, it cannot touch anything else in your GitHub account. Choose "Only select repositories" and pick that single repository instead of "All repositories".</p></div>
+        </details>
+        <details>
+          <summary>How much does this cost?</summary>
+          <div class="faq-body"><p>$0 for the GitHub drawer and this guide. Each AI app's own subscription or plan is separate, and the built-in GitHub connector may depend on your plan — check inside the app.</p></div>
+        </details>
+      </div>
+
+      <h2 id="next">Next step — what to put in the mailbox</h2>
+      <p>Once the 30-second test works, the mailbox is most useful for real work between your two AI assistants: one drafts, the other reviews, and the final note moves to <code>archive/</code>. If you want ready-made workflows to hand to that team, the books below pick up where this free guide ends.</p>
+
+      <div class="g-cards">
+        <a class="g-card" href="https://www.amazon.com/dp/B0HX1HS2DR" target="_blank" rel="noopener">
+          <span class="tag">Kindle · Book 1 · $6.99</span>
+          <h3>The AI Assistant Playbook</h3>
+          <p>The Solopreneur's AI Assistant Playbook — 40+ workflows for handing everyday work to an AI assistant.</p>
+          <span class="go">View on Amazon →</span>
+        </a>
+        <a class="g-card" href="https://www.amazon.com/dp/B0HVZMVTMH" target="_blank" rel="noopener">
+          <span class="tag">Kindle · Book 2 · $7.99</span>
+          <h3>The Simple Finance Playbook</h3>
+          <p>The Solopreneur's Simple Finance Playbook — bookkeeping, cash flow and taxes in plain language.</p>
+          <span class="go">View on Amazon →</span>
+        </a>
+        <a class="g-card" href="https://www.amazon.com/dp/B0HX8954WV" target="_blank" rel="noopener">
+          <span class="tag">Kindle · Book 3 · $7.99</span>
+          <h3>The Client &amp; Pricing Playbook</h3>
+          <p>Pricing, proposals, contracts and scope creep — how to charge and protect your work.</p>
+          <span class="go">View on Amazon →</span>
+        </a>
+        <a class="g-card" href="https://www.amazon.com/dp/B0HX2L8WSR" target="_blank" rel="noopener">
+          <span class="tag">Series</span>
+          <h3>The Solopreneur Playbook Series</h3>
+          <p>Browse all three books in the series on Amazon Kindle.</p>
+          <span class="go">View the series →</span>
+        </a>
+        <a class="g-card" href="https://hyjkim00.github.io/global/" target="_blank" rel="noopener">
+          <span class="tag">Free tools</span>
+          <h3>Free Calculators for Solopreneurs</h3>
+          <p>Etsy/Gumroad fee, profit margin, freelance rate and invoice tools — free, no sign-up.</p>
+          <span class="go">Open the calculators →</span>
+        </a>
+        <a class="g-card" href="https://hyjkim00.github.io/links/" target="_blank" rel="noopener">
+          <span class="tag">Hub</span>
+          <h3>Back to Links Hub</h3>
+          <p>All free tools, books and resources from HYJ Studio in one place.</p>
+          <span class="go">Open the Links Hub →</span>
+        </a>
+      </div>
+
+      <div class="g-cta-inline">
+        <p><strong>Ready to try it?</strong> Open GitHub in a new tab, make your private drawer in 3 minutes, and run the 30-second test.</p>
+        <a class="g-btn g-btn-ghost g-btn-block" href="https://github.com/" target="_blank" rel="noopener">Open GitHub →</a>
+      </div>
+
+      <p class="g-disclaimer">Published December 23, 2026. <strong>Independent guide.</strong> Not affiliated with GitHub, Pickle, Muse, Manus, OpenAI, Anthropic, or Google. Connector availability, features, and plans may change — check each app's official documentation before relying on them. This page is general educational information, not legal, security, or financial advice. Always keep passwords, API keys, card numbers, and private personal information out of shared repositories. GitHub and all other product names are trademarks of their respective owners.</p>
+
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <div class="g-footer-grid">
+      <div class="g-footer-brand">
+        <a class="g-brand" href="index.html">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101a2b"/><path d="M19 17v30M45 17v30M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#f2b33d"/></svg>
+          <span class="name">HYJ Studio <small>Global tools</small></span>
+        </a>
+        <p>Free tax, fee, pricing and invoicing tools for creators, freelancers and small online sellers worldwide.</p>
+      </div>
+      <nav class="g-footer-links" aria-label="Tools">
+        <strong>Tools</strong>
+        <a href="index.html">VAT / GST / Sales Tax Calculator</a>
+        <a href="margin-calculator.html">Creator Profit Calculator</a>
+        <a href="etsy-fee-calculator.html">Etsy &amp; Marketplace Fee Calculator</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate Calculator</a>
+        <a href="subscription-cost-calculator.html">SaaS &amp; Subscription Cost Calculator</a>
+        <a href="invoice-generator.html">Free Invoice Generator</a>
+        <a href="ai-mailbox-guide.html">AI-to-AI Cloud Mailbox Guide</a>
+        <a href="guides/vat-vs-gst-vs-sales-tax.html">VAT vs GST vs Sales Tax</a>
+        <a href="guides/freelancer-invoice-tax-checklist.html">Freelancer Invoice Checklist</a>
+        <a href="guides/self-employed-quarterly-tax-guide.html">Self-Employed Quarterly Tax Guide</a>
+        <a href="guides/digital-product-pricing-strategy.html">Digital Product Pricing Strategy</a>
+        <a href="guides/etsy-vs-gumroad-fees-2026.html">Etsy vs Gumroad Fees 2026</a>
+        <a href="guides/how-to-set-freelance-rates.html">How to Set Freelance Rates</a>
+      </nav>
+      <nav class="g-footer-links" aria-label="Site">
+        <strong>HYJ Studio</strong>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../links/">Back to Links Hub</a>
+        <a href="../index.html">Korean site</a>
+      </nav>
+    </div>
+    <p class="g-footer-legal">HYJ Studio Tools provides general information and free tools only. Nothing on this site is tax, legal or financial advice, and rates may change. Confirm your obligations with your local tax authority or a qualified accountant. This guide is independent and not affiliated with any third-party app. © 2026 HYJ Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/global.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('copy-rules');
+  var src = document.getElementById('rules-text');
+  if (!btn || !src) return;
+  var label = btn.querySelector('.copy-label');
+  var timer = null;
+
+  function show(ok) {
+    btn.classList.toggle('is-copied', !!ok);
+    if (label) label.textContent = ok ? 'Copied!' : 'Press Ctrl+C';
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (label) label.textContent = 'Copy';
+    }, 2200);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  btn.addEventListener('click', function () {
+    var text = src.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        show(true);
+      }, function () {
+        show(fallbackCopy(text));
+      });
+    } else {
+      show(fallbackCopy(text));
+    }
+  });
+})();
+</script>
+</body>
+</html>
